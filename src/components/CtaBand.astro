@@ -1,0 +1,33 @@
+---
+import { getFirma } from '../lib/data';
+
+interface Props {
+  titel?: string;
+  text?: string;
+}
+const {
+  titel = 'Lassen Sie uns über Ihre Treppe sprechen',
+  text = 'Wir kommen kostenlos zu Ihnen, nehmen Maß und machen Ihnen ein unverbindliches Angebot.',
+} = Astro.props;
+const firma = await getFirma();
+---
+
+<section class="band band--dark cta">
+  <div class="wrap">
+    <div class="stack">
+      <h2>{titel}</h2>
+      <p class="muted">{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--light" href="/kontakt/">Beratung anfragen</a>
+      <a class="link-arrow" href={`tel:${firma.telefonLink}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg> {firma.telefon}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+  .cta h2 { max-width: 16em; }
+  @media (max-width: 860px) { .cta .wrap { grid-template-columns: 1fr; align-items: start; } }
+  .btn-row { align-items: center; gap: 16px 28px; }
+</style>

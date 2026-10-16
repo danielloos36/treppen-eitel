@@ -1,0 +1,19 @@
+---
+// TODO vor Launch: vollständige Datenschutzerklärung einsetzen
+// (Hoster, Kontaktformular inkl. Datei-Upload, Server-Logs, keine Cookies/kein Tracking, Google-Maps-Link).
+// Bis dahin bleibt die Seite auf noindex.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Datenschutz" description="Datenschutzerklärung der Schreinerei Demerath & Eitel KG." noindex>
+  <PageHero crumbs={[{ label: 'Datenschutz' }]} titel="Datenschutzerklärung" />
+  <section class="band band--tight">
+    <div class="wrap">
+      <p class="platzhalter">Platzhalter: Die Datenschutzerklärung wird vor dem Start der Website eingefügt, sobald Hosting und Formular-Dienst feststehen.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .platzhalter { border: 1px dashed var(--eiche); border-radius: var(--radius); padding: 20px; color: var(--graphit); }
+</style>

@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+// Seamless procedural wood grain (straight/rift grain, like a planed board).
+// Query: bg=E9DDCB&line=7A5232&a=0.22&w=1200&h=800&rings=34&seed=3
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1200, H = +q.get('h') || 800;
+const bg = q.get('bg') || 'E9DDCB', line = q.get('line') || '7A5232';
+const A = +(q.get('a') || 0.22), RINGS = +(q.get('rings') || 34), SEED = +(q.get('seed') || 3);
+const hex = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+const B = hex(bg), L = hex(line);
+
+let s = SEED * 9301 + 49297;
+const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+
+// periodic value noise on a lattice of size gx x gy (wraps => seamless)
+function makeNoise(gx, gy) {
+  const g = Array.from({ length: gx * gy }, rnd);
+  const at = (i, j) => g[((j % gy + gy) % gy) * gx + ((i % gx + gx) % gx)];
+  const sm = (t) => t * t * (3 - 2 * t);
+  return (u, v) => { // u,v in [0,1) tile space
+    const x = u * gx, y = v * gy, i = Math.floor(x), j = Math.floor(y);
+    const fx = sm(x - i), fy = sm(y - j);
+    const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), d = at(i + 1, j + 1);
+    return (a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fy;
+  };
+}
+const warpBig = makeNoise(3, 4);      // large waviness of the rings
+const warpMid = makeNoise(8, 14);     // smaller wobble
+const widthN = makeNoise(5, 40);      // ring line thickness varies
+const pores = makeNoise(60, 520);     // fine pores, stretched along the grain
+const tone = makeNoise(2, 6);         // broad colour variation
+
+const c = document.getElementById('c');
+c.width = W; c.height = H;
+const ctx = c.getContext('2d');
+const img = ctx.createImageData(W, H);
+for (let y = 0; y < H; y++) {
+  const v = y / H;
+  for (let x = 0; x < W; x++) {
+    const u = x / W;
+    // ring coordinate: periodic in v because warp is periodic
+    const d = v + (warpBig(u, v) - 0.5) * 0.10 + (warpMid(u, v) - 0.5) * 0.025;
+    // uneven ring spacing: modulate with a slow periodic function
+    const t = d * RINGS + 1.6 * Math.sin(2 * Math.PI * d * 3) + 0.7 * Math.sin(2 * Math.PI * d * 7);
+    const f = t - Math.floor(t);
+    const w = 0.035 + widthN(u, v) * 0.09;
+    // latewood line: sharp edge on one side, soft fade on the other (like real growth rings)
+    const late = f < w ? Math.pow(1 - f / w, 1.4) : Math.exp(-(1 - f) * 9) * 0.35;
+    const p = Math.max(0, pores(u, v) - 0.62) * 2.2;
+    const broad = (tone(u, v) - 0.5) * 0.5;
+    let k = A * (late * 0.85 + p * 0.35 + broad * 0.6 + 0.12);
+    k = Math.max(0, Math.min(1, k));
+    const o = (y * W + x) * 4;
+    img.data[o] = B[0] + (L[0] - B[0]) * k;
+    img.data[o + 1] = B[1] + (L[1] - B[1]) * k;
+    img.data[o + 2] = B[2] + (L[2] - B[2]) * k;
+    img.data[o + 3] = 255;
+  }
+}
+ctx.putImageData(img, 0, 0);
+</script>

@@ -1,0 +1,59 @@
+---
+// Formular-Versand: vorbereitet für Netlify Forms (data-netlify).
+// Bei anderem Hosting Ziel anpassen – siehe docs/06-technik.md.
+interface Props {
+  vorauswahl?: 'treppe' | 'renovierung' | 'gelaender' | 'moebel' | 'sonstiges';
+}
+const { vorauswahl = 'treppe' } = Astro.props;
+const optionen = [
+  { value: 'treppe', label: 'Neue Treppe' },
+  { value: 'renovierung', label: 'Renovierung' },
+  { value: 'gelaender', label: 'Geländer' },
+  { value: 'moebel', label: 'Möbel & Küche' },
+  { value: 'sonstiges', label: 'Sonstiges' },
+];
+---
+
+<form class="anfrage" name="anfrage" method="POST" enctype="multipart/form-data" action="/kontakt/danke/" data-netlify="true" netlify-honeypot="firma-website">
+  <input type="hidden" name="form-name" value="anfrage" />
+  <p class="hp" aria-hidden="true"><label>Nicht ausfüllen <input name="firma-website" tabindex="-1" autocomplete="off" /></label></p>
+
+  <fieldset class="field full">
+    <legend>Worum geht es?</legend>
+    <div class="chips">
+      {optionen.map((o) => (
+        <label><input type="radio" name="vorhaben" value={o.value} checked={o.value === vorauswahl} /><span>{o.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" autocomplete="name" required /></div>
+  <div class="field"><label for="f-ort">Ort der Baustelle</label><input id="f-ort" name="ort" autocomplete="address-level2" /></div>
+  <div class="field"><label for="f-telefon">Telefon</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" /></div>
+  <div class="field"><label for="f-email">E-Mail *</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+  <div class="field full"><label for="f-text">Ihr Vorhaben *</label><textarea id="f-text" name="nachricht" rows="5" required placeholder="z. B. Wir bauen den Dachboden aus und suchen eine platzsparende Treppe."></textarea></div>
+  <div class="field full"><label for="f-foto">Foto der Situation (optional)</label><input id="f-foto" name="foto" type="file" accept="image/*" /></div>
+  <label class="consent full">
+    <input type="checkbox" name="datenschutz" required />
+    <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span>
+  </label>
+  <div class="full submit">
+    <button class="btn btn--primary" type="submit">Anfrage senden</button>
+    <span class="muted">* Pflichtfeld · Wir melden uns innerhalb von zwei Werktagen.</span>
+  </div>
+</form>
+
+<style>
+  .anfrage { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .anfrage { grid-template-columns: 1fr; } }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .chips label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+  .chips input { width: 18px; height: 18px; margin: 0; accent-color: var(--nussbaum); }
+  input[type='file'] { background: transparent; border-style: dashed; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: 10px; font-size: var(--fs-small); color: var(--graphit); align-items: start; }
+  .consent input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--nussbaum); }
+  .submit { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: var(--fs-small); }
+  .hp { position: absolute; left: -9999px; }
+</style>

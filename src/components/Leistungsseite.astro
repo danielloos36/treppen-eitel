@@ -1,0 +1,77 @@
+---
+// Gemeinsame Vorlage für Leistungsseiten:
+// Seitenkopf → Inhalt (Slot) → passende Referenzen → Ablauf → FAQ → Kontakt
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import RefCard from './RefCard.astro';
+import Ablauf from './Ablauf.astro';
+import Faq from './Faq.astro';
+import CtaBand from './CtaBand.astro';
+import type { Referenz } from '../lib/data';
+
+interface Props {
+  seo: { title: string; description: string };
+  label: string;
+  titel: string;
+  intro: string;
+  bild: ImageMetadata;
+  bildAlt: string;
+  referenzen: Referenz[];
+  referenzenTitel?: string;
+  faq: { frage: string; antwort: string }[];
+  ablauf?: boolean;
+  serviceName: string;
+}
+const { seo, label, titel, intro, bild, bildAlt, referenzen, referenzenTitel = 'Beispiele aus unserer Werkstatt', faq, ablauf = true, serviceName } = Astro.props;
+const service = {
+  '@type': 'Service',
+  name: serviceName,
+  description: seo.description,
+  provider: { '@id': new URL('/#firma', Astro.site).href },
+  areaServed: ['Odenwald', 'Bergstraße', 'Darmstadt-Dieburg'],
+};
+---
+
+<Base title={seo.title} description={seo.description} image={bild} schema={[service]}>
+  <PageHero crumbs={[{ label }]} label={label} titel={titel} intro={intro}>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/kontakt/">Kostenlose Beratung anfragen</a>
+      <a class="link-arrow" href="#beispiele">Beispiele ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+    </div>
+    <Image slot="aside" src={bild} alt={bildAlt} widths={[480, 700, 850]} sizes="(max-width: 860px) 100vw, 560px" loading="eager" fetchpriority="high" />
+  </PageHero>
+
+  <slot />
+
+  {referenzen.length > 0 && (
+    <section class="band" id="beispiele">
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <div class="stack">
+            <span class="label">Referenzen</span>
+            <h2>{referenzenTitel}</h2>
+          </div>
+          <a class="link-arrow" href="/referenzen/">Alle Referenzen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+        <div class="refs">
+          {referenzen.slice(0, 6).map((r) => <RefCard referenz={r} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {ablauf && <Ablauf />}
+
+  <section class="band">
+    <div class="wrap duo">
+      <div class="section-head">
+        <span class="label">Häufige Fragen</span>
+        <h2>Gut zu wissen</h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

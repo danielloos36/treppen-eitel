@@ -1,0 +1,15 @@
+titel: "Vollholztisch in Kirschbaum"
+kategorie: "moebel"
+kurz: "Erweiterbarer Esstisch aus europäischem Kirschbaum mit umlaufender Schattenfuge."
+beschreibung: "Dieser Tisch aus europäischem Kirschbaum Vollholz lässt sich mit Ansteckplatten erweitern, die auf Vollholzauszügen lagern. Eine umlaufende Schattenfuge lässt ihn leicht erscheinen."
+holzart: "Kirschbaum"
+masse: "1800 × 900 mm, ausgezogen 2800 × 900 mm"
+startseite: false
+reihenfolge: 23
+bilder:
+  - bild: ../../assets/referenzen/tisch-kirschbaum/01.jpg
+    alt: "Vollholztisch in Kirschbaum"
+  - bild: ../../assets/referenzen/tisch-kirschbaum/02.jpg
+    alt: "Vollholztisch in Kirschbaum, Ansicht 2"
+  - bild: ../../assets/referenzen/tisch-kirschbaum/03.jpg
+    alt: "Vollholztisch in Kirschbaum, Ansicht 3"

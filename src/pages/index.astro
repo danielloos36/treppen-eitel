@@ -1,0 +1,240 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import RefCard from '../components/RefCard.astro';
+import Ablauf from '../components/Ablauf.astro';
+import Faq from '../components/Faq.astro';
+import Kontaktformular from '../components/Kontaktformular.astro';
+import { getFirma, getStartseite, getReferenzen } from '../lib/data';
+
+import bildHolztreppe from '../assets/referenzen/gewendelte-eschentreppe/01.jpg';
+import bildRenovierung from '../assets/referenzen/betontreppe-mit-eiche-belegt/01.jpg';
+import bildGelaender from '../assets/referenzen/laerchenholz-treppe-art-deco/02.jpg';
+import bildMoebel from '../assets/referenzen/vollholzkueche-erle/01.jpg';
+
+const firma = await getFirma();
+const start = await getStartseite();
+const highlights = (await getReferenzen((r) => r.data.startseite)).slice(0, 6);
+const alle = await getReferenzen();
+const heroRef = alle.find((r) => r.id === 'historische-treppe-eiche')!;
+const awardRef = alle.find((r) => r.id === 'steintreppe-mit-holzgelaender')!;
+
+const leistungen = [
+  { href: '/holztreppen/', titel: 'Holztreppen nach Maß', text: 'Gerade, gewendelt oder mit Podest. Eingestemmt oder aufgesattelt, genau für Ihren Grundriss.', bild: bildHolztreppe, alt: 'Gewendelte Eschentreppe mit Wangenkrümmlingen' },
+  { href: '/treppe-renovieren/', titel: 'Treppen renovieren', text: 'Beton-, Stein- und Stahltreppen belegen wir mit Holz und geben ihnen ein neues Geländer.', bild: bildRenovierung, alt: 'Gewendelte Betontreppe, mit Stufen aus Eiche belegt' },
+  { href: '/gelaender-handlaeufe/', titel: 'Geländer & Handläufe', text: 'Gedrechselte Stäbe, geschnitzte Handläufe, Edelstahl oder Glas. Kindersicher nach DIN.', bild: bildGelaender, alt: 'Handgeschnitzte Schnecke am Ende eines Handlaufs' },
+  { href: '/moebel-kuechen/', titel: 'Möbel & Küchen', text: 'Tische, Küchen und Einbauten aus Vollholz, passend zum Raum und zur Treppe.', bild: bildMoebel, alt: 'Vollholzküche aus Erle mit runder Tischplatte' },
+];
+---
+
+<Base
+  title="Holztreppen nach Maß im Odenwald | Schreinerei Demerath & Eitel"
+  description="Meisterbetrieb aus Reichelsheim: Holztreppen nach Maß, Treppenrenovierung und Geländer. Zweimal „Treppe des Jahres“, über 1.000 Treppen. Kostenlose Beratung vor Ort."
+  image={heroRef.data.bilder[0].bild}
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="label">{start.heroLabel}</span>
+        <h1>{start.heroTitel}</h1>
+        <p class="lead">{start.heroText}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/kontakt/">
+            Kostenlose Beratung vor Ort
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <a class="link-arrow hero-phone" href={`tel:${firma.telefonLink}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+            {firma.telefon}
+          </a>
+        </div>
+      </div>
+      <a class="hero-figure" href={`/referenzen/${heroRef.id}/`}>
+        <Image src={heroRef.data.bilder[0].bild} alt={heroRef.data.bilder[0].alt} widths={[480, 700, 850]} sizes="(max-width: 860px) 100vw, 560px" loading="eager" fetchpriority="high" />
+        <span class="mass">{heroRef.data.titel} · {heroRef.data.auszeichnung?.split(' · ')[0]}</span>
+        <span class="hero-meta">
+          <span><b>Holz</b> {heroRef.data.holzart}</span>
+          <span><b>Form</b> {heroRef.data.treppenform}</span>
+          <span><b>Oberfläche</b> {heroRef.data.oberflaeche}</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Auf einen Blick">
+    <div class="wrap">
+      <ul>
+        {start.fakten.map((f) => <li><b>{f.wert}</b><span>{f.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Was wir bauen</span>
+        <h2>Aus einer Werkstatt, von Hand gefertigt</h2>
+      </div>
+      <div class="cards">
+        {leistungen.map((l) => (
+          <a class="card" href={l.href}>
+            <figure><Image src={l.bild} alt={l.alt} widths={[400, 600]} sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 280px" /></figure>
+            <h3>{l.titel}</h3>
+            <p>{l.text}</p>
+            <span class="more">Mehr erfahren →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--dark award" aria-labelledby="award-titel">
+    <div class="wrap">
+      <a href={`/referenzen/${awardRef.id}/`} class="award-bild">
+        <Image src={awardRef.data.bilder[0].bild} alt={awardRef.data.bilder[0].alt} widths={[400, 600]} sizes="(max-width: 860px) 100vw, 520px" />
+      </a>
+      <div class="stack-lg">
+        <div class="stack">
+          <span class="label">{awardRef.data.auszeichnung}</span>
+          <h2 id="award-titel">Ausgezeichnet für eine Steintreppe mit Holzgeländer</h2>
+        </div>
+        <blockquote>
+          <p>„Diese Treppe stellt eine gefühlvolle Meisterleistung dar. Sie repräsentiert auf eindrucksvolle Weise die Kompetenz des Treppenbauers, Werte zu bewahren und Bestehendes in neuem Glanz erstrahlen zu lassen.“</p>
+          <cite>Jury des Fachportals treppen.de</cite>
+        </blockquote>
+        <p class="badges">Treppe des Jahres 2017 · Tradition<br />Treppe des Jahres 2020 · Renovation</p>
+        <div><a class="link-arrow" href={`/referenzen/${awardRef.id}/`}>Zum Projekt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <Ablauf />
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div class="stack">
+          <span class="label">Referenzen</span>
+          <h2>Jede Treppe ein Einzelstück</h2>
+        </div>
+        <a class="link-arrow" href="/referenzen/">Alle Referenzen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+      <div class="refs">
+        {highlights.map((r) => <RefCard referenz={r} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ahorn">
+    <div class="wrap duo">
+      <div class="stack">
+        <span class="label">Über uns</span>
+        <h2>Ein Familienbetrieb mit Werkstatt in Reichelsheim</h2>
+        <p>{start.ueberUnsText}</p>
+        <div><a class="link-arrow" href="/ueber-uns/">Lernen Sie uns kennen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
+      </div>
+      {start.bewertungen.length > 0 ? (
+        <div class="reviews">
+          {start.bewertungen.slice(0, 3).map((b) => (
+            <figure class="review">
+              <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span>
+              <blockquote><p>{b.text}</p></blockquote>
+              <figcaption>{b.name} · {b.datum} · Google</figcaption>
+            </figure>
+          ))}
+          {firma.googleBewertungenUrl && <a class="more" href={firma.googleBewertungenUrl} rel="noopener">Alle Bewertungen auf Google →</a>}
+        </div>
+      ) : (
+        <dl class="steckbrief">
+          <dt>Gegründet</dt><dd>Mai 1987 von Reinhard Eitel</dd>
+          <dt>Inhaber</dt><dd>Reinhard Eitel und Max Demerath, beide Schreinermeister</dd>
+          <dt>Team</dt><dd>4 Mitarbeiter:innen und 1 Azubi</dd>
+          <dt>Werkstatt</dt><dd>{firma.strasse}, {firma.plz} {firma.ort}</dd>
+        </dl>
+      )}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap duo">
+      <div class="section-head">
+        <span class="label">Häufige Fragen</span>
+        <h2>Gut zu wissen, bevor wir anfangen</h2>
+      </div>
+      <Faq items={start.faq} />
+    </div>
+  </section>
+
+  <section class="band band--ahorn" id="kontakt">
+    <div class="wrap kontakt">
+      <div class="stack">
+        <span class="label">Kontakt</span>
+        <h2>Erzählen Sie uns von Ihrer Treppe</h2>
+        <p>Rufen Sie uns an oder schreiben Sie uns. Wir vereinbaren dann einen Termin bei Ihnen vor Ort.</p>
+        <dl class="kontakt-daten">
+          <dt>Telefon</dt><dd><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></dd>
+          <dt>E-Mail</dt><dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>
+          <dt>Werkstatt</dt><dd>{firma.strasse}<br />{firma.plz} {firma.ort}</dd>
+          <dt>Erreichbar</dt><dd>{firma.zeiten.map((z) => <>{z.tage} {z.uhrzeit}<br /></>)}</dd>
+        </dl>
+      </div>
+      <Kontaktformular />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-block: clamp(36px, 6vw, 80px);
+  }
+  .hero-text { display: grid; gap: 24px; }
+  .hero-figure { display: grid; gap: 14px; text-decoration: none; color: inherit; }
+  .hero-figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .hero-text :global(.btn-row) { align-items: center; gap: 16px 28px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); color: var(--graphit); }
+  .hero-meta b { color: var(--schiefer); font-weight: 700; }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-figure img { aspect-ratio: 4 / 3; }
+  }
+
+  .trust { border-block: 1px solid var(--line); }
+  .trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .trust li { padding: 22px 18px; display: grid; gap: 2px; align-content: start; }
+  .trust li + li { border-left: 1px solid var(--line); }
+  .trust b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; }
+  .trust span { font-size: var(--fs-small); color: var(--graphit); line-height: 1.4; }
+  @media (max-width: 900px) {
+    .trust ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trust li + li { border-left: 0; }
+    .trust li { border-top: 1px solid var(--line); }
+    .trust li:nth-child(-n+2) { border-top: 0; }
+    .trust li:nth-child(even) { border-left: 1px solid var(--line); }
+    .trust li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+
+  .award .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .award-bild img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .award blockquote { margin: 0; display: grid; gap: 16px; }
+  .award blockquote p { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem); line-height: 1.45; max-width: 32em; }
+  .award cite { font-style: normal; color: var(--eiche-hell); font-size: var(--fs-small); }
+  .badges { font-size: var(--fs-small); color: var(--eiche-hell); border-top: 1px solid rgb(201 162 122 / 0.4); padding-top: 14px; max-width: 26em; }
+  @media (max-width: 860px) { .award .wrap { grid-template-columns: 1fr; } }
+
+  .reviews { display: grid; gap: 20px; }
+  .review { margin: 0; padding-bottom: 20px; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 10px; }
+  .review blockquote { margin: 0; }
+  .review figcaption { font-size: var(--fs-small); color: var(--graphit); }
+  .stars { color: var(--nussbaum); letter-spacing: 3px; }
+
+  .kontakt { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  @media (max-width: 860px) { .kontakt { grid-template-columns: 1fr; } }
+  .kontakt-daten { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 8px 0 0; }
+  .kontakt-daten dt { color: var(--graphit); }
+  .kontakt-daten dd { margin: 0; font-weight: 700; }
+  .kontakt-daten a { color: var(--schiefer); }
+</style>

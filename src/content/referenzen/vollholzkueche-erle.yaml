@@ -1,0 +1,16 @@
+titel: "Vollholzküche aus Erle"
+kategorie: "moebel"
+kurz: "Küche aus Erle mit Granit-Holz-Arbeitsplatte, gezinkten Schubkästen und runder Tischplatte zum Wohnraum."
+beschreibung: "Diese Vollholzküche ist aus Erle gefertigt. Zum offenen Wohnraum hin leitet eine abgerundete Tischplatte mit Regalfächern über. Die Arbeitsplatte kombiniert Stein und Holz: Kochfeld und Spüle sind in pflegeleichte Granitplatten eingelassen.\n\nDie Schubkästen sind handwerklich gezinkt und laufen seitenstabil auf kugelgelagerten Metallauszügen."
+holzart: "Erle"
+oberflaeche: "geölt"
+montagezeit: "1 Tag"
+startseite: false
+reihenfolge: 20
+bilder:
+  - bild: ../../assets/referenzen/vollholzkueche-erle/01.jpg
+    alt: "Vollholzküche aus Erle"
+  - bild: ../../assets/referenzen/vollholzkueche-erle/02.jpg
+    alt: "Vollholzküche aus Erle, Ansicht 2"
+  - bild: ../../assets/referenzen/vollholzkueche-erle/03.jpg
+    alt: "Vollholzküche aus Erle, Ansicht 3"

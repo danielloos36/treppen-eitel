@@ -1,0 +1,34 @@
+---
+interface Props {
+  firma: { telefonLink: string };
+}
+const { firma } = Astro.props;
+---
+
+<div class="call-bar" role="complementary" aria-label="Schnellkontakt">
+  <a class="btn btn--ghost" href={`tel:${firma.telefonLink}`}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+    Anrufen
+  </a>
+  <a class="btn btn--primary" href="/kontakt/">Beratung anfragen</a>
+</div>
+
+<style>
+  .call-bar { display: none; }
+  @media (max-width: 760px) {
+    .call-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: var(--leinen);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 20px -14px rgb(43 40 38 / 0.4);
+      padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+    }
+    .call-bar .btn { padding: 13px 12px; background-color: var(--leinen); }
+    .call-bar .btn--primary { background: var(--nussbaum); }
+  }
+</style>

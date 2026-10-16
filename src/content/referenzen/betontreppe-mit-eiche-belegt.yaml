@@ -1,0 +1,20 @@
+titel: "Betontreppe mit Eiche belegt"
+kategorie: "renovierung"
+kurz: "Eine gewendelte Betontreppe über zwei Geschosse bekam Tritt- und Setzstufen aus Eiche."
+beschreibung: "Hier haben wir eine gewendelte Betontreppe über zwei Geschosse mit Tritt- und Setzstufen aus Eiche Vollholz belegt. Der Überstand auf der Lichtseite folgt dem Verlauf der Betonkante, und auch das Geländer nimmt mit seinem Schwung die vorgegebenen Linien auf."
+holzart: "Eiche"
+treppenform: "zweimal viertelgewendelt"
+gelaender: "geschliffene Edelstahlstäbe"
+oberflaeche: "lackiert und versiegelt"
+montagezeit: "1 Tag je Etage"
+startseite: false
+reihenfolge: 9
+bilder:
+  - bild: ../../assets/referenzen/betontreppe-mit-eiche-belegt/01.jpg
+    alt: "Betontreppe mit Eiche belegt"
+  - bild: ../../assets/referenzen/betontreppe-mit-eiche-belegt/02.jpg
+    alt: "Betontreppe mit Eiche belegt, Ansicht 2"
+  - bild: ../../assets/referenzen/betontreppe-mit-eiche-belegt/03.jpg
+    alt: "Betontreppe mit Eiche belegt, Ansicht 3"
+  - bild: ../../assets/referenzen/betontreppe-mit-eiche-belegt/04.jpg
+    alt: "Betontreppe mit Eiche belegt, Ansicht 4"

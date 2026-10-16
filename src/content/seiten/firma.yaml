@@ -1,0 +1,16 @@
+name: Schreinerei Demerath & Eitel
+rechtsform: Schreinerei Demerath & Eitel KG
+claim: Holztreppen & Möbel aus dem Odenwald
+strasse: Beerfurther Straße 41 b
+plz: "64385"
+ort: Reichelsheim
+telefon: 06164 500690
+telefonLink: "+496164500690"
+fax: 06164 500691
+email: re@treppen-eitel.de
+zeiten:
+  - tage: Mo–Do
+    uhrzeit: 7:30–16:30 Uhr
+  - tage: Fr
+    uhrzeit: 7:30–12:00 Uhr
+region: Wir bauen Treppen im ganzen Odenwald, an der Bergstraße und im Raum Darmstadt. Weitere Orte auf Anfrage.

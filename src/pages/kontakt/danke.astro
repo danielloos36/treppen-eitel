@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getFirma } from '../../lib/data';
+const firma = await getFirma();
+---
+
+<Base title="Danke für Ihre Anfrage" description="Ihre Anfrage ist bei uns angekommen." noindex>
+  <section class="band">
+    <div class="wrap stack">
+      <span class="label">Anfrage gesendet</span>
+      <h1>Danke, Ihre Anfrage ist bei uns angekommen</h1>
+      <p class="lead">Wir melden uns innerhalb von zwei Werktagen bei Ihnen. Wenn es eilt, erreichen Sie uns unter <a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a>.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/referenzen/">Referenzen ansehen</a>
+        <a class="link-arrow" href="/">Zur Startseite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getFirma } from '../lib/data';
+const firma = await getFirma();
+---
+
+<Base title="Impressum" description={`Impressum der ${firma.rechtsform}, ${firma.strasse}, ${firma.plz} ${firma.ort}.`}>
+  <PageHero crumbs={[{ label: 'Impressum' }]} titel="Impressum" />
+  <section class="band band--tight">
+    <div class="wrap legal">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>{firma.rechtsform}<br />{firma.strasse}<br />{firma.plz} {firma.ort}</p>
+
+      <h2>Vertreten durch</h2>
+      <p>Gesellschafter: Reinhard Eitel, Max Demerath<br />Geschäftsführer: Max Demerath</p>
+      <!-- TODO vor Launch: Registergericht und HRA-Nummer der KG ergänzen -->
+
+      <h2>Kontakt</h2>
+      <p>Telefon: {firma.telefon}<br />Fax: {firma.fax}<br />E-Mail: <a href={`mailto:${firma.email}`}>{firma.email}</a></p>
+
+      <h2>Umsatzsteuer-ID</h2>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE 451023779</p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+      <h2>Logo</h2>
+      <p>Eva Vitting, Diplom-Designerin Visuelle Kommunikation, atelierohnetuer.de</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { display: grid; gap: 12px; max-width: 760px; }
+  .legal h2 { font-size: 1.375rem; margin-top: 20px; }
+  .legal h2:first-child { margin-top: 0; }
+</style>

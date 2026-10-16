@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import RefCard from '../../components/RefCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getReferenzen, absaetze, KATEGORIEN, type Referenz } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const alle = await getReferenzen();
+  return alle.map((referenz) => ({ params: { slug: referenz.id }, props: { referenz, alle } }));
+}
+
+interface Props {
+  referenz: Referenz;
+  alle: Referenz[];
+}
+const { referenz, alle } = Astro.props;
+const d = referenz.data;
+
+const steckbrief = [
+  ['Holzart', d.holzart],
+  ['Treppenform', d.treppenform],
+  ['Geländerfüllung', d.gelaender],
+  ['Oberfläche', d.oberflaeche],
+  ['Maße', d.masse],
+  ['Montagezeit', d.montagezeit],
+  ['Ort', d.ort],
+].filter(([, v]) => v) as [string, string][];
+
+// Ähnliche Projekte: gleiche Kategorie zuerst, dann gleiche Holzart
+const aehnlich = alle
+  .filter((r) => r.id !== referenz.id)
+  .map((r) => ({ r, score: (r.data.kategorie === d.kategorie ? 2 : 0) + (r.data.holzart === d.holzart ? 1 : 0) }))
+  .sort((a, b) => b.score - a.score || a.r.data.reihenfolge - b.r.data.reihenfolge)
+  .slice(0, 3)
+  .map((x) => x.r);
+
+const [titelbild, ...weitere] = d.bilder;
+const leistungLink = {
+  treppe: { href: '/holztreppen/', label: 'Mehr über Holztreppen nach Maß' },
+  renovierung: { href: '/treppe-renovieren/', label: 'Mehr über Treppenrenovierung' },
+  moebel: { href: '/moebel-kuechen/', label: 'Mehr über Möbel & Küchen' },
+}[d.kategorie];
+---
+
+<Base title={d.titel} description={d.kurz} image={titelbild.bild}>
+  <PageHero
+    crumbs={[{ label: 'Referenzen', href: '/referenzen/' }, { label: d.titel }]}
+    label={d.auszeichnung ?? KATEGORIEN[d.kategorie]}
+    titel={d.titel}
+    intro={d.kurz}
+  />
+
+  <section class="band band--tight projekt">
+    <div class="wrap">
+      <div class="projekt-grid">
+        <figure class="titelbild">
+          <Image src={titelbild.bild} alt={titelbild.alt} widths={[480, 700, 850]} sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchpriority="high" />
+        </figure>
+        <div class="stack-lg">
+          <div class="prose">
+            {absaetze(d.beschreibung).map((p) => <p>{p}</p>)}
+          </div>
+          <dl class="steckbrief">
+            {steckbrief.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+          </dl>
+          {d.auszeichnung && (
+            <p class="award-note"><span class="label">Auszeichnung</span><br />{d.auszeichnung}, vergeben vom Fachportal treppen.de</p>
+          )}
+          <a class="more" href={leistungLink.href}>{leistungLink.label} →</a>
+        </div>
+      </div>
+
+      {weitere.length > 0 && (
+        <div class="galerie">
+          <h2 class="visually-hidden">Weitere Fotos</h2>
+          {weitere.map((b) => (
+            <figure>
+              <Image src={b.bild} alt={b.alt} widths={[400, 600, 850]} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 380px" />
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band band--ahorn">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <h2>Ähnliche Projekte</h2>
+        <a class="link-arrow" href="/referenzen/">Alle Referenzen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+      <div class="refs">
+        {aehnlich.map((r) => <RefCard referenz={r} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand titel="Sie wünschen sich etwas Ähnliches?" />
+</Base>
+
+<style>
+  .projekt-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  @media (max-width: 900px) { .projekt-grid { grid-template-columns: 1fr; } }
+  .titelbild { margin: 0; }
+  .titelbild img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .award-note { font-size: var(--fs-small); }
+  .galerie { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .galerie figure { margin: 0; }
+  .galerie img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 900px) { .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .galerie { grid-template-columns: 1fr; } }
+</style>

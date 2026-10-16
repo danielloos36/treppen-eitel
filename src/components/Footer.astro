@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo-hell.png';
+
+interface Props {
+  firma: {
+    name: string; rechtsform: string; claim: string; strasse: string; plz: string; ort: string;
+    telefon: string; telefonLink: string; fax: string; email: string; region: string;
+    zeiten: { tage: string; uhrzeit: string }[];
+  };
+}
+const { firma } = Astro.props;
+const jahr = new Date().getFullYear();
+---
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="/">
+          <Image src={logo} alt="" width={52} height={52} densities={[1, 2]} />
+          <span><b>{firma.name}</b><small>{firma.claim}</small></span>
+        </a>
+        <p class="muted">{firma.region}</p>
+      </div>
+      <div class="stack">
+        <span class="label">Kontakt</span>
+        <address>
+          {firma.strasse}<br />{firma.plz} {firma.ort}<br />
+          Tel. <a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br />
+          Fax {firma.fax}<br />
+          <a href={`mailto:${firma.email}`}>{firma.email}</a>
+        </address>
+        <dl class="zeiten">
+          {firma.zeiten.map((z) => (<><dt>{z.tage}</dt><dd>{z.uhrzeit}</dd></>))}
+        </dl>
+      </div>
+      <div class="stack">
+        <span class="label">Leistungen</span>
+        <ul>
+          <li><a href="/holztreppen/">Holztreppen nach Maß</a></li>
+          <li><a href="/treppe-renovieren/">Treppen renovieren</a></li>
+          <li><a href="/gelaender-handlaeufe/">Geländer &amp; Handläufe</a></li>
+          <li><a href="/moebel-kuechen/">Möbel &amp; Küchen</a></li>
+          <li><a href="/referenzen/">Referenzen</a></li>
+          <li><a href="/ueber-uns/">Über uns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {jahr} {firma.rechtsform}</span>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-foot {
+    background: var(--schiefer) url('/texturen/holz-dunkel-1x.webp') 0 0 / 1600px 1000px;
+    background-image: image-set(url('/texturen/holz-dunkel-1x.webp') 1x, url('/texturen/holz-dunkel-2x.webp') 2x);
+    color: var(--leinen);
+    position: relative;
+    /* Baumkante oben; -2 × Kante, damit sie nicht mit der Kante eines Holzabschnitts darüber zusammenfällt */
+    margin-top: calc(var(--kante) * -2);
+    padding-block: calc(56px + var(--kante) * 2) 32px;
+    clip-path: var(--kante-oben);
+  }
+  .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .site-foot a { color: var(--leinen); }
+  .site-foot a:hover { color: var(--eiche-hell); }
+  .muted, .label { color: var(--eiche-hell); }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 52px; height: 52px; }
+  .brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; display: block; }
+  .brand small { display: block; font-size: 0.8125rem; color: var(--eiche-hell); }
+  address { font-style: normal; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .zeiten { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 0; font-variant-numeric: tabular-nums; }
+  .zeiten dt { color: var(--eiche-hell); }
+  .zeiten dd { margin: 0; }
+  .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #4a4541; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--fs-small); color: var(--eiche-hell); }
+  @media (max-width: 760px) { .site-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+</style>

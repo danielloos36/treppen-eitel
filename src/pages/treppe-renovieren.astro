@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Leistungsseite from '../components/Leistungsseite.astro';
+import { getReferenzen } from '../lib/data';
+import bild from '../assets/referenzen/steintreppe-mit-holzgelaender/02.jpg';
+import bildBeton from '../assets/referenzen/betontreppe-mit-eiche-belegt/01.jpg';
+
+const referenzen = await getReferenzen((r) => r.data.kategorie === 'renovierung');
+
+const moeglichkeiten = [
+  { titel: 'Beton- oder Stahltreppe mit Holz belegen', text: 'Wir setzen Tritt- und auf Wunsch Setzstufen aus Vollholz auf die bestehende Treppe. Die Überstände passen wir dem Verlauf der alten Kanten an.' },
+  { titel: 'Steintreppe erhalten und verkleiden', text: 'Bestehende Wangen verkleiden wir mit Blendwangen aus Holz. So bleibt die Substanz erhalten und die Treppe passt wieder zum Haus.' },
+  { titel: 'Neues Geländer für die alte Treppe', text: 'Ein Holzgeländer, das zum Stil des Hauses passt: mit Krümmlingen, profilierten Pfosten oder gedrechselten Stäben.' },
+  { titel: 'Alte Treppe ersetzen, Stil bewahren', text: 'Wo nichts zu retten ist, bauen wir eine neue Holztreppe im Charakter des Hauses, etwa im Stil der Gründerzeit.' },
+];
+
+const faq = [
+  { frage: 'Muss meine alte Treppe raus?', antwort: 'Meist nicht. Beton-, Stein- und Stahltreppen sind ein guter Unterbau für Holzstufen. Beim Termin vor Ort prüfen wir, was erhalten bleiben kann.' },
+  { frage: 'Wie lange ist die Treppe nicht benutzbar?', antwort: 'Weil wir alle Teile vorher in der Werkstatt passgenau fertigen, dauert die Montage meist nur einen Tag pro Etage.' },
+  { frage: 'Passt eine Renovierung zu einem Altbau?', antwort: 'Gerade dort. Für die Aufarbeitung einer Steintreppe in einem Haus aus der Jahrhundertwende wurden wir 2020 mit der „Treppe des Jahres“ in der Kategorie Renovation ausgezeichnet.' },
+  { frage: 'Was kostet eine Treppenrenovierung?', antwort: 'Das hängt vom Zustand der Treppe, der Holzart und dem Geländer ab. Nach der kostenlosen Beratung vor Ort erhalten Sie ein unverbindliches Angebot.' },
+];
+---
+
+<Leistungsseite
+  seo={{
+    title: 'Treppe renovieren: Beton- und Steintreppen mit Holz',
+    description: 'Treppenrenovierung im Odenwald: Beton-, Stein- und Stahltreppen mit Holz belegen, Wangen verkleiden, neues Geländer. Ausgezeichnet als „Treppe des Jahres 2020“.',
+  }}
+  serviceName="Treppenrenovierung"
+  label="Treppen renovieren"
+  titel="Aus alt wird schön: Treppen renovieren mit Holz"
+  intro="Eine alte Beton-, Stein- oder Stahltreppe muss nicht raus. Wir belegen sie mit Vollholz, verkleiden die Wangen und bauen ein neues Geländer. So bleibt die Substanz erhalten und die Treppe passt wieder zu Ihrem Haus."
+  bild={bild}
+  bildAlt="Renovierte Steintreppe mit weiß lackierten Blendwangen und Eichenhandlauf"
+  referenzen={referenzen}
+  referenzenTitel="Renovierungen aus unserer Werkstatt"
+  faq={faq}
+>
+  <section class="band band--ahorn">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Möglichkeiten</span>
+        <h2>So machen wir Ihre Treppe wieder schön</h2>
+      </div>
+      <div class="optionen">
+        {moeglichkeiten.map((m) => (
+          <div class="option">
+            <h3>{m.titel}</h3>
+            <p>{m.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <Image src={bildBeton} alt="Gewendelte Betontreppe, mit Tritt- und Setzstufen aus Eiche belegt" widths={[400, 600]} sizes="(max-width: 860px) 100vw, 560px" />
+      <div class="stack">
+        <span class="label">Treppe des Jahres 2020 · Renovation</span>
+        <h2>Werte bewahren, Bestehendes neu zeigen</h2>
+        <p>Die Jury des Fachportals treppen.de lobte an unserer Steintreppe mit Holzgeländer besonders die Kombination von Holz und Stein. Genau darum geht es bei jeder Renovierung: das Gute erhalten und mit Holz ergänzen, was fehlt.</p>
+        <div><a class="link-arrow" href="/referenzen/steintreppe-mit-holzgelaender/">Zum ausgezeichneten Projekt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
+      </div>
+    </div>
+  </section>
+</Leistungsseite>
+
+<style>
+  .optionen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .optionen { grid-template-columns: 1fr; } }
+  .option { padding: 24px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+  .option h3 { font-size: 1.375rem; }
+  .option p { color: var(--graphit); }
+</style>

@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo-dunkel.png';
+
+interface Props {
+  firma: { name: string; claim: string; telefon: string; telefonLink: string; email: string };
+}
+const { firma } = Astro.props;
+
+const nav = [
+  { href: '/holztreppen/', label: 'Holztreppen' },
+  { href: '/treppe-renovieren/', label: 'Renovierung' },
+  { href: '/moebel-kuechen/', label: 'Möbel & Küchen' },
+  { href: '/referenzen/', label: 'Referenzen' },
+  { href: '/ueber-uns/', label: 'Über uns' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => path.startsWith(href);
+---
+
+<header class="site-head">
+  <div class="topbar">
+    <div class="wrap">
+      <span class="topbar-info">Meisterbetrieb seit 1987 · 2 × „Treppe des Jahres“ · Kostenlose Beratung vor Ort</span>
+      <a href={`tel:${firma.telefonLink}`}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+        {firma.telefon}
+      </a>
+      <a href={`mailto:${firma.email}`}>{firma.email}</a>
+    </div>
+  </div>
+  <div class="wrap mainbar">
+    <a class="brand" href="/" aria-label={`${firma.name} – zur Startseite`}>
+      <Image src={logo} alt="" width={52} height={52} densities={[1, 2]} loading="eager" />
+      <span><b>{firma.name}</b><small>{firma.claim}</small></span>
+    </a>
+
+    <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li class="nav-kontakt"><a href="/kontakt/" aria-current={isActive('/kontakt/') ? 'page' : undefined}>Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="head-cta">
+      <a class="btn btn--primary" href="/kontakt/">Beratung anfragen</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+        <span class="visually-hidden">Menü</span>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('hauptnavigation');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>
+
+<style>
+  .site-head { position: relative; z-index: 10; }
+  .topbar { background: var(--schiefer); color: var(--leinen); font-size: 0.875rem; }
+  .topbar .wrap { display: flex; align-items: center; gap: 8px 24px; padding-block: 7px; }
+  .topbar-info { margin-right: auto; color: var(--eiche-hell); }
+  .topbar a { color: var(--leinen); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
+  .topbar a:hover { color: var(--eiche-hell); }
+  .mainbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--schiefer); min-width: 0; }
+  .brand img { width: 52px; height: 52px; flex: none; }
+  .brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; display: block; white-space: nowrap; }
+  .brand small { display: block; font-size: 0.8125rem; color: var(--graphit); }
+  .brand:hover { color: var(--schiefer); }
+
+  .site-nav { margin-left: auto; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+  .site-nav a { color: var(--schiefer); text-decoration: none; font-weight: 600; font-size: 1rem; padding-block: 6px; white-space: nowrap; }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--nussbaum); }
+  .site-nav a[aria-current='page'] { border-bottom: 1.5px solid var(--nussbaum); }
+  .nav-kontakt { display: none; }
+
+  .head-cta { display: flex; align-items: center; gap: 16px; }
+  .head-cta .btn { white-space: nowrap; }
+  .menu-btn { display: none; background: none; border: 0; padding: 8px; color: var(--schiefer); cursor: pointer; }
+
+  @media (max-width: 1200px) {
+    .head-cta { margin-left: auto; }
+    .menu-btn { display: inline-flex; }
+    .site-nav {
+      display: none;
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--leinen);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 12px 24px -16px rgb(43 40 38 / 0.35);
+      padding: 8px var(--gutter-r) 20px var(--gutter-l);
+    }
+    .site-nav.is-open { display: block; }
+    .site-nav ul { flex-direction: column; gap: 0; max-width: var(--wrap); margin-inline: auto; }
+    .site-nav li { border-bottom: 1px solid var(--line); }
+    .site-nav a { display: block; padding: 14px 0; font-size: 1.125rem; border-bottom: 0 !important; }
+    .nav-kontakt { display: block; }
+  }
+  @media (max-width: 1000px) {
+    .topbar-info { display: none; }
+    .topbar .wrap { justify-content: flex-end; }
+  }
+  @media (max-width: 760px) {
+    .topbar, .head-cta .btn { display: none; }
+  }
+  @media (max-width: 420px) {
+    .brand b { white-space: normal; }
+    .brand small { display: none; }
+    .brand b { font-size: 1.0625rem; }
+    .brand img { width: 44px; height: 44px; }
+  }
+</style>

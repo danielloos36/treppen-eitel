@@ -1,0 +1,111 @@
+---
+import Leistungsseite from '../components/Leistungsseite.astro';
+import Grundriss from '../components/Grundriss.astro';
+import { getReferenzen } from '../lib/data';
+import bild from '../assets/referenzen/historische-treppe-eiche/02.jpg';
+
+const referenzen = await getReferenzen((r) => r.data.kategorie === 'treppe');
+
+const formen = [
+  { form: 'gerade', titel: 'Gerade Treppe', text: 'Einfach zu begehen und zu bauen. Braucht in der Länge den meisten Platz.' },
+  { form: 'viertel', titel: 'Viertelgewendelt', text: 'Ändert die Laufrichtung um 90°. Passt gut in eine Raumecke.' },
+  { form: 'halb', titel: 'Halbgewendelt', text: 'Wendet um 180° und spart so viel Grundfläche. Ideal für schmale Treppenhäuser.' },
+  { form: 'podest', titel: 'Podesttreppe', text: 'Zwei Läufe mit Zwischenpodest. Bequem, mit Platz zum Ausruhen.' },
+] as const;
+
+const hoelzer = [
+  ['Eiche', 'Hart und robust, mit markanter Maserung. Der Klassiker für stark genutzte Treppen.'],
+  ['Buche', 'Hart, gleichmäßig und hell. Wirkt ruhig und lässt sich gut lackieren.'],
+  ['Esche', 'Zäh und elastisch, mit lebhafter Maserung. Gut für geschwungene Bauteile.'],
+  ['Ahorn', 'Sehr hell und fein. Passt zu hellen, modernen Räumen.'],
+  ['Lärche', 'Rötlich und harzreich. Gibt Treppen einen warmen, rustikalen Charakter.'],
+  ['Fichte', 'Leicht und preiswert. Gut für Dachboden- und Leitertreppen.'],
+];
+
+const faq = [
+  { frage: 'Wie viel Platz braucht eine Holztreppe?', antwort: 'Das hängt von Geschosshöhe und Treppenform ab. Eine steile Dachbodentreppe kommt mit 1,5 bis 2 m² aus, eine bequeme Wohnhaustreppe braucht mehr. Wir planen beim Aufmaß vor Ort, was in Ihren Raum passt.' },
+  { frage: 'Was ist der Unterschied zwischen eingestemmt und aufgesattelt?', antwort: 'Bei eingestemmten Treppen sitzen die Stufen in Nuten in den Wangen, die Seiten bleiben geschlossen. Bei aufgesattelten Treppen liegen die Stufen oben auf den Wangen, die Stufenenden sind von der Seite sichtbar.' },
+  { frage: 'Geölt oder lackiert?', antwort: 'Biologisch geölte Oberflächen fühlen sich natürlich an und lassen sich stellenweise ausbessern. Lackierte und versiegelte Oberflächen sind besonders pflegeleicht. Wir beraten Sie, was zu Ihrem Alltag passt.' },
+  { frage: 'Wie lange dauert es von der Anfrage bis zur fertigen Treppe?', antwort: 'Nach Aufmaß und Planung fertigen wir alle Teile in unserer Werkstatt. Die Montage selbst dauert bei den meisten Treppen nur einen Tag. Den genauen Zeitplan besprechen wir mit Ihnen beim Angebot.' },
+];
+---
+
+<Leistungsseite
+  seo={{
+    title: 'Holztreppen nach Maß aus dem Odenwald',
+    description: 'Holztreppen nach Maß vom Meisterbetrieb in Reichelsheim: gerade, gewendelt oder mit Podest, aus Eiche, Buche, Esche oder Ahorn. Montage meist an einem Tag.',
+  }}
+  serviceName="Holztreppen nach Maß"
+  label="Holztreppen nach Maß"
+  titel="Holztreppen, die genau in Ihr Haus passen"
+  intro="Jede Treppe planen wir für Ihren Grundriss, fertigen sie in unserer Werkstatt in Reichelsheim und bauen sie selbst ein. Ob gerade oder gewendelt, eingestemmt oder aufgesattelt: Nach über 35 Jahren im Treppenbau finden wir auch für ungewöhnliche Räume eine Lösung."
+  bild={bild}
+  bildAlt="Eichentreppe über zwei Geschosse mit Balustergeländer in einem hellen Flur"
+  referenzen={referenzen}
+  referenzenTitel="Treppen aus unserer Werkstatt"
+  faq={faq}
+>
+  <section class="band band--ahorn">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Treppenformen</span>
+        <h2>Welche Form passt in Ihren Raum?</h2>
+        <p>Die Form richtet sich nach Platz, Raumhöhe und danach, wo die Treppe ankommen soll. Der braune Pfeil zeigt die Laufrichtung nach oben.</p>
+      </div>
+      <div class="formen">
+        {formen.map((f) => (
+          <div class="form">
+            <Grundriss form={f.form} />
+            <h3>{f.titel}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap duo">
+      <div class="stack">
+        <span class="label">Darauf können Sie sich verlassen</span>
+        <h2>Was alle unsere Treppen gemeinsam haben</h2>
+        <p>Unsere Verbindungen sind auf Stabilität und eine lange Lebensdauer ausgelegt. Geländerstäbe drechseln wir selbst, Handläufe schnitzen wir, Krümmlinge leimen wir aus einem Stück.</p>
+      </div>
+      <ul class="check-list">
+        <li>Erfüllt alle Sicherheitsanforderungen der DIN-Normen</li>
+        <li>Bestmöglicher Schallschutz als Standard</li>
+        <li>Kindersicher auf Wunsch: Stababstand höchstens 12 cm, kein Leitereffekt</li>
+        <li>Abgelagertes Holz, größtenteils aus Wäldern der Region</li>
+        <li>Biologisch geölt oder lackiert und versiegelt</li>
+        <li>Kombinierbar mit Metall, Glas und Stein</li>
+        <li>Montage bei den meisten Treppen an einem Tag</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Holzarten</span>
+        <h2>Das richtige Holz für Ihre Treppe</h2>
+      </div>
+      <dl class="hoelzer">
+        {hoelzer.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+</Leistungsseite>
+
+<style>
+  .formen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  @media (max-width: 900px) { .formen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .form { display: grid; gap: 10px; justify-items: start; align-content: start; }
+  .form h3 { font-size: 1.25rem; }
+  .form p { font-size: var(--fs-small); color: var(--graphit); }
+  .hoelzer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .hoelzer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hoelzer { grid-template-columns: 1fr; } }
+  .hoelzer div { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+  .hoelzer dt { font-family: var(--font-display); font-size: 1.25rem; }
+  .hoelzer dd { margin: 0; color: var(--graphit); font-size: var(--fs-small); }
+</style>

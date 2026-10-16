@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { KATEGORIEN, merkmale, type Referenz } from '../lib/data';
+
+interface Props {
+  referenz: Referenz;
+  headingLevel?: 'h2' | 'h3';
+}
+const { referenz, headingLevel: H = 'h3' } = Astro.props;
+const d = referenz.data;
+const titelbild = d.bilder[0];
+const auszeichnung = d.auszeichnung?.split(' · ')[0];
+---
+
+<a class="ref" href={`/referenzen/${referenz.id}/`} data-kategorie={d.kategorie}>
+  <figure>
+    <Image src={titelbild.bild} alt={titelbild.alt} widths={[400, 600, 850]} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 380px" />
+  </figure>
+  <p class="meta">
+    {auszeichnung && <><span class="award">{auszeichnung}</span> · </>}
+    {[KATEGORIEN[d.kategorie], ...merkmale(referenz)].join(' · ')}
+  </p>
+  <H class="ref-title">{d.titel}</H>
+  <p class="kurz">{d.kurz}</p>
+</a>
+
+<style>
+  .ref { display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; }
+  figure { margin: 0 0 4px; overflow: hidden; }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+  .ref:hover img { transform: scale(1.03); }
+  .ref-title { font-size: 1.3125rem; line-height: 1.25; }
+  .ref:hover .ref-title { color: var(--nussbaum); }
+  .kurz { font-size: var(--fs-small); color: var(--graphit); }
+</style>

@@ -1,0 +1,76 @@
+---
+import Leistungsseite from '../components/Leistungsseite.astro';
+import { getReferenzen } from '../lib/data';
+import bild from '../assets/referenzen/historische-treppe-eiche/03.jpg';
+
+const ausgewaehlt = ['historische-treppe-eiche', 'laerchenholz-treppe-art-deco', 'steintreppe-mit-holzgelaender', 'wangentreppe-gruenderzeit', 'ahorntreppe-mit-galerie', 'eschentreppe-offener-wohnraum'];
+const referenzen = (await getReferenzen((r) => ausgewaehlt.includes(r.id))).sort((a, b) => ausgewaehlt.indexOf(a.id) - ausgewaehlt.indexOf(b.id));
+
+const fuellungen = [
+  ['Gedrechselte Stäbe und Baluster', 'In unserer Werkstatt gedrechselt, klassisch oder im Stil des Hauses.'],
+  ['Profilierte Brettchen', 'Auch mit Aussparungen, etwa oval im Stil der Gründerzeit.'],
+  ['Holzstäbe', 'Schlicht, rund oder eckig, eingestemmt in Wange und Handlauf.'],
+  ['Edelstahlstäbe', 'Geschliffen und leicht in der Wirkung. Passt zu modernen Räumen.'],
+  ['Glas oder Drahtseil', 'Für offene Durchblicke, gefertigt mit Partnerbetrieben.'],
+];
+
+const faq = [
+  { frage: 'Kann ich nur das Geländer erneuern lassen?', antwort: 'Ja. Wir bauen neue Geländer und Handläufe an bestehende Treppen, auch an Stein- und Betontreppen.' },
+  { frage: 'Wie wird ein Geländer kindersicher?', antwort: 'Die Abstände der Geländerstäbe halten wir auf höchstens 12 cm, und wir vermeiden waagerechte Elemente, die zum Klettern einladen.' },
+  { frage: 'Bauen Sie auch Galerie- und Brüstungsgeländer?', antwort: 'Ja. Oft geht das Treppengeländer nahtlos in die Galerie über, wie bei unserer Ahorntreppe mit Geländergalerie.' },
+];
+---
+
+<Leistungsseite
+  seo={{
+    title: 'Treppengeländer & Handläufe aus Holz',
+    description: 'Treppengeländer und Handläufe vom Schreiner: gedrechselte Stäbe, geschnitzte Handläufe, Krümmlinge, Edelstahl oder Glas. Kindersicher nach DIN. Aus Reichelsheim im Odenwald.',
+  }}
+  serviceName="Treppengeländer und Handläufe"
+  label="Geländer & Handläufe"
+  titel="Geländer und Handläufe, die man gern anfasst"
+  intro="Der Handlauf ist das Teil einer Treppe, das man jeden Tag berührt. Wir schnitzen Handläufe, leimen durchgehende Krümmlinge und drechseln Geländerstäbe selbst. Für neue Treppen ebenso wie für bestehende."
+  bild={bild}
+  bildAlt="Geschnitzter Antrittskrümmling aus Eiche in Spiralform"
+  referenzen={referenzen}
+  referenzenTitel="Geländer aus unserer Werkstatt"
+  faq={faq}
+  ablauf={false}
+>
+  <section class="band band--ahorn">
+    <div class="wrap duo">
+      <div class="stack">
+        <span class="label">Geländerfüllungen</span>
+        <h2>Vom gedrechselten Baluster bis zum Edelstahlstab</h2>
+        <p>Die Füllung bestimmt, wie offen oder geschlossen eine Treppe wirkt. Standardmaterialien verarbeiten wir selbst, für Sonderanfertigungen arbeiten wir mit langjährigen Partnerbetrieben zusammen.</p>
+      </div>
+      <dl class="liste">
+        {fuellungen.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap duo">
+      <div class="stack">
+        <span class="label">Handläufe</span>
+        <h2>Krümmlinge aus einem Stück</h2>
+        <p>Ein guter Handlauf führt ohne Absatz von unten nach oben. Dafür leimen wir Krümmlinge, die dem Schwung der Treppe folgen, und schnitzen Antrittsschnecken von Hand. Profile wählen Sie nach Stil und Griffgefühl, zum Beispiel ein klassisches Omega-Profil oder ein Griffrillenprofil.</p>
+      </div>
+      <ul class="check-list">
+        <li>Durchgehende Handläufe mit Krümmlingen in Wendelungen</li>
+        <li>Handgeschnitzte Antrittskrümmlinge und Schnecken</li>
+        <li>Profile passend zum Stil des Hauses</li>
+        <li>Brüstungs- und Galeriegeländer aus einem Guss</li>
+        <li>Kindersicher: Stababstand höchstens 12 cm</li>
+      </ul>
+    </div>
+  </section>
+</Leistungsseite>
+
+<style>
+  .liste { margin: 0; display: grid; border-top: 1px solid var(--feld-rand); }
+  .liste div { padding: 16px 0; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 4px; }
+  .liste dt { font-family: var(--font-display); font-size: 1.25rem; }
+  .liste dd { margin: 0; color: var(--graphit); font-size: var(--fs-small); }
+</style>

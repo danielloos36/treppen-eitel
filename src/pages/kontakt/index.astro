@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Kontaktformular from '../../components/Kontaktformular.astro';
+import { getFirma } from '../../lib/data';
+
+const firma = await getFirma();
+const adresse = `${firma.strasse}, ${firma.plz} ${firma.ort}`;
+const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${firma.rechtsform}, ${adresse}`)}`;
+---
+
+<Base
+  title="Kontakt & Beratung"
+  description={`Kostenlose Beratung vor Ort: Rufen Sie uns an unter ${firma.telefon} oder schreiben Sie uns. ${firma.name}, ${adresse}.`}
+>
+  <PageHero
+    crumbs={[{ label: 'Kontakt' }]}
+    label="Kontakt"
+    titel="Erzählen Sie uns von Ihrer Treppe"
+    intro="Rufen Sie uns an oder schreiben Sie uns ein paar Zeilen. Wir melden uns innerhalb von zwei Werktagen und vereinbaren einen kostenlosen Termin bei Ihnen vor Ort."
+  />
+
+  <section class="band band--tight">
+    <div class="wrap kontakt">
+      <Kontaktformular />
+      <aside class="stack-lg">
+        <div class="stack">
+          <h2 class="h3">Direkt erreichen</h2>
+          <dl class="daten">
+            <dt>Telefon</dt><dd><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></dd>
+            <dt>Fax</dt><dd>{firma.fax}</dd>
+            <dt>E-Mail</dt><dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>
+          </dl>
+        </div>
+        <div class="stack">
+          <h2 class="h3">Erreichbarkeit</h2>
+          <dl class="daten zeiten">
+            {firma.zeiten.map((z) => <><dt>{z.tage}</dt><dd>{z.uhrzeit}</dd></>)}
+          </dl>
+          <p class="muted">Beratungstermine bei Ihnen vor Ort nach Vereinbarung.</p>
+        </div>
+        <div class="stack">
+          <h2 class="h3">Werkstatt</h2>
+          <address>{firma.rechtsform}<br />{firma.strasse}<br />{firma.plz} {firma.ort}</address>
+          <a class="more" href={routeUrl} rel="noopener">Route planen (Google Maps) →</a>
+          <p class="muted">{firma.region}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kontakt { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  @media (max-width: 900px) { .kontakt { grid-template-columns: 1fr; } }
+  .h3 { font-size: var(--fs-h3); }
+  .daten { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; }
+  .daten dt { color: var(--graphit); }
+  .daten dd { margin: 0; font-weight: 700; }
+  .daten a { color: var(--schiefer); }
+  .zeiten { font-variant-numeric: tabular-nums; }
+  address { font-style: normal; }
+</style>

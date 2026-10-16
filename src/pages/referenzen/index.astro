@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import RefCard from '../../components/RefCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getReferenzen, KATEGORIEN } from '../../lib/data';
+
+const referenzen = await getReferenzen();
+const anzahl = (k: string) => referenzen.filter((r) => r.data.kategorie === k).length;
+const filter = [
+  { value: 'alle', label: 'Alle', n: referenzen.length },
+  ...Object.entries(KATEGORIEN).map(([value, label]) => ({ value, label, n: anzahl(value) })),
+].filter((f) => f.n > 0);
+---
+
+<Base
+  title="Referenzen: Holztreppen, Renovierungen und Möbel"
+  description="Eine Auswahl unserer Treppen und Möbel aus Vollholz: von der prämierten historischen Eichentreppe bis zur Leitertreppe für den Dachboden. Mit Holzart, Form und Montagezeit."
+  image={referenzen[0].data.bilder[0].bild}
+>
+  <PageHero
+    crumbs={[{ label: 'Referenzen' }]}
+    label="Referenzen"
+    titel="Jede Treppe ein Einzelstück"
+    intro="Eine Auswahl aus über 1.000 Treppen und vielen Möbelstücken, die wir in unserer Werkstatt gefertigt haben. Zu jedem Projekt finden Sie Holzart, Form und Montagezeit."
+  />
+
+  <section class="band band--tight">
+    <div class="wrap">
+      <div class="filter" role="group" aria-label="Referenzen filtern" hidden>
+        {filter.map((f, i) => (
+          <button type="button" data-filter={f.value} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label} <span>{f.n}</span>
+          </button>
+        ))}
+      </div>
+      <div class="refs">
+        {referenzen.map((r) => <RefCard referenz={r} headingLevel="h2" />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand titel="Ihre Treppe könnte die nächste sein" />
+</Base>
+
+<script>
+  const leiste = document.querySelector<HTMLElement>('.filter');
+  if (leiste) {
+    leiste.hidden = false;
+    const karten = document.querySelectorAll<HTMLElement>('.refs > .ref');
+    leiste.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      const wert = btn.dataset.filter;
+      leiste.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      karten.forEach((k) => { k.hidden = wert !== 'alle' && k.dataset.kategorie !== wert; });
+    });
+  }
+</script>
+
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 40px; border-bottom: 1px solid var(--feld-rand); }
+  .filter button {
+    font: 700 1rem/1 var(--font-body);
+    color: var(--graphit);
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    padding: 12px 0;
+    cursor: pointer;
+  }
+  .filter button span { font-weight: 400; margin-left: 2px; }
+  .filter button:hover { color: var(--schiefer); }
+  .filter button[aria-pressed='true'] { color: var(--schiefer); border-bottom-color: var(--nussbaum); }
+  .refs :global([hidden]) { display: none; }
+</style>

@@ -1,0 +1,98 @@
+---
+import '@fontsource/young-serif/400.css';
+import '@fontsource-variable/nunito-sans';
+import '../styles/global.css';
+import '../styles/kanten.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCallBar from '../components/MobileCallBar.astro';
+import { getFirma } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Bild für Social-Media-Vorschau (importiertes Asset) */
+  image?: ImageMetadata;
+  noindex?: boolean;
+  /** Zusätzliche strukturierte Daten (JSON-LD) */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, image, noindex = false, schema = [] } = Astro.props;
+// Dezente Holzmaserung auf dem ganzen Seitenhintergrund (statt nur in den Holzabschnitten)
+const HOLZ_HINTERGRUND = false;
+const firma = await getFirma();
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${firma.name}`;
+
+let ogImage: string | undefined;
+if (image) {
+  const { getImage } = await import('astro:assets');
+  const og = await getImage({ src: image, width: 1200, format: 'jpg' });
+  ogImage = new URL(og.src, site).href;
+}
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': new URL('/#firma', site).href,
+  name: firma.name,
+  legalName: firma.rechtsform,
+  description: 'Meisterbetrieb für Holztreppen nach Maß, Treppenrenovierung, Geländer sowie Möbel und Küchen aus Vollholz.',
+  url: site.href,
+  telephone: firma.telefonLink,
+  faxNumber: firma.fax,
+  email: firma.email,
+  foundingDate: '1987-05',
+  founder: { '@type': 'Person', name: 'Reinhard Eitel' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: firma.strasse,
+    postalCode: firma.plz,
+    addressLocality: firma.ort,
+    addressRegion: 'Hessen',
+    addressCountry: 'DE',
+  },
+  areaServed: ['Odenwald', 'Bergstraße', 'Darmstadt-Dieburg'],
+  award: ['Treppe des Jahres 2017 – Kategorie Tradition', 'Treppe des Jahres 2020 – Kategorie Renovation'],
+  knowsAbout: ['Holztreppen', 'Treppenrenovierung', 'Treppengeländer', 'Massivholzmöbel', 'Küchen aus Vollholz'],
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#F6F1E9" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={firma.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
+  </head>
+  <body class:list={[{ 'holz-hintergrund': HOLZ_HINTERGRUND }]}>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <Header firma={firma} />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer firma={firma} />
+    <MobileCallBar firma={firma} />
+  </body>
+</html>

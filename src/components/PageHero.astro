@@ -1,0 +1,59 @@
+---
+interface Props {
+  label?: string;
+  titel: string;
+  intro?: string;
+  /** Brotkrumen ohne Startseite, letzter Eintrag = aktuelle Seite */
+  crumbs: { label: string; href?: string }[];
+}
+const { label, titel, intro, crumbs } = Astro.props;
+const site = Astro.site!;
+const items = [{ label: 'Startseite', href: '/' }, ...crumbs];
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href ?? Astro.url.pathname, site).href,
+  })),
+};
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class:list={['page-hero', { 'page-hero--split': hasAside }]}>
+  <div class="wrap">
+    <div class="page-hero-text">
+      <nav class="breadcrumbs" aria-label="Brotkrumen">
+        <ol>
+          {items.map((c, i) =>
+            i < items.length - 1 && c.href ? <li><a href={c.href}>{c.label}</a></li> : <li aria-current="page">{c.label}</li>,
+          )}
+        </ol>
+      </nav>
+      {label && <span class="label">{label}</span>}
+      <h1>{titel}</h1>
+      {intro && <p class="lead">{intro}</p>}
+      <slot />
+    </div>
+    {hasAside && <div class="page-hero-aside"><slot name="aside" /></div>}
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
+
+<style>
+  .page-hero .wrap { padding-block: clamp(28px, 4vw, 48px) clamp(40px, 6vw, 72px); }
+  .page-hero-text { display: grid; gap: 20px; align-content: center; }
+  .page-hero h1 { max-width: 18em; }
+  .page-hero--split .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .page-hero-aside :global(img) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  @media (max-width: 860px) {
+    .page-hero--split .wrap { grid-template-columns: 1fr; }
+  }
+</style>

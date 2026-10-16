@@ -1,0 +1,18 @@
+titel: "Rustikale Ahorntreppe mit Geländergalerie"
+kategorie: "treppe"
+kurz: "Aufgesattelte Ahorntreppe, deren Geländer oben in eine Galerie übergeht."
+beschreibung: "Die Stufen dieser Ahorntreppe sind auf die Wangen aufgesattelt. Als Geländerfüllung sind geschliffene Edelstahlstäbe in Handlauf und Geländerschwelle eingestemmt. Oben geht das Geländer mit dem Austrittspfosten in die Galerie über."
+holzart: "Ahorn"
+treppenform: "im Antritt viertelgewendelt"
+gelaender: "geschliffene Edelstahlstäbe"
+oberflaeche: "geölt"
+montagezeit: "1 Tag"
+startseite: true
+reihenfolge: 6
+bilder:
+  - bild: ../../assets/referenzen/ahorntreppe-mit-galerie/01.jpg
+    alt: "Rustikale Ahorntreppe mit Geländergalerie"
+  - bild: ../../assets/referenzen/ahorntreppe-mit-galerie/02.jpg
+    alt: "Rustikale Ahorntreppe mit Geländergalerie, Ansicht 2"
+  - bild: ../../assets/referenzen/ahorntreppe-mit-galerie/03.jpg
+    alt: "Rustikale Ahorntreppe mit Geländergalerie, Ansicht 3"
