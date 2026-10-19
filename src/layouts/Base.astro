@@ -3,6 +3,7 @@ import '@fontsource/young-serif/400.css';
 import '@fontsource-variable/nunito-sans';
 import '../styles/global.css';
 import '../styles/kanten.css';
+import '../styles/animationen.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
@@ -73,6 +74,14 @@ const business = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#F6F1E9" />
+    <script is:inline>
+      // Animationen nur, wenn das System keine reduzierte Bewegung wünscht.
+      // Sicherung: Läuft das Animationsskript nicht, wird nach 3 s alles normal angezeigt.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-anim');
+        setTimeout(function () { if (!window.__werkstattAnim) document.documentElement.classList.remove('js-anim'); }, 3000);
+      }
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
@@ -94,5 +103,8 @@ const business = {
     </main>
     <Footer firma={firma} />
     <MobileCallBar firma={firma} />
+    <script>
+      import '../scripts/werkstatt';
+    </script>
   </body>
 </html>

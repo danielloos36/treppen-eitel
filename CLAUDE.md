@@ -24,4 +24,5 @@ Kommunikation mit dem User auf **Deutsch**. Vorgehen **Schritt für Schritt**, E
 - Inhaltsmodell immer in `keystatic.config.ts` **und** `src/content.config.ts` ändern
 - Design-Tokens nur in `src/styles/global.css`; Young Serif nie fett setzen
 - Keine Pillen/Rahmen-Buttons; Holzflächen + Baumkante sind das Erkennungsmerkmal (siehe Style Guide, Abschnitt „Holzoptik & Baumkante“)
+- Animationen: `src/scripts/werkstatt.ts` + `src/styles/animationen.css`; Kanten (auch Säge-Varianten) nur über `python3 design/werkzeuge/kanten-generator.py` neu erzeugen
 - Visuelle Prüfung: Headless-Chrome rendert mind. 500 px breit – für Mobil-Screenshots Geräte-Emulation per DevTools-Protokoll nutzen

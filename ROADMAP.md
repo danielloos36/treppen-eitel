@@ -20,6 +20,9 @@ Schritt für Schritt. Haken setzen, wenn erledigt.
 - [x] Wireframe übersprungen – direkt als echte Seite umgesetzt (Styleprobe war bereits Startseiten-Ausschnitt)
 - [x] Überarbeitung „weniger KI-Look“: Holzflächen mit Baumkante, keine Pillen, weniger Rahmen, eckige Fotos
 - [ ] Entscheidung: Holzmaserung zusätzlich auf ganzem Hintergrund? (Schalter in Base.astro)
+- [x] Holztextur in 1x/2x, 4-fach gerendert (scharf auf Retina)
+- [x] Werkstatt-Animationen: Säge schneidet Baumkante, Header-Schnitt beim ersten Besuch, Grundrisse zeichnen sich, Zollstock-Maßlinie, Hobelspan, Seitenwechsel als Brett
+- [ ] Animationen im echten Browser testen (Desktop + Handy) → Feedback: zu viel / genau richtig?
 - [ ] Startseite & Unterseiten im Browser durchsehen → Freigabe
 - [ ] Weitere Ideen gegen den KI-Look: beschriftete Fotos (Werkzeichnung), Werkstatt-Schrift für Maße, asymmetrisches Referenz-Layout
 

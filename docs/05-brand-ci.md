@@ -102,7 +102,7 @@ Zeilenlänge Fließtext max. ~68 Zeichen.
 - **Linien:** Trenner 1 px Eiche; betonte Linien 2 px Schiefer
 - **Schatten:** keine; Tiefe über Holzflächen
 - **Icons:** dünne Linien-Icons, Farbe Nussbaum – passend zum gezeichneten Logo
-- **Animation:** sparsam – sanftes Zoomen von Fotos beim Überfahren, sonst nichts
+- **Animation:** nur die Werkstatt-Animationen (siehe unten) und sanftes Zoomen von Fotos beim Überfahren
 
 ## Holzoptik & Baumkante (Erkennungsmerkmal)
 
@@ -118,6 +118,25 @@ Zeilenlänge Fließtext max. ~68 Zeichen.
   - Räuchereiche: `bg=2B2826&line=8C6A4A&a=0.42&rings=38&seed=7`
   - Leinen (ganzer Hintergrund): `bg=F6F1E9&line=8A5A32&a=0.10&rings=38&seed=5`
 - **Nicht:** Holzfotos von Stockseiten, Holz hinter Fließtext auf weißen Seiten, starke Kontraste in der Maserung
+
+## Werkstatt-Animationen
+
+Code: `src/scripts/werkstatt.ts` (≈ 4 KB, keine Bibliotheken) + `src/styles/animationen.css`.
+
+| Animation | Auslöser | Häufigkeit |
+|---|---|---|
+| **Säge schneidet die Baumkante** – Sägeblatt (Strichzeichnung im Logo-Stil) fährt an der Oberkante eines Holzabschnitts entlang, dahinter entsteht die Baumkante, Späne fallen | Abschnitt scrollt ins Bild (Oberkante bei ~78 % Bildschirmhöhe) | einmal pro Abschnitt und Seitenaufruf; beim Laden schon sichtbare Abschnitte bleiben fertig gesägt |
+| **Schnitt unter dem Header** – kleines Sägeblatt zieht die Linie unter der Navigation | erster Besuch | einmal pro Browser (`localStorage`) |
+| **Grundrisse zeichnen sich** – Umriss → Stufen → Laufpfeil, wie mit dem Bleistift | Zeichnung scrollt ins Bild | einmal |
+| **Maßlinie wie ein Zollstock** – Linien ziehen sich von der Beschriftung nach außen | Maßlinie scrollt ins Bild | einmal |
+| **Hobelspan** – kleiner Span rollt sich aus dem Haupt-Button | Maus über dem Button | bei jedem Überfahren (nur Geräte mit Maus) |
+| **Seitenwechsel** – neue Seite schiebt sich wie ein Brett herein, Header bleibt stehen | Klick auf internen Link | jedes Mal (Chrome, Edge, Safari; Firefox wechselt ohne Effekt) |
+
+**Regeln:**
+- Nichts verdeckt oder verzögert Inhalte; alles läuft höchstens einmal (außer Hover/Seitenwechsel).
+- Bei „Bewegung reduzieren“ im Betriebssystem: keine Animation, sofort das fertige Ergebnis.
+- Ohne JavaScript: alles normal sichtbar. Sicherung: Lädt das Skript nicht, schaltet sich der Animationsmodus nach 3 s selbst ab.
+- Die Säge-Formen der Kanten erzeugt `design/werkzeuge/kanten-generator.py` mit (Regeln `.saegt` in `kanten.css`).
 
 ## Bildsprache
 
