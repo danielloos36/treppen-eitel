@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo/logo-dunkel.png';
+import logoHell from '../assets/logo/logo-hell.png';
 
 interface Props {
   firma: { name: string; claim: string; telefon: string; telefonLink: string; email: string };
+  /** Header liegt transparent über einem Bild-Banner (helle Schrift, helles Logo) */
+  transparent?: boolean;
 }
-const { firma } = Astro.props;
+const { firma, transparent = false } = Astro.props;
 
 const nav = [
   { href: '/holztreppen/', label: 'Holztreppen' },
@@ -16,22 +19,13 @@ const nav = [
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
+const telefonIcon = 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2';
 ---
 
-<header class="site-head">
-  <div class="topbar">
-    <div class="wrap">
-      <span class="topbar-info">Meisterbetrieb seit 1987 · 2 × „Treppe des Jahres“ · Kostenlose Beratung vor Ort</span>
-      <a href={`tel:${firma.telefonLink}`}>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-        {firma.telefon}
-      </a>
-      <a href={`mailto:${firma.email}`}>{firma.email}</a>
-    </div>
-  </div>
-  <div class="wrap mainbar">
+<header class:list={['site-head', { 'site-head--transparent auf-dunkel': transparent }]} data-kopf>
+  <div class="wrap kopfzeile">
     <a class="brand" href="/" aria-label={`${firma.name} – zur Startseite`}>
-      <Image src={logo} alt="" width={52} height={52} densities={[1, 2]} loading="eager" />
+      <Image src={transparent ? logoHell : logo} alt="" width={46} height={46} densities={[1, 2]} loading="eager" />
       <span><b>{firma.name}</b><small>{firma.claim}</small></span>
     </a>
 
@@ -40,89 +34,173 @@ const isActive = (href: string) => path.startsWith(href);
         {nav.map((item) => (
           <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li class="nav-kontakt"><a href="/kontakt/" aria-current={isActive('/kontakt/') ? 'page' : undefined}>Kontakt</a></li>
+        <li class="nur-mobil"><a href="/kontakt/" aria-current={isActive('/kontakt/') ? 'page' : undefined}>Kontakt</a></li>
+        <li class="nur-mobil"><a href={`tel:${firma.telefonLink}`}>Anrufen: {firma.telefon}</a></li>
       </ul>
     </nav>
 
     <div class="head-cta">
+      <a class="rund" href={`tel:${firma.telefonLink}`} aria-label={`Anrufen: ${firma.telefon}`} title={firma.telefon}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d={telefonIcon} /></svg>
+      </a>
       <a class="btn btn--primary" href="/kontakt/">Beratung anfragen</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+      <button class="menu-btn rund" type="button" aria-expanded="false" aria-controls="hauptnavigation">
         <span class="visually-hidden">Menü</span>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
       </button>
     </div>
   </div>
 </header>
 
 <script>
+  const kopf = document.querySelector<HTMLElement>('[data-kopf]');
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('hauptnavigation');
   btn?.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!open));
     nav?.classList.toggle('is-open', !open);
+    kopf?.classList.toggle('menue-offen', !open);
   });
+  // Beim Scrollen: Header bleibt oben, wird kompakter und bekommt einen Hintergrund
+  if (kopf) {
+    const pruefen = () => kopf.classList.toggle('ist-gescrollt', window.scrollY > 24);
+    pruefen();
+    window.addEventListener('scroll', pruefen, { passive: true });
+  }
 </script>
 
 <style>
-  .site-head { position: relative; z-index: 10; }
-  .topbar { background: var(--schiefer); color: var(--leinen); font-size: 0.875rem; }
-  .topbar .wrap { display: flex; align-items: center; gap: 8px 24px; padding-block: 7px; }
-  .topbar-info { margin-right: auto; color: var(--eiche-hell); }
-  .topbar a { color: var(--leinen); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
-  .topbar a:hover { color: var(--eiche-hell); }
-  .mainbar {
-    display: flex;
+  /* ---------- Grundaufbau: Marke links, Navigationskapsel mittig, Aktionen rechts ---------- */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    transition: background-color .3s ease, box-shadow .3s ease;
+  }
+  .kopfzeile {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 24px;
-    padding-block: 18px;
-    border-bottom: 1px solid var(--line);
+    padding-block: 22px;
+    transition: padding .3s ease;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--schiefer); min-width: 0; }
-  .brand img { width: 52px; height: 52px; flex: none; }
-  .brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; display: block; white-space: nowrap; }
-  .brand small { display: block; font-size: 0.8125rem; color: var(--graphit); }
+  .ist-gescrollt .kopfzeile { padding-block: 12px; }
+  .ist-gescrollt {
+    background: rgb(255 255 255 / 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--schiefer); min-width: 0; justify-self: start; }
+  .brand img { width: 46px; height: 46px; flex: none; transition: width .3s, height .3s; }
+  .ist-gescrollt .brand img { width: 38px; height: 38px; }
+  .brand b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.0625rem; line-height: 1.15; display: block; white-space: nowrap; }
+  .brand small { display: block; font-size: 0.75rem; letter-spacing: 0.02em; color: var(--graphit); }
   .brand:hover { color: var(--schiefer); }
 
-  .site-nav { margin-left: auto; }
-  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
-  .site-nav a { color: var(--schiefer); text-decoration: none; font-weight: 600; font-size: 1rem; padding-block: 6px; white-space: nowrap; }
-  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--nussbaum); }
-  .site-nav a[aria-current='page'] { border-bottom: 1.5px solid var(--nussbaum); }
-  .nav-kontakt { display: none; }
+  /* Navigationskapsel – mittig im freien Raum zwischen Marke und Aktionen */
+  .site-nav { justify-self: center; }
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 5px;
+    display: flex;
+    gap: 2px;
+    border-radius: 999px;
+    border: 1px solid var(--feld-rand);
+    background: rgb(255 255 255 / 0.7);
+  }
+  .site-nav a {
+    display: block;
+    padding: 8px 15px;
+    border-radius: 999px;
+    color: var(--schiefer);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: background-color .2s, color .2s;
+  }
+  .site-nav a:hover { background: var(--kalk); }
+  .site-nav a[aria-current='page'] { background: var(--schiefer); color: #fff; }
+  .nur-mobil { display: none; }
 
-  .head-cta { display: flex; align-items: center; gap: 16px; }
-  .head-cta .btn { white-space: nowrap; }
-  .menu-btn { display: none; background: none; border: 0; padding: 8px; color: var(--schiefer); cursor: pointer; }
+  .head-cta { display: flex; align-items: center; gap: 10px; justify-self: end; }
+  .head-cta .btn { white-space: nowrap; border-radius: 999px; padding: 11px 22px; font-size: 0.875rem; }
+  .rund {
+    display: inline-grid;
+    place-items: center;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--feld-rand);
+    background: transparent;
+    color: var(--schiefer);
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s;
+  }
+  .rund:hover { background: var(--kalk); }
+  .menu-btn { display: none; }
 
+  /* ---------- Transparent über dem Bild-Banner (Startseite) ---------- */
+  .site-head--transparent { position: fixed; left: 0; right: 0; color: #fff; }
+  .site-head--transparent.ist-gescrollt,
+  .site-head--transparent.menue-offen { background: rgb(16 16 16 / 0.82); box-shadow: 0 1px 0 rgb(255 255 255 / 0.06); }
+  .site-head--transparent .brand,
+  .site-head--transparent .brand:hover { color: #fff; }
+  .site-head--transparent .brand small { color: rgb(255 255 255 / 0.7); }
+  .site-head--transparent .site-nav ul {
+    border-color: rgb(255 255 255 / 0.28);
+    background: rgb(8 8 8 / 0.38);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .site-head--transparent .site-nav a { color: rgb(255 255 255 / 0.9); }
+  .site-head--transparent .site-nav a:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+  .site-head--transparent .site-nav a[aria-current='page'] { background: #fff; color: var(--schiefer); }
+  .site-head--transparent .rund { border-color: rgb(255 255 255 / 0.4); color: #fff; }
+  .site-head--transparent .rund:hover { background: rgb(255 255 255 / 0.12); }
+
+  /* ---------- Tablet & Handy: Menü klappt aus ---------- */
   @media (max-width: 1200px) {
-    .head-cta { margin-left: auto; }
-    .menu-btn { display: inline-flex; }
+    .kopfzeile { grid-template-columns: 1fr auto; }
+    .menu-btn { display: inline-grid; }
     .site-nav {
       display: none;
+      justify-self: stretch;
       position: absolute; left: 0; right: 0; top: 100%;
-      background: var(--leinen);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 12px 24px -16px rgb(43 40 38 / 0.35);
-      padding: 8px var(--gutter-r) 20px var(--gutter-l);
+      padding: 8px var(--gutter-r) 24px var(--gutter-l);
+      background: var(--weiss);
+      box-shadow: 0 16px 32px -20px rgb(0 0 0 / 0.35);
     }
     .site-nav.is-open { display: block; }
-    .site-nav ul { flex-direction: column; gap: 0; max-width: var(--wrap); margin-inline: auto; }
+    .site-nav ul,
+    .site-head--transparent .site-nav ul {
+      flex-direction: column; gap: 0; padding: 0;
+      border: 0; border-radius: 0; background: none;
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      max-width: var(--wrap); margin-inline: auto;
+    }
     .site-nav li { border-bottom: 1px solid var(--line); }
-    .site-nav a { display: block; padding: 14px 0; font-size: 1.125rem; border-bottom: 0 !important; }
-    .nav-kontakt { display: block; }
-  }
-  @media (max-width: 1000px) {
-    .topbar-info { display: none; }
-    .topbar .wrap { justify-content: flex-end; }
+    .site-nav a,
+    .site-head--transparent .site-nav a { padding: 15px 0; border-radius: 0; font-size: 1rem; color: var(--schiefer); background: none; }
+    .site-nav a[aria-current='page'],
+    .site-head--transparent .site-nav a[aria-current='page'] { background: none; color: var(--holz); }
+    .nur-mobil { display: block; }
   }
   @media (max-width: 760px) {
-    .topbar, .head-cta .btn { display: none; }
+    .head-cta .btn, .head-cta a.rund { display: none; }
+    .kopfzeile { padding-block: 14px; }
   }
   @media (max-width: 420px) {
-    .brand b { white-space: normal; }
+    .brand b { white-space: normal; font-size: 1rem; }
     .brand small { display: none; }
-    .brand b { font-size: 1.0625rem; }
-    .brand img { width: 44px; height: 44px; }
+    .brand img { width: 40px; height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-head, .kopfzeile, .brand img { transition: none; }
   }
 </style>

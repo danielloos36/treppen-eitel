@@ -11,7 +11,7 @@ const schritte = [
 ];
 ---
 
-<section class="band band--ahorn">
+<section class="band band--hell">
   <div class="wrap">
     <div class="section-head">
       <span class="label">So entsteht Ihre Treppe</span>
@@ -25,16 +25,17 @@ const schritte = [
 
 <style>
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
-  .steps li { position: relative; padding: 0 24px 0 0; display: grid; gap: 10px; align-content: start; counter-increment: step; }
+  .steps li { position: relative; padding: 0 32px 0 0; display: grid; gap: 10px; align-content: start; counter-increment: step; }
   .steps li::before {
     content: counter(step);
     font-family: var(--font-display);
-    font-size: 3rem; line-height: 1;
-    color: var(--nussbaum);
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--schiefer);
+    font-weight: var(--display-weight);
+    font-size: 1.75rem; line-height: 1;
+    color: var(--holz);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--schiefer);
   }
-  h3 { font-size: 1.25rem; margin-top: 6px; }
+  h3 { font-size: var(--fs-h4); margin-top: 8px; }
   p { font-size: var(--fs-small); color: var(--graphit); }
   @media (max-width: 860px) {
     .steps { grid-template-columns: 1fr 1fr; row-gap: 36px; }

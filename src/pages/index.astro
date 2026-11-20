@@ -11,12 +11,12 @@ import bildHolztreppe from '../assets/referenzen/gewendelte-eschentreppe/01.jpg'
 import bildRenovierung from '../assets/referenzen/betontreppe-mit-eiche-belegt/01.jpg';
 import bildGelaender from '../assets/referenzen/laerchenholz-treppe-art-deco/02.jpg';
 import bildMoebel from '../assets/referenzen/vollholzkueche-erle/01.jpg';
+import heroBild from '../assets/bilder/Elegante Wendeltreppe im hellen Treppenhaus.png';
 
 const firma = await getFirma();
 const start = await getStartseite();
 const highlights = (await getReferenzen((r) => r.data.startseite)).slice(0, 6);
 const alle = await getReferenzen();
-const heroRef = alle.find((r) => r.id === 'historische-treppe-eiche')!;
 const awardRef = alle.find((r) => r.id === 'steintreppe-mit-holzgelaender')!;
 
 const leistungen = [
@@ -30,14 +30,26 @@ const leistungen = [
 <Base
   title="Holztreppen nach Maß im Odenwald | Schreinerei Demerath & Eitel"
   description="Meisterbetrieb aus Reichelsheim: Holztreppen nach Maß, Treppenrenovierung und Geländer. Zweimal „Treppe des Jahres“, über 1.000 Treppen. Kostenlose Beratung vor Ort."
-  image={heroRef.data.bilder[0].bild}
+  image={heroBild}
+  headerTransparent
 >
-  <section class="hero">
-    <div class="wrap">
+  <section class="hero-banner auf-dunkel" aria-labelledby="hero-titel">
+    <Image
+      class="hero-bild"
+      src={heroBild}
+      alt="Blick von oben in ein Treppenhaus: Eichentreppe mit durchgehendem Handlauf und weißen Geländerbrettchen mit ovalen Aussparungen"
+      widths={[640, 960, 1280, 1672]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-schleier" aria-hidden="true"></div>
+
+    <div class="wrap hero-inhalt">
       <div class="hero-text">
         <span class="label">{start.heroLabel}</span>
-        <h1>{start.heroTitel}</h1>
-        <p class="lead">{start.heroText}</p>
+        <h1 id="hero-titel">{start.heroTitel}</h1>
+        <p class="hero-lead">{start.heroText}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/kontakt/">
             Kostenlose Beratung vor Ort
@@ -49,22 +61,11 @@ const leistungen = [
           </a>
         </div>
       </div>
-      <a class="hero-figure" href={`/referenzen/${heroRef.id}/`}>
-        <Image src={heroRef.data.bilder[0].bild} alt={heroRef.data.bilder[0].alt} widths={[480, 700, 850]} sizes="(max-width: 860px) 100vw, 560px" loading="eager" fetchpriority="high" />
-        <span class="mass">{heroRef.data.titel} · {heroRef.data.auszeichnung?.split(' · ')[0]}</span>
-        <span class="hero-meta">
-          <span><b>Holz</b> {heroRef.data.holzart}</span>
-          <span><b>Form</b> {heroRef.data.treppenform}</span>
-          <span><b>Oberfläche</b> {heroRef.data.oberflaeche}</span>
-        </span>
-      </a>
     </div>
-  </section>
 
-  <section class="trust" aria-label="Auf einen Blick">
-    <div class="wrap">
-      <ul>
-        {start.fakten.map((f) => <li><b>{f.wert}</b><span>{f.text}</span></li>)}
+    <div class="hero-fakten">
+      <ul class="wrap" aria-label="Auf einen Blick">
+        {start.fakten.map((f) => <li>{f.wert}</li>)}
       </ul>
     </div>
   </section>
@@ -81,7 +82,6 @@ const leistungen = [
             <figure><Image src={l.bild} alt={l.alt} widths={[400, 600]} sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 280px" /></figure>
             <h3>{l.titel}</h3>
             <p>{l.text}</p>
-            <span class="more">Mehr erfahren →</span>
           </a>
         ))}
       </div>
@@ -125,7 +125,7 @@ const leistungen = [
     </div>
   </section>
 
-  <section class="band band--ahorn">
+  <section class="band band--hell">
     <div class="wrap duo">
       <div class="stack">
         <span class="label">Über uns</span>
@@ -165,7 +165,7 @@ const leistungen = [
     </div>
   </section>
 
-  <section class="band band--ahorn" id="kontakt">
+  <section class="band band--hell" id="kontakt">
     <div class="wrap kontakt">
       <div class="stack">
         <span class="label">Kontakt</span>
@@ -184,52 +184,93 @@ const leistungen = [
 </Base>
 
 <style>
-  .hero .wrap {
+  /* ---------- Bild-Banner ---------- */
+  .hero-banner {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(640px, 100svh, 940px);
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
-    padding-block: clamp(36px, 6vw, 80px);
+    grid-template-rows: 1fr auto;
+    background: #141414;
+    color: var(--weiss);
   }
-  .hero-text { display: grid; gap: 24px; }
-  .hero-figure { display: grid; gap: 14px; text-decoration: none; color: inherit; }
-  .hero-figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .hero-text :global(.btn-row) { align-items: center; gap: 16px 28px; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); color: var(--graphit); }
-  .hero-meta b { color: var(--schiefer); font-weight: 700; }
-  @media (max-width: 860px) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    .hero-figure img { aspect-ratio: 4 / 3; }
+  .hero-banner :global(.hero-bild) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  /* Warmer, dunkler Verlauf: oben für das Menü, links für den Text, unten für die Kennzahlen */
+  .hero-schleier {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(16 16 16 / 0.55) 0, rgb(16 16 16 / 0) 200px),
+      linear-gradient(0deg, rgb(16 16 16 / 0.78) 0, rgb(16 16 16 / 0) 300px),
+      linear-gradient(90deg, rgb(16 16 16 / 0.88) 0%, rgb(16 16 16 / 0.66) 36%, rgb(16 16 16 / 0.16) 68%, rgb(16 16 16 / 0) 100%);
+  }
+  .hero-inhalt { width: 100%; align-self: center; padding-block: 150px 56px; }
+  .hero-text { display: grid; gap: 28px; max-width: 560px; }
+  .hero-banner .label { color: var(--holz-hell); }
+  .hero-banner h1 {
+    color: #fff;
+    font-size: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
+    line-height: 1.12;
+  }
+  .hero-lead {
+    color: rgb(255 255 255 / 0.88);
+    font-size: 1.0625rem;
+    max-width: 30em;
+  }
+  .hero-text :global(.btn-row) { align-items: center; gap: 18px 32px; margin-top: 6px; }
+  .hero-banner .btn--primary { padding: 15px 26px; }
+  .hero-phone { color: #fff; border-bottom-color: var(--holz-hell); }
+  .hero-phone:hover { color: var(--grau-hell); }
+
+  /* Kennzahlen als Pillen: schwarz, dünner hellgrauer Rand, einzeilig */
+  .hero-fakten { padding-bottom: clamp(40px, 5vw, 64px); }
+  .hero-fakten ul { width: 100%; list-style: none; margin-block: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-fakten li {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.42);
+    background: rgb(8 8 8 / 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    white-space: nowrap;
   }
 
-  .trust { border-block: 1px solid var(--line); }
-  .trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .trust li { padding: 22px 18px; display: grid; gap: 2px; align-content: start; }
-  .trust li + li { border-left: 1px solid var(--line); }
-  .trust b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; }
-  .trust span { font-size: var(--fs-small); color: var(--graphit); line-height: 1.4; }
-  @media (max-width: 900px) {
-    .trust ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .trust li + li { border-left: 0; }
-    .trust li { border-top: 1px solid var(--line); }
-    .trust li:nth-child(-n+2) { border-top: 0; }
-    .trust li:nth-child(even) { border-left: 1px solid var(--line); }
-    .trust li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  @media (max-width: 760px) {
+    .hero-banner { min-height: 0; }
+    .hero-banner :global(.hero-bild) { object-position: 62% 50%; }
+    .hero-schleier { background: linear-gradient(180deg, rgb(16 16 16 / 0.62) 0%, rgb(16 16 16 / 0.5) 45%, rgb(16 16 16 / 0.82) 100%); }
+    .hero-inhalt { padding-block: 120px 44px; }
+    .hero-fakten ul { gap: 8px; }
+    .hero-fakten li { padding: 9px 16px; font-size: 0.8125rem; }
   }
 
   .award .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
   .award-bild img { width: 100%; aspect-ratio: 1; object-fit: cover; }
   .award blockquote { margin: 0; display: grid; gap: 16px; }
-  .award blockquote p { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem); line-height: 1.45; max-width: 32em; }
-  .award cite { font-style: normal; color: var(--eiche-hell); font-size: var(--fs-small); }
-  .badges { font-size: var(--fs-small); color: var(--eiche-hell); border-top: 1px solid rgb(201 162 122 / 0.4); padding-top: 14px; max-width: 26em; }
+  .award blockquote p { font-family: var(--font-display); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; max-width: 32em; }
+  .award cite { font-style: normal; color: var(--grau-hell); font-size: var(--fs-small); }
+  .badges { font-size: var(--fs-small); color: var(--grau-hell); border-top: 1px solid rgb(189 188 185 / 0.4); padding-top: 14px; max-width: 26em; }
   @media (max-width: 860px) { .award .wrap { grid-template-columns: 1fr; } }
 
   .reviews { display: grid; gap: 20px; }
   .review { margin: 0; padding-bottom: 20px; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 10px; }
   .review blockquote { margin: 0; }
   .review figcaption { font-size: var(--fs-small); color: var(--graphit); }
-  .stars { color: var(--nussbaum); letter-spacing: 3px; }
+  .stars { color: var(--akzent); letter-spacing: 3px; }
 
   .kontakt { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   @media (max-width: 860px) { .kontakt { grid-template-columns: 1fr; } }

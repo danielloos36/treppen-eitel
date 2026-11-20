@@ -22,6 +22,15 @@ Schritt für Schritt. Haken setzen, wenn erledigt.
 - [ ] Entscheidung: Holzmaserung zusätzlich auf ganzem Hintergrund? (Schalter in Base.astro)
 - [x] Holztextur in 1x/2x, 4-fach gerendert (scharf auf Retina)
 - [x] Werkstatt-Animationen: Säge schneidet Baumkante, Header-Schnitt beim ersten Besuch, Grundrisse zeichnen sich, Zollstock-Maßlinie, Hobelspan, Seitenwechsel als Brett
+- [x] Startseite: bildschirmfüllender Bild-Banner mit transparentem Menü, Kennzahlen im Banner
+- [x] Schrift verkleinert, mehr Weißraum, minimalistischer (seriöser Gesamteindruck)
+- [x] Farben auf Weiß/Grau/Schwarz umgestellt (Tokens umbenannt, Texturen + Logo neu)
+- [x] Holzakzent für kleine Details, Abschnittsabstände verringert, Kennzahlen im Banner als Pillen (schwarz, hellgrauer Rand)
+- [x] Navigation neu: Kapsel-Menü ohne Trennlinien, Telefon als runder Button, Header bleibt beim Scrollen oben (kompakt)
+- [x] Banner-Foto: „Elegante Wendeltreppe im hellen Treppenhaus“
+- [x] Säge: nur erster Holzabschnitt pro Seite, langsamer, später ausgelöst
+- [x] Überschriftenschrift: Newsreader (statt Young Serif), gewählt per Vergleich https://claude.ai/artifact/JGSHEfjvnApZ937L8pFPq5
+- [x] Abschluss-Sektion über der Fußzeile hell (statt dunkel wie die Fußzeile)
 - [ ] Animationen im echten Browser testen (Desktop + Handy) → Feedback: zu viel / genau richtig?
 - [ ] Startseite & Unterseiten im Browser durchsehen → Freigabe
 - [ ] Weitere Ideen gegen den KI-Look: beschriftete Fotos (Werkzeichnung), Werkstatt-Schrift für Maße, asymmetrisches Referenz-Layout

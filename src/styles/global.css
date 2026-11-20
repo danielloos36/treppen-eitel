@@ -1,31 +1,43 @@
 /* Gestaltungssystem Schreinerei Demerath & Eitel – Quelle: docs/05-brand-ci.md
-   Konzept: ein Werkstattblatt. Ruhiges Raster auf Leinen, echte Fotos als Held,
+   Konzept: ein Werkstattblatt. Ruhiges Raster auf Weiß, echte Fotos als Held,
    feine Tuschelinien und Maßlinien aus der Schreinerzeichnung als einziges Ornament. */
 
 :root {
-  /* Farben – Hölzer und Stein */
-  --leinen: #F6F1E9;
-  --ahorn: #E9DDCB;
-  --eiche: #B98A5E;          /* nur dekorativ, nie für Text (2,7 : 1) */
-  --nussbaum: #8A5A32;
-  --raeuchereiche: #6E4526;
-  --schiefer: #2B2826;
-  --graphit: #5A534C;
-  --eiche-hell: #C9A27A;     /* Akzent auf Schiefer */
-  --weiss-warm: #FCFAF6;
-  --feld-rand: #CDBBA3;
-  --line: color-mix(in srgb, var(--eiche) 55%, transparent);
+  /* Farben – Weiß, Grau, Schwarz (überarbeitet 20.11.2026: keine Brauntöne mehr in Flächen
+     und Akzenten; die Wärme kommt aus den Holzfotos) */
+  --weiss: #FFFFFF;          /* Seitenhintergrund */
+  --kalk: #F2F2F0;           /* abgesetzte Flächen, helle Holzabschnitte */
+  --linie: #D6D5D2;          /* Linien, Maßlinien – nur dekorativ, nie für Text */
+  --akzent: #262626;         /* Buttons, Links (Anthrazit) */
+  --akzent-dunkel: #000000;  /* Hover */
+  --schiefer: #1C1C1C;       /* Text, dunkle Abschnitte */
+  --graphit: #5E5E5B;        /* Nebentext */
+  --grau-hell: #BDBCB9;      /* Nebentext auf Schiefer */
+  /* Einziger Farbakzent: Eiche – nur für kleine Details (Labels, Linkunterstreichung,
+     Ziffern, Pfeile, Haken), nie für Flächen oder Buttons */
+  --holz: #8A5F3C;           /* auf Weiß 5,6 : 1 · auf Kalk 5,0 : 1 */
+  --holz-hell: #C9A27A;      /* auf Schiefer 7,3 : 1 */
+  --weiss-warm: #FFFFFF;
+  --feld-rand: #CFCECB;
+  --line: #E3E2DF;
 
-  /* Schrift – Young Serif hat nur einen Schnitt: nie fett setzen */
-  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  /* Schrift – Überschriften Newsreader (variabel, mit optischer Größe), Gewicht 500 */
+  --font-display: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --display-weight: 500;
   --font-body: "Nunito Sans Variable", "Nunito Sans", "Segoe UI", system-ui, sans-serif;
 
-  --fs-h1: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
-  --fs-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.625rem);
-  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-  --fs-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
-  --fs-small: 0.9375rem;
-  --fs-label: 0.8125rem;
+  /* Zurückhaltende Schriftgrößen (überarbeitet 20.11.2026: kleiner, ruhiger) */
+  --fs-h1: clamp(1.875rem, 1.45rem + 1.6vw, 2.75rem);
+  --fs-h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-h3: clamp(1.1875rem, 1.12rem + 0.25vw, 1.375rem);
+  --fs-h4: 1.0625rem;        /* kleine Überschriften: Karten, FAQ, Listen */
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.6875rem;
+
+  /* Abstände – großzügiger Weißraum */
+  --abstand-band: clamp(64px, 8vw, 116px);
+  --abstand-band-eng: clamp(44px, 5vw, 72px);
 
   --radius: 2px;             /* Buttons & Felder; Fotos bleiben eckig */
   --kante: 16px;             /* Höhe der Baumkante an Holzabschnitten */
@@ -41,29 +53,30 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body {
   margin: 0;
   overflow-x: clip;          /* Sägeblatt und Späne dürfen keine seitliche Scrollleiste erzeugen */
-  background: var(--leinen);
+  background: var(--weiss);
   color: var(--schiefer);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--nussbaum); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { color: var(--raeuchereiche); }
-:focus-visible { outline: 2px solid var(--nussbaum); outline-offset: 3px; }
+a { color: var(--akzent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--akzent-dunkel); }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
 
 h1, h2, h3, .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.005em;
+  font-weight: var(--display-weight);
+  font-optical-sizing: auto;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-wrap: balance;
   margin: 0;
 }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: 1.2; }
+h3 { font-size: var(--fs-h3); line-height: 1.3; }
 p { margin: 0; max-width: 66ch; }
 .prose { display: grid; gap: 1em; }
 .prose p { max-width: 66ch; }
@@ -71,19 +84,19 @@ p { margin: 0; max-width: 66ch; }
 .label {
   font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--nussbaum);
+  color: var(--holz);
 }
 .muted { color: var(--graphit); }
-.lead { font-size: 1.1875rem; color: var(--graphit); max-width: 36em; }
+.lead { font-size: 1.0625rem; color: var(--graphit); max-width: 34em; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
-.skip-link { position: absolute; left: 16px; top: -100px; z-index: 50; background: var(--schiefer); color: var(--leinen); padding: 10px 16px; border-radius: var(--radius); }
-.skip-link:focus { top: 16px; color: var(--leinen); }
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 50; background: var(--schiefer); color: var(--weiss); padding: 10px 16px; border-radius: var(--radius); }
+.skip-link:focus { top: 16px; color: var(--weiss); }
 
 /* ---------- Layout ---------- */
 .wrap {
@@ -92,52 +105,52 @@ p { margin: 0; max-width: 66ch; }
   padding-left: var(--gutter-l);
   padding-right: var(--gutter-r);
 }
-.band { padding-block: clamp(56px, 8vw, 104px); }
-.band--tight { padding-block: clamp(40px, 5vw, 64px); }
+.band { padding-block: var(--abstand-band); }
+.band--tight { padding-block: var(--abstand-band-eng); }
 /* Holzmaserung: 1x für normale, 2x für hochauflösende Bildschirme (Retina) */
-.band--ahorn {
-  background: var(--ahorn) url('/texturen/holz-ahorn-1x.webp') 0 0 / 1600px 1000px;
-  background-image: image-set(url('/texturen/holz-ahorn-1x.webp') 1x, url('/texturen/holz-ahorn-2x.webp') 2x);
+.band--hell {
+  background: var(--kalk) url('/texturen/holz-hell-1x.webp') 0 0 / 1600px 1000px;
+  background-image: image-set(url('/texturen/holz-hell-1x.webp') 1x, url('/texturen/holz-hell-2x.webp') 2x);
 }
 .band--dark {
   background: var(--schiefer) url('/texturen/holz-dunkel-1x.webp') 0 0 / 1600px 1000px;
   background-image: image-set(url('/texturen/holz-dunkel-1x.webp') 1x, url('/texturen/holz-dunkel-2x.webp') 2x);
-  color: var(--leinen);
+  color: var(--weiss);
 }
 
 /* Holzabschnitte mit Baumkante: Der Abschnitt ragt um --kante in die Nachbarn
    und wird unregelmäßig zugeschnitten. So läuft die Maserung bis in die Kante. */
-.band--ahorn, .band--dark {
+.band--hell, .band--dark {
   position: relative;
   margin-block: calc(var(--kante) * -1);
-  padding-block: calc(clamp(56px, 8vw, 104px) + var(--kante));
+  padding-block: calc(var(--abstand-band) + var(--kante));
   clip-path: var(--kante-1);
 }
-.band--ahorn.band--tight, .band--dark.band--tight { padding-block: calc(clamp(40px, 5vw, 64px) + var(--kante)); }
-.band--ahorn:nth-of-type(3n+2), .band--dark:nth-of-type(3n+2) { clip-path: var(--kante-2); }
-.band--ahorn:nth-of-type(3n), .band--dark:nth-of-type(3n) { clip-path: var(--kante-3); }
+.band--hell.band--tight, .band--dark.band--tight { padding-block: calc(var(--abstand-band-eng) + var(--kante)); }
+.band--hell:nth-of-type(3n+2), .band--dark:nth-of-type(3n+2) { clip-path: var(--kante-2); }
+.band--hell:nth-of-type(3n), .band--dark:nth-of-type(3n) { clip-path: var(--kante-3); }
 
 /* Treffen zwei Holzabschnitte aufeinander, liegt das obere Brett über dem unteren –
    so zeigen seine Kanten-Einbuchtungen das untere Holz statt eines hellen Spalts. */
-.band--ahorn:has(+ .band--ahorn, + .band--dark),
-.band--dark:has(+ .band--ahorn, + .band--dark) { z-index: 2; }
+.band--hell:has(+ .band--hell, + .band--dark),
+.band--dark:has(+ .band--hell, + .band--dark) { z-index: 2; }
 /* Negative Außenabstände fallen zusammen – das untere Brett greift deshalb doppelt so weit
    unter das obere, damit die beiden unebenen Kanten nicht übereinanderliegen. */
-:is(.band--ahorn, .band--dark) + :is(.band--ahorn, .band--dark) {
+:is(.band--hell, .band--dark) + :is(.band--hell, .band--dark) {
   margin-top: calc(var(--kante) * -2);
-  padding-top: calc(clamp(56px, 8vw, 104px) + var(--kante) * 2);
+  padding-top: calc(var(--abstand-band) + var(--kante) * 2);
 }
 
 /* Option: ganz dezente Maserung auf dem gesamten Hintergrund (<body class="holz-hintergrund">) */
 body.holz-hintergrund {
-  background: var(--leinen) url('/texturen/holz-leinen-1x.webp') 0 0 / 1600px 1000px;
-  background-image: image-set(url('/texturen/holz-leinen-1x.webp') 1x, url('/texturen/holz-leinen-2x.webp') 2x);
+  background: var(--weiss) url('/texturen/holz-weiss-1x.webp') 0 0 / 1600px 1000px;
+  background-image: image-set(url('/texturen/holz-weiss-1x.webp') 1x, url('/texturen/holz-weiss-2x.webp') 2x);
 }
-.band--dark .label { color: var(--eiche-hell); }
-.band--dark .muted { color: var(--eiche-hell); }
+.band--dark .label { color: var(--holz-hell); }
+.band--dark .muted { color: var(--grau-hell); }
 .stack { display: grid; gap: 18px; align-content: start; }
 .stack-lg { display: grid; gap: 40px; align-content: start; }
-.section-head { display: grid; gap: 14px; margin-bottom: 40px; }
+.section-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 4.5vw, 56px); }
 .section-head p { color: var(--graphit); }
 .section-head--row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
 @media (max-width: 700px) { .section-head--row { grid-template-columns: 1fr; } }
@@ -157,13 +170,13 @@ body.holz-hintergrund {
 .mass::before, .mass::after {
   content: "";
   height: 9px;
-  border-top: 1px solid var(--eiche);
-  border-left: 1px solid var(--eiche);
+  border-top: 1px solid var(--linie);
+  border-left: 1px solid var(--linie);
   position: relative;
   top: 4px;
 }
-.mass::after { border-left: 0; border-right: 1px solid var(--eiche); }
-.band--dark .mass { color: var(--eiche-hell); }
+.mass::after { border-left: 0; border-right: 1px solid var(--linie); }
+.band--dark .mass { color: var(--grau-hell); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -171,37 +184,41 @@ body.holz-hintergrund {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font: 700 1rem/1.1 var(--font-body);
-  padding: 15px 22px;
+  font: 600 0.9375rem/1.1 var(--font-body);
+  letter-spacing: 0.01em;
+  padding: 14px 24px;
   border-radius: var(--radius);
   border: 1.5px solid transparent;
   text-decoration: none;
   cursor: pointer;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.btn--primary { background: var(--nussbaum); color: #fff; }
-.btn--primary:hover { background: var(--raeuchereiche); color: #fff; }
+.btn--primary { background: var(--akzent); color: #fff; }
+.btn--primary:hover { background: var(--akzent-dunkel); color: #fff; }
 .btn--ghost { border-color: var(--schiefer); color: var(--schiefer); background: transparent; }
-.btn--ghost:hover { background: var(--schiefer); color: var(--leinen); }
-.btn--light { background: var(--leinen); color: var(--schiefer); }
-.btn--light:hover { background: var(--ahorn); color: var(--schiefer); }
+.btn--ghost:hover { background: var(--schiefer); color: var(--weiss); }
+.btn--light { background: var(--weiss); color: var(--schiefer); }
+/* Auf dunklem Grund (Bild-Banner, transparentes Menü) wird der Haupt-Button weiß */
+.auf-dunkel .btn--primary { background: #fff; color: var(--schiefer); }
+.auf-dunkel .btn--primary:hover { background: var(--kalk); color: #000; }
+.btn--light:hover { background: var(--kalk); color: var(--schiefer); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.more { font-weight: 700; color: var(--nussbaum); font-size: var(--fs-small); text-decoration: none; }
-.more:hover { color: var(--raeuchereiche); text-decoration: underline; }
+.more { font-weight: 700; color: var(--akzent); font-size: var(--fs-small); text-decoration: none; }
+.more:hover { color: var(--akzent-dunkel); text-decoration: underline; }
 .link-arrow {
   display: inline-flex; align-items: center; gap: 8px;
-  font-weight: 700; color: var(--schiefer); text-decoration: none;
-  border-bottom: 2px solid var(--nussbaum); padding-bottom: 2px;
+  font-weight: 600; font-size: 0.9375rem; color: var(--schiefer); text-decoration: none;
+  border-bottom: 1px solid var(--holz); padding-bottom: 3px;
 }
-.link-arrow:hover { color: var(--nussbaum); }
-.band--dark .link-arrow { color: var(--leinen); border-color: var(--eiche-hell); }
-.band--dark .link-arrow:hover { color: var(--eiche-hell); }
+.link-arrow:hover { color: var(--akzent); }
+.band--dark .link-arrow { color: var(--weiss); border-color: var(--holz-hell); }
+.band--dark .link-arrow:hover { color: var(--holz-hell); }
 .link-arrow svg { width: 18px; height: 18px; flex: none; }
 
 /* ---------- Meta-Zeile & Steckbrief ---------- */
-.meta { font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphit); }
-.meta .award { color: var(--nussbaum); }
+.meta { font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--graphit); }
+.meta .award { color: var(--holz); }
 
 .steckbrief { display: grid; grid-template-columns: auto 1fr; gap: 0 24px; margin: 0; border-top: 1px solid var(--line); }
 .steckbrief dt, .steckbrief dd { padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0; }
@@ -209,18 +226,18 @@ body.holz-hintergrund {
 .steckbrief dd { font-weight: 600; }
 
 /* ---------- Karten ---------- */
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; }
 @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 540px) { .cards { grid-template-columns: 1fr; } }
 .card { display: grid; gap: 14px; align-content: start; text-decoration: none; color: inherit; }
 .card figure { margin: 0; overflow: hidden; }
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
 .card:hover img { transform: scale(1.03); }
-.card h3 { font-size: 1.375rem; }
+.card h3 { font-size: var(--fs-h4); }
 .card p { font-size: var(--fs-small); color: var(--graphit); }
-.card:hover h3 { color: var(--nussbaum); }
+.card:hover h3 { color: var(--akzent); }
 
-.refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+.refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 40px; }
 @media (max-width: 900px) { .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .refs { grid-template-columns: 1fr; } }
 
@@ -232,10 +249,11 @@ body.holz-hintergrund {
   display: flex; justify-content: space-between; gap: 16px; align-items: center;
   padding: 20px 0;
   font-family: var(--font-display);
-  font-size: 1.25rem; line-height: 1.3;
+  font-weight: var(--display-weight);
+  font-size: var(--fs-h4); line-height: 1.4;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--font-body); font-size: 1.75rem; color: var(--nussbaum); line-height: 1; flex: none; }
+.faq summary::after { content: "+"; font-family: var(--font-body); font-size: 1.375rem; font-weight: 300; color: var(--holz); line-height: 1; flex: none; }
 .faq details[open] summary::after { content: "−"; }
 .faq details > p { padding-bottom: 22px; color: var(--graphit); }
 
@@ -244,20 +262,20 @@ body.holz-hintergrund {
 .field label, .field legend { font-size: var(--fs-small); font-weight: 700; padding: 0; }
 .field input, .field select, .field textarea {
   font: inherit; font-size: 1rem; color: var(--schiefer);
-  background: var(--leinen);
+  background: var(--weiss);
   border: 1px solid var(--feld-rand); border-radius: var(--radius);
   padding: 11px 12px; width: 100%;
 }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--nussbaum); outline-offset: 0; border-color: var(--nussbaum); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--akzent); outline-offset: 0; border-color: var(--akzent); }
 
 /* ---------- Seitenkopf für Unterseiten ---------- */
 .page-hero .wrap { display: grid; gap: 20px; padding-block: clamp(28px, 4vw, 48px) clamp(40px, 6vw, 72px); }
 .page-hero h1 { max-width: 18em; }
 
 .breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--fs-small); color: var(--graphit); }
-.breadcrumbs li + li::before { content: "/"; margin-right: 8px; color: var(--eiche); }
+.breadcrumbs li + li::before { content: "/"; margin-right: 8px; color: var(--linie); }
 .breadcrumbs a { color: var(--graphit); text-decoration: none; }
-.breadcrumbs a:hover { color: var(--nussbaum); text-decoration: underline; }
+.breadcrumbs a:hover { color: var(--akzent); text-decoration: underline; }
 
 /* ---------- Bild + Text ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -269,7 +287,7 @@ body.holz-hintergrund {
 .check-list li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
 .check-list li::before {
   content: ""; width: 14px; height: 9px; margin-top: 7px;
-  border-left: 2px solid var(--nussbaum); border-bottom: 2px solid var(--nussbaum);
+  border-left: 2px solid var(--holz); border-bottom: 2px solid var(--holz);
   transform: rotate(-45deg);
 }
 

@@ -1,0 +1,140 @@
+<title>Schriftvergleich Demerath &amp; Eitel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Newsreader:opsz,wght@6..72,400..700&family=Libre+Caslon+Text:wght@400;700&family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: vier gleich aufgebaute Muster nebeneinander – Banner-Ausschnitt oben, Inhalt darunter –,
+   damit nur die Überschriftenschrift den Unterschied macht. Farben exakt wie auf der neuen Website. */
+:root {
+  --weiss: #FFFFFF;
+  --kalk: #F2F2F0;
+  --schiefer: #1C1C1C;
+  --graphit: #5E5E5B;
+  --holz: #8A5F3C;
+  --holz-hell: #C9A27A;
+  --line: #E3E2DF;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--kalk); color: var(--schiefer); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+.wrap { max-width: 1480px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.seitenkopf { padding-block: 48px 32px; display: grid; gap: 10px; }
+header.seitenkopf h1 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.01em; }
+header.seitenkopf p { margin: 0; color: var(--graphit); max-width: 62ch; }
+.raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; padding-bottom: 64px; }
+.muster { background: var(--weiss); display: grid; align-content: start; min-width: 0; }
+.kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.kopf b { font-size: 0.875rem; }
+.kopf span { font-size: 0.75rem; color: var(--graphit); text-align: right; }
+.kopf .empf { color: var(--holz); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6875rem; }
+
+.banner { position: relative; isolation: isolate; color: #fff; padding: 40px 24px 32px; display: grid; gap: 14px; min-height: 300px; align-content: end; }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(16 16 16 / 0.86) 0%, rgb(16 16 16 / 0.62) 55%, rgb(16 16 16 / 0.25) 100%), linear-gradient(0deg, rgb(16 16 16 / 0.5), rgb(16 16 16 / 0) 60%); }
+.label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--holz); }
+.banner .label { color: var(--holz-hell); }
+.h1 { margin: 0; font-size: 2.25rem; line-height: 1.12; text-wrap: balance; }
+.banner p { margin: 0; font-size: 0.9375rem; color: rgb(255 255 255 / 0.85); max-width: 30em; }
+.pillen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pillen span { font-size: 0.75rem; padding: 6px 12px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.42); background: rgb(8 8 8 / 0.7); }
+
+.inhalt { padding: 32px 24px 36px; display: grid; gap: 14px; }
+.h2 { margin: 0; font-size: 1.75rem; line-height: 1.2; text-wrap: balance; }
+.h4 { margin: 10px 0 0; font-size: 1.0625rem; line-height: 1.35; }
+.inhalt p { margin: 0; color: var(--graphit); font-size: 0.9375rem; }
+.ziffern { display: flex; gap: 20px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ziffern div { display: grid; gap: 2px; }
+.ziffern b { font-weight: 400; font-size: 1.5rem; color: var(--holz); line-height: 1; }
+.ziffern span { font-size: 0.75rem; color: var(--graphit); }
+
+/* Die vier Kandidaten */
+.f-source :is(.h1, .h2, .h4, .ziffern b) { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; font-optical-sizing: auto; }
+.f-news :is(.h1, .h2, .h4, .ziffern b) { font-family: "Newsreader", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; font-optical-sizing: auto; }
+.f-caslon :is(.h1, .h2, .h4, .ziffern b) { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; letter-spacing: -0.015em; }
+.f-young :is(.h1, .h2, .h4, .ziffern b) { font-family: "Young Serif", Georgia, serif; font-weight: 400; }
+.f-caslon .h1 { font-size: 2rem; }
+.f-caslon .h2 { font-size: 1.5625rem; }
+</style>
+
+<div class="wrap">
+  <header class="seitenkopf">
+    <h1>Welche Überschriftenschrift wirkt am seriösesten?</h1>
+    <p>Vier Muster mit gleichem Aufbau und echten Inhalten. Nur die Schrift der Überschriften ändert sich, der Fließtext ist überall Nunito Sans. Alle Schriften sind frei nutzbar und lassen sich selbst hosten.</p>
+  </header>
+
+  <div class="raster">
+    <section class="muster f-source" aria-label="Source Serif 4">
+      <div class="kopf"><b>1 · Source Serif 4</b><span class="empf">Empfehlung</span></div>
+      <div class="banner">
+        <img src="hero.jpg" alt="">
+        <span class="label">Meisterbetrieb in Reichelsheim · seit 1987</span>
+        <h2 class="h1">Holztreppen nach Maß aus dem Odenwald</h2>
+        <p>Wir planen, fertigen und montieren jede Treppe selbst, abgestimmt auf Ihr Haus.</p>
+        <div class="pillen"><span>Treppe des Jahres 2017 &amp; 2020</span><span>Meisterbetrieb seit 1987</span></div>
+      </div>
+      <div class="inhalt">
+        <span class="label">Was wir bauen</span>
+        <h3 class="h2">Aus einer Werkstatt, von Hand gefertigt</h3>
+        <h4 class="h4">Eingestemmte Wangentreppe im Stil der Gründerzeit</h4>
+        <p>Die Treppe führt mit liegenden Wangenkrümmlingen in die oberen Etagen. Als Geländerfüllung dienen Brettchen mit ovalen Aussparungen.</p>
+        <div class="ziffern"><div><b>1</b><span>Beratung</span></div><div><b>2</b><span>Aufriss 1:1</span></div><div><b>3</b><span>Werkstatt</span></div><div><b>4</b><span>Montage</span></div></div>
+      </div>
+    </section>
+
+    <section class="muster f-news" aria-label="Newsreader">
+      <div class="kopf"><b>2 · Newsreader</b><span>wärmer, editorial</span></div>
+      <div class="banner">
+        <img src="hero.jpg" alt="">
+        <span class="label">Meisterbetrieb in Reichelsheim · seit 1987</span>
+        <h2 class="h1">Holztreppen nach Maß aus dem Odenwald</h2>
+        <p>Wir planen, fertigen und montieren jede Treppe selbst, abgestimmt auf Ihr Haus.</p>
+        <div class="pillen"><span>Treppe des Jahres 2017 &amp; 2020</span><span>Meisterbetrieb seit 1987</span></div>
+      </div>
+      <div class="inhalt">
+        <span class="label">Was wir bauen</span>
+        <h3 class="h2">Aus einer Werkstatt, von Hand gefertigt</h3>
+        <h4 class="h4">Eingestemmte Wangentreppe im Stil der Gründerzeit</h4>
+        <p>Die Treppe führt mit liegenden Wangenkrümmlingen in die oberen Etagen. Als Geländerfüllung dienen Brettchen mit ovalen Aussparungen.</p>
+        <div class="ziffern"><div><b>1</b><span>Beratung</span></div><div><b>2</b><span>Aufriss 1:1</span></div><div><b>3</b><span>Werkstatt</span></div><div><b>4</b><span>Montage</span></div></div>
+      </div>
+    </section>
+
+    <section class="muster f-caslon" aria-label="Libre Caslon Text">
+      <div class="kopf"><b>3 · Libre Caslon Text</b><span>klassisch, traditionsreich</span></div>
+      <div class="banner">
+        <img src="hero.jpg" alt="">
+        <span class="label">Meisterbetrieb in Reichelsheim · seit 1987</span>
+        <h2 class="h1">Holztreppen nach Maß aus dem Odenwald</h2>
+        <p>Wir planen, fertigen und montieren jede Treppe selbst, abgestimmt auf Ihr Haus.</p>
+        <div class="pillen"><span>Treppe des Jahres 2017 &amp; 2020</span><span>Meisterbetrieb seit 1987</span></div>
+      </div>
+      <div class="inhalt">
+        <span class="label">Was wir bauen</span>
+        <h3 class="h2">Aus einer Werkstatt, von Hand gefertigt</h3>
+        <h4 class="h4">Eingestemmte Wangentreppe im Stil der Gründerzeit</h4>
+        <p>Die Treppe führt mit liegenden Wangenkrümmlingen in die oberen Etagen. Als Geländerfüllung dienen Brettchen mit ovalen Aussparungen.</p>
+        <div class="ziffern"><div><b>1</b><span>Beratung</span></div><div><b>2</b><span>Aufriss 1:1</span></div><div><b>3</b><span>Werkstatt</span></div><div><b>4</b><span>Montage</span></div></div>
+      </div>
+    </section>
+
+    <section class="muster f-young" aria-label="Young Serif">
+      <div class="kopf"><b>4 · Young Serif</b><span>aktuell, zum Vergleich</span></div>
+      <div class="banner">
+        <img src="hero.jpg" alt="">
+        <span class="label">Meisterbetrieb in Reichelsheim · seit 1987</span>
+        <h2 class="h1">Holztreppen nach Maß aus dem Odenwald</h2>
+        <p>Wir planen, fertigen und montieren jede Treppe selbst, abgestimmt auf Ihr Haus.</p>
+        <div class="pillen"><span>Treppe des Jahres 2017 &amp; 2020</span><span>Meisterbetrieb seit 1987</span></div>
+      </div>
+      <div class="inhalt">
+        <span class="label">Was wir bauen</span>
+        <h3 class="h2">Aus einer Werkstatt, von Hand gefertigt</h3>
+        <h4 class="h4">Eingestemmte Wangentreppe im Stil der Gründerzeit</h4>
+        <p>Die Treppe führt mit liegenden Wangenkrümmlingen in die oberen Etagen. Als Geländerfüllung dienen Brettchen mit ovalen Aussparungen.</p>
+        <div class="ziffern"><div><b>1</b><span>Beratung</span></div><div><b>2</b><span>Aufriss 1:1</span></div><div><b>3</b><span>Werkstatt</span></div><div><b>4</b><span>Montage</span></div></div>
+      </div>
+    </section>
+  </div>
+</div>

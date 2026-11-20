@@ -24,24 +24,12 @@
   width: var(--w, 4px);
   height: 2px;
   border-radius: 1px;
-  background: var(--farbe, var(--eiche));
+  background: var(--farbe, var(--linie));
   animation: span-faellt var(--dauer, 700ms) cubic-bezier(.2, .6, .4, 1) forwards;
 }
 @keyframes span-faellt {
   0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
   100% { transform: translate(var(--dx), var(--dy)) rotate(var(--dreh)); opacity: 0; }
-}
-
-/* ---------- 3. Erster Besuch: Schnitt entlang der Linie unter dem Header ---------- */
-.site-head .mainbar.saegt { border-bottom-color: transparent; position: relative; }
-.site-head .mainbar.saegt::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: -1px;
-  height: 1px;
-  width: calc(var(--schnitt, 101) * 1%);
-  max-width: 100%;
-  background: var(--line);
 }
 
 /* ---------- 2. Grundrisse zeichnen sich wie mit dem Bleistift ---------- */
@@ -67,7 +55,7 @@
     position: absolute;
     right: -10px; top: -16px;
     width: 30px; height: 26px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26' fill='none' stroke-linecap='round'%3E%3Cpath d='M2 22C6 8 24 2 27 12c2 7-6 11-10 7-3-3 0-8 4-6' stroke='%23B98A5E' stroke-width='3.2'/%3E%3Cpath d='M2 22C6 8 24 2 27 12c2 7-6 11-10 7-3-3 0-8 4-6' stroke='%23E9DDCB' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / contain;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26' fill='none' stroke-linecap='round'%3E%3Cpath d='M2 22C6 8 24 2 27 12c2 7-6 11-10 7-3-3 0-8 4-6' stroke='%23B98A5E' stroke-width='3.2'/%3E%3Cpath d='M2 22C6 8 24 2 27 12c2 7-6 11-10 7-3-3 0-8 4-6' stroke='%23F2F2F0' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / contain;
     transform: translate(-8px, 8px) scale(0.2) rotate(-60deg);
     transform-origin: left bottom;
     opacity: 0;

@@ -90,10 +90,14 @@ export default config({
         heroText: fields.text({ label: 'Einleitung', multiline: true }),
         fakten: fields.array(
           fields.object({
-            wert: fields.text({ label: 'Wert', description: 'z. B. „seit 1987“' }),
-            text: fields.text({ label: 'Erklärung' }),
+            wert: fields.text({
+              label: 'Text der Plakette',
+              description: 'Kurz und allein verständlich, z. B. „Meisterbetrieb seit 1987“ (max. ca. 30 Zeichen).',
+              validation: { length: { min: 3, max: 40 } },
+            }),
+            text: fields.text({ label: 'Erklärung (optional)', description: 'Wird im Banner nicht angezeigt; nur als Notiz.' }),
           }),
-          { label: 'Vertrauensleiste', itemLabel: (p) => p.fields.wert.value, validation: { length: { max: 5 } } },
+          { label: 'Kennzahlen im Banner', itemLabel: (p) => p.fields.wert.value, validation: { length: { max: 5 } } },
         ),
         ueberUnsText: fields.text({ label: 'Über uns (Kurztext)', multiline: true }),
         bewertungen: fields.array(

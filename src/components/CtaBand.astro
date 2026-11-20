@@ -12,14 +12,15 @@ const {
 const firma = await getFirma();
 ---
 
-<section class="band band--dark cta">
+<!-- Hell (gekalktes Holz), damit sich die dunkle Fußzeile darunter klar absetzt -->
+<section class="band band--hell cta">
   <div class="wrap">
     <div class="stack">
       <h2>{titel}</h2>
       <p class="muted">{text}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--light" href="/kontakt/">Beratung anfragen</a>
+      <a class="btn btn--primary" href="/kontakt/">Beratung anfragen</a>
       <a class="link-arrow" href={`tel:${firma.telefonLink}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg> {firma.telefon}</a>
     </div>
   </div>
@@ -30,4 +31,12 @@ const firma = await getFirma();
   .cta h2 { max-width: 16em; }
   @media (max-width: 860px) { .cta .wrap { grid-template-columns: 1fr; align-items: start; } }
   .btn-row { align-items: center; gap: 16px 28px; }
+
+  /* Steht direkt davor schon ein heller Holzabschnitt, wird die Sektion weiß statt zweimal Grau */
+  :global(.band--hell) + section.cta.band--hell {
+    background: var(--weiss);
+    clip-path: none;
+    margin-top: 0;
+    padding-block: var(--abstand-band);
+  }
 </style>

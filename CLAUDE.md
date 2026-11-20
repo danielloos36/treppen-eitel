@@ -13,16 +13,16 @@ Kommunikation mit dem User auf **Deutsch**. Vorgehen **Schritt für Schritt**, E
 - [docs/07-offene-fragen.md](docs/07-offene-fragen.md) – Fragen an den Kunden
 
 ## Leitplanken
-- Look: authentisch, handwerklich, natürlich – **nicht** nach Business/Konzern
-- Farben: Leinen/Ahorn (beige), Eiche/Nussbaum (hellbraun), Schiefer (dunkelgrau)
-- Schriften (✅ entschieden): Überschriften **Young Serif** (nur Regular, kein Bold setzen), Fließtext **Nunito Sans**; Fonts selbst hosten
-- Farben & Logo (✅ freigegeben): siehe Style Guide; Logo-Zeichnung behalten, freigestellte Varianten in design/styleprobe/img/
+- Look: seriös, minimalistisch, viel Weißraum, kleine Schrift; handwerklich über Fotos, Holzmaserung und Baumkante
+- Farben (✅ überarbeitet 20.11.2026): Weiß, Kalk-Grau, Anthrazit/Schwarz – keine Brauntöne in Flächen/Buttons; einziger Akzent `--holz` (Eiche) nur für kleine Details
+- Schriften (✅ überarbeitet 20.11.2026): Überschriften **Newsreader** (Gewicht 500 über `--display-weight`), Fließtext **Nunito Sans**; Fonts selbst hosten (Fontsource)
+- Logo: Zeichnung behalten; Varianten schwarz/weiß in src/assets/logo/ (aus assets/logo-alt/ freigestellt)
 - SEO & Local SEO von Anfang an mitdenken; Kernbotschaft + Kontakt auf den ersten Blick
 
 ## Technik (umgesetzt)
 - Astro 7 + Keystatic, Befehle und Ordnerstruktur siehe [README.md](README.md), Details & Fallstricke in [docs/06-technik.md](docs/06-technik.md)
 - Inhaltsmodell immer in `keystatic.config.ts` **und** `src/content.config.ts` ändern
-- Design-Tokens nur in `src/styles/global.css`; Young Serif nie fett setzen
+- Design-Tokens nur in `src/styles/global.css`; Überschriften nie fetter als 500
 - Keine Pillen/Rahmen-Buttons; Holzflächen + Baumkante sind das Erkennungsmerkmal (siehe Style Guide, Abschnitt „Holzoptik & Baumkante“)
 - Animationen: `src/scripts/werkstatt.ts` + `src/styles/animationen.css`; Kanten (auch Säge-Varianten) nur über `python3 design/werkzeuge/kanten-generator.py` neu erzeugen
 - Visuelle Prüfung: Headless-Chrome rendert mind. 500 px breit – für Mobil-Screenshots Geräte-Emulation per DevTools-Protokoll nutzen

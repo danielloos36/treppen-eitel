@@ -59,7 +59,7 @@ const jahr = new Date().getFullYear();
   .site-foot {
     background: var(--schiefer) url('/texturen/holz-dunkel-1x.webp') 0 0 / 1600px 1000px;
     background-image: image-set(url('/texturen/holz-dunkel-1x.webp') 1x, url('/texturen/holz-dunkel-2x.webp') 2x);
-    color: var(--leinen);
+    color: var(--weiss);
     position: relative;
     /* Baumkante oben; -2 × Kante, damit sie nicht mit der Kante eines Holzabschnitts darüber zusammenfällt */
     margin-top: calc(var(--kante) * -2);
@@ -68,18 +68,19 @@ const jahr = new Date().getFullYear();
   }
   .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
-  .site-foot a { color: var(--leinen); }
-  .site-foot a:hover { color: var(--eiche-hell); }
-  .muted, .label { color: var(--eiche-hell); }
+  .site-foot a { color: var(--weiss); }
+  .site-foot a:hover { color: var(--grau-hell); }
+  .muted { color: var(--grau-hell); }
+  .label { color: var(--holz-hell); }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand img { width: 52px; height: 52px; }
-  .brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; display: block; }
-  .brand small { display: block; font-size: 0.8125rem; color: var(--eiche-hell); }
+  .brand b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.0625rem; line-height: 1.15; display: block; }
+  .brand small { display: block; font-size: 0.75rem; color: var(--grau-hell); }
   address { font-style: normal; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .zeiten { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 0; font-variant-numeric: tabular-nums; }
-  .zeiten dt { color: var(--eiche-hell); }
+  .zeiten dt { color: var(--grau-hell); }
   .zeiten dd { margin: 0; }
-  .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #4a4541; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--fs-small); color: var(--eiche-hell); }
+  .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #383836; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--fs-small); color: var(--grau-hell); }
   @media (max-width: 760px) { .site-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
 </style>

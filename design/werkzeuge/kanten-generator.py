@@ -49,9 +49,9 @@ def unten(pts):
 
 
 SELEKTOR = {
-    1: ".band--ahorn.saegt, .band--dark.saegt",
-    2: ".band--ahorn.saegt:nth-of-type(3n+2), .band--dark.saegt:nth-of-type(3n+2)",
-    3: ".band--ahorn.saegt:nth-of-type(3n), .band--dark.saegt:nth-of-type(3n)",
+    1: ".band--hell.saegt, .band--dark.saegt",
+    2: ".band--hell.saegt:nth-of-type(3n+2), .band--dark.saegt:nth-of-type(3n+2)",
+    3: ".band--hell.saegt:nth-of-type(3n), .band--dark.saegt:nth-of-type(3n)",
 }
 zeilen, regeln = [], []
 for k, seed in enumerate([11, 23, 37], start=1):

@@ -24,16 +24,15 @@ Ziel: Besucher:innen verstehen in **5 Sekunden**: *Wer? (Meister-Schreinerei, Od
 Kein Karriere-Bereich (aktuell nicht gewünscht). Alle Leistungen gleich gewichtet.
 
 **Hauptnavigation (max. 5 + CTA):** Holztreppen · Renovierung · Möbel & Küchen · Referenzen · Über uns · **[Beratung anfragen]**
-Telefonnummer immer sichtbar im Header (mobil: Anruf-Button).
+Telefon im Header als runder Button (Desktop), im Klappmenü als Text, mobil zusätzlich die feste Anruf-Leiste unten.
 
 ## Startseite – Blockreihenfolge
 
-1. **Header** – Logo (Bildmarke + „Schreinerei Demerath & Eitel“) · Navigation · Telefon · Button „Beratung anfragen“
-2. **Hero** – großes Treppenfoto (echt, keine Stockbilder)
-   - H1: z. B. *„Holztreppen nach Maß – aus unserer Werkstatt im Odenwald“*
-   - Unterzeile: Meisterbetrieb seit 1987 · jede Treppe ein Einzelstück · Montage meist an einem Tag
-   - CTAs: **Kostenlose Beratung vor Ort** · *06164 500690*
-3. **Vertrauensleiste** – 🏆 Treppe des Jahres 2017 & 2020 · 1.000+ Treppen · seit 1987 · Holz aus der Region · Meister in 2. Generation
+1. **Header** – liegt auf der Startseite **transparent über dem Bild-Banner** (helles Logo, helle Schrift); auf Unterseiten normal auf Leinen
+2. **Bild-Banner (Hero)** – bildschirmfüllendes Foto (`src/assets/bilder/Elegante Wendeltreppe im hellen Treppenhaus.png`) mit warmem, dunklem Verlauf von links
+   - Zeile „Meisterbetrieb in Reichelsheim · seit 1987“, H1 *„Holztreppen nach Maß aus dem Odenwald“*, Einleitung
+   - CTAs: **Kostenlose Beratung vor Ort** · Telefon als Textlink
+3. **Kennzahlen als Pillen am unteren Rand des Banners** – Treppe des Jahres 2017 & 2020 · Über 1.000 Treppen gebaut · Meisterbetrieb seit 1987 · Montage meist an 1 Tag · Holz aus der Region (in Keystatic unter Startseite → „Kennzahlen im Banner“)
 4. **Leistungen** (3–4 Karten mit Foto) – Holztreppen nach Maß · Treppen renovieren · Geländer & Handläufe · Möbel & Küchen
 5. **Ausgewählte Referenzen** – 6 Projekte mit Holzart/Form als Tag → „Alle Referenzen“
 6. **Auszeichnung-Feature** – Steintreppe 2020 mit Jury-Zitat, Vorher/Nachher wenn Fotos vorhanden

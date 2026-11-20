@@ -45,12 +45,12 @@ const faq = [
   referenzenTitel="Treppen aus unserer Werkstatt"
   faq={faq}
 >
-  <section class="band band--ahorn">
+  <section class="band band--hell">
     <div class="wrap">
       <div class="section-head">
         <span class="label">Treppenformen</span>
         <h2>Welche Form passt in Ihren Raum?</h2>
-        <p>Die Form richtet sich nach Platz, Raumhöhe und danach, wo die Treppe ankommen soll. Der braune Pfeil zeigt die Laufrichtung nach oben.</p>
+        <p>Die Form richtet sich nach Platz, Raumhöhe und danach, wo die Treppe ankommen soll. Der holzfarbene Pfeil zeigt die Laufrichtung nach oben.</p>
       </div>
       <div class="formen">
         {formen.map((f) => (
@@ -100,12 +100,12 @@ const faq = [
   .formen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   @media (max-width: 900px) { .formen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .form { display: grid; gap: 10px; justify-items: start; align-content: start; }
-  .form h3 { font-size: 1.25rem; }
+  .form h3 { font-size: var(--fs-h4); }
   .form p { font-size: var(--fs-small); color: var(--graphit); }
   .hoelzer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; border-top: 1px solid var(--line); }
   @media (max-width: 900px) { .hoelzer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .hoelzer { grid-template-columns: 1fr; } }
   .hoelzer div { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
-  .hoelzer dt { font-family: var(--font-display); font-size: 1.25rem; }
+  .hoelzer dt { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--fs-h4); }
   .hoelzer dd { margin: 0; color: var(--graphit); font-size: var(--fs-small); }
 </style>

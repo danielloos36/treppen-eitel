@@ -34,7 +34,7 @@ const startseite = defineCollection({
     heroLabel: z.string(),
     heroTitel: z.string(),
     heroText: z.string(),
-    fakten: z.array(z.object({ wert: z.string(), text: z.string() })),
+    fakten: z.array(z.object({ wert: z.string(), text: z.string().nullish() })),
     ueberUnsText: z.string(),
     bewertungen: z.array(z.object({ text: z.string(), name: z.string(), datum: z.string() })).default([]),
     faq: z.array(z.object({ frage: z.string(), antwort: z.string() })),
