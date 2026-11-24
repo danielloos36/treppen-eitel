@@ -1,0 +1,48 @@
+---
+// Google-Gesamtwertung als klickbare Pille. Erscheint nur, wenn Wertung und Link eingetragen sind
+// (Keystatic → Firmendaten). Statisch: beim Seitenaufruf wird nichts von Google geladen.
+interface Props {
+  url?: string;
+  sterne?: string;
+  anzahl?: number | null;
+  hell?: boolean;
+}
+const { url, sterne, anzahl, hell = false } = Astro.props;
+const wert = sterne ? parseFloat(sterne.replace(',', '.')) : NaN;
+const voll = Number.isFinite(wert) ? Math.round(wert) : 0;
+---
+
+{url && sterne && (
+  <a class:list={['google-siegel', { hell }]} href={url} rel="noopener" target="_blank"
+     aria-label={`${sterne} von 5 Sternen${anzahl ? ` aus ${anzahl} Bewertungen` : ''} auf Google – Bewertungen ansehen`}>
+    <span class="sterne" aria-hidden="true">{'★'.repeat(voll)}<span class="leer">{'★'.repeat(5 - voll)}</span></span>
+    <b>{sterne}</b>
+    <span class="text">{anzahl ? `${anzahl} Bewertungen auf Google` : 'Bewertungen auf Google'}</span>
+  </a>
+)}
+
+<style>
+  .google-siegel {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.42);
+    background: rgb(8 8 8 / 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    transition: background-color .2s, border-color .2s;
+  }
+  .google-siegel:hover { border-color: #fff; color: #fff; }
+  .sterne { color: #F5B82E; letter-spacing: 1px; font-size: 0.9375rem; }
+  .leer { color: rgb(255 255 255 / 0.3); }
+  b { font-weight: 700; }
+  .text { color: #fff; }
+  .google-siegel.hell { border-color: var(--feld-rand); background: var(--weiss); color: var(--schiefer); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .google-siegel.hell:hover { border-color: var(--schiefer); color: var(--schiefer); }
+  .hell .leer { color: var(--line); }
+  .hell .text { color: var(--graphit); }
+</style>

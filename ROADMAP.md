@@ -31,6 +31,12 @@ Schritt für Schritt. Haken setzen, wenn erledigt.
 - [x] Säge: nur erster Holzabschnitt pro Seite, langsamer, später ausgelöst
 - [x] Überschriftenschrift: Newsreader (statt Young Serif), gewählt per Vergleich https://claude.ai/artifact/JGSHEfjvnApZ937L8pFPq5
 - [x] Abschluss-Sektion über der Fußzeile hell (statt dunkel wie die Fußzeile)
+- [x] Auszeichnungs-Plakette „Treppe des Jahres 2020“ im Banner
+- [ ] Plakette „Treppe des Jahres 2017 · Tradition“ als Grafik vorhanden? → Kunde fragen
+- [x] Google-Bewertungen: Siegel im Banner + Zitate (händisch über Keystatic), Link zum Profil
+- [x] Hobelspan-Animation an den Buttons entfernt
+- [x] Google-Wertung (5,0 · 14) und 3 Bewertungen eingetragen
+- [x] Schrift im Banner durchgehend weiß
 - [ ] Animationen im echten Browser testen (Desktop + Handy) → Feedback: zu viel / genau richtig?
 - [ ] Startseite & Unterseiten im Browser durchsehen → Freigabe
 - [ ] Weitere Ideen gegen den KI-Look: beschriftete Fotos (Werkzeichnung), Werkstatt-Schrift für Maße, asymmetrisches Referenz-Layout

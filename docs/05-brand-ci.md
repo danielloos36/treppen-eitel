@@ -146,7 +146,6 @@ Code: `src/scripts/werkstatt.ts` (≈ 4 KB, keine Bibliotheken) + `src/styles/an
 | **Säge schneidet die Baumkante** – Sägeblatt (Strichzeichnung im Logo-Stil) fährt langsam (2,6 s, mobil 2 s) an der Oberkante entlang, dahinter entsteht die Baumkante, Späne fallen | **nur der erste Holzabschnitt der Seite**, sobald seine Oberkante in den oberen ~60 % des Bildschirms ist | einmal pro Seitenaufruf; ist der Abschnitt beim Laden schon sichtbar oder wird schnell vorbeigescrollt, ist die Kante sofort fertig. Alle anderen Holzabschnitte sind von Anfang an gesägt |
 | **Grundrisse zeichnen sich** – Umriss → Stufen → Laufpfeil, wie mit dem Bleistift | Zeichnung scrollt ins Bild | einmal |
 | **Maßlinie wie ein Zollstock** – Linien ziehen sich von der Beschriftung nach außen | Maßlinie scrollt ins Bild | einmal |
-| **Hobelspan** – kleiner Span rollt sich aus dem Haupt-Button | Maus über dem Button | bei jedem Überfahren (nur Geräte mit Maus) |
 | **Seitenwechsel** – neue Seite schiebt sich wie ein Brett herein, Header bleibt stehen | Klick auf internen Link | jedes Mal (Chrome, Edge, Safari; Firefox wechselt ohne Effekt) |
 
 **Regeln:**

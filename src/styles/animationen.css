@@ -47,24 +47,6 @@
 .js-anim .mass::after { transform-origin: left center; }
 .js-anim .mass.ist-sichtbar::before, .js-anim .mass.ist-sichtbar::after { transform: scaleX(1); }
 
-/* ---------- 5b. Hobelspan beim Überfahren des Haupt-Buttons ---------- */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .btn--primary { position: relative; }
-  .btn--primary::after {
-    content: "";
-    position: absolute;
-    right: -10px; top: -16px;
-    width: 30px; height: 26px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26' fill='none' stroke-linecap='round'%3E%3Cpath d='M2 22C6 8 24 2 27 12c2 7-6 11-10 7-3-3 0-8 4-6' stroke='%23B98A5E' stroke-width='3.2'/%3E%3Cpath d='M2 22C6 8 24 2 27 12c2 7-6 11-10 7-3-3 0-8 4-6' stroke='%23F2F2F0' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / contain;
-    transform: translate(-8px, 8px) scale(0.2) rotate(-60deg);
-    transform-origin: left bottom;
-    opacity: 0;
-    transition: transform 380ms cubic-bezier(.3, 1.4, .5, 1), opacity 200ms ease;
-    pointer-events: none;
-  }
-  .btn--primary:hover::after { transform: none; opacity: 1; }
-}
-
 /* ---------- 4. Seitenwechsel: neue Seite schiebt sich herein wie ein Brett ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }

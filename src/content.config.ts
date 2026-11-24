@@ -36,7 +36,7 @@ const startseite = defineCollection({
     heroText: z.string(),
     fakten: z.array(z.object({ wert: z.string(), text: z.string().nullish() })),
     ueberUnsText: z.string(),
-    bewertungen: z.array(z.object({ text: z.string(), name: z.string(), datum: z.string() })).default([]),
+    bewertungen: z.array(z.object({ sterne: z.number().min(1).max(5).default(5), text: z.string(), name: z.string(), datum: optional })).default([]),
     faq: z.array(z.object({ frage: z.string(), antwort: z.string() })),
   }),
 });
@@ -57,6 +57,8 @@ const firma = defineCollection({
     zeiten: z.array(z.object({ tage: z.string(), uhrzeit: z.string() })),
     region: z.string(),
     googleBewertungenUrl: optional,
+    googleSterne: optional,
+    googleAnzahl: z.number().nullish(),
   }),
 });
 

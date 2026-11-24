@@ -102,9 +102,10 @@ export default config({
         ueberUnsText: fields.text({ label: 'Über uns (Kurztext)', multiline: true }),
         bewertungen: fields.array(
           fields.object({
+            sterne: fields.integer({ label: 'Sterne', defaultValue: 5, validation: { min: 1, max: 5 } }),
             text: fields.text({ label: 'Bewertungstext', multiline: true }),
             name: fields.text({ label: 'Name', description: 'Vorname und erster Buchstabe, z. B. „Anna M.“' }),
-            datum: fields.text({ label: 'Monat/Jahr', description: 'z. B. „März 2025“' }),
+            datum: fields.text({ label: 'Monat/Jahr (optional)', description: 'Nur wenn bekannt, z. B. „März 2025“. Googles „vor 2 Jahren“ besser weglassen, das veraltet.' }),
           }),
           {
             label: 'Google-Bewertungen',
@@ -145,7 +146,12 @@ export default config({
           { label: 'Erreichbarkeit', itemLabel: (p) => `${p.fields.tage.value} ${p.fields.uhrzeit.value}` },
         ),
         region: fields.text({ label: 'Einzugsgebiet (Text)', multiline: true }),
-        googleBewertungenUrl: fields.url({ label: 'Link zu den Google-Bewertungen' }),
+        googleBewertungenUrl: fields.url({ label: 'Link zum Google-Profil (Bewertungen)', description: 'Ziel beim Klick auf Siegel und Bewertungen.' }),
+        googleSterne: fields.text({
+          label: 'Google-Gesamtwertung',
+          description: 'Wie bei Google angezeigt, z. B. „4,9“. Leer lassen = kein Siegel im Banner.',
+        }),
+        googleAnzahl: fields.integer({ label: 'Anzahl Google-Bewertungen', description: 'z. B. 27' }),
       },
     }),
   },

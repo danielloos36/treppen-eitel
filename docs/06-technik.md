@@ -59,3 +59,20 @@ Plain CSS mit Custom Properties (Tokens aus [05-brand-ci.md](05-brand-ci.md)), k
 - Bilder: Keystatic speichert unter `src/assets/referenzen/<slug>/`, in der YAML als `../../assets/referenzen/<slug>/<datei>` – so findet Astro sie relativ und optimiert sie (WebP, `srcset`).
 - Weiterleitungen über Astro `redirects` erzeugen statisch Meta-Refresh-Seiten mit Canonical; mit Hosting-Adapter werden daraus echte 301.
 - Kontaktformular: Markup für Netlify Forms (`data-netlify`, Honeypot, Datei-Upload, Danke-Seite `/kontakt/danke/`).
+
+## Cookies & Einwilligung (Stand 20.11.2026)
+
+**Kein Cookie-Banner nötig.** Geprüft am fertigen Build:
+- keine Cookies, kein `localStorage`/`sessionStorage`, kein Tracking
+- keine Anfragen an fremde Server beim Seitenaufruf: Schriften und Bilder liegen auf der eigenen Domain
+- Google-Profil (Bewertungen) und Google Maps sind nur **Links** – erst der Klick öffnet Google
+- Kontaktformular: Übertragung an den Hoster, keine Cookies
+
+**Ein Banner wird nötig, sobald etwas davon dazukommt:** Google-Analytics oder andere Tracker mit Cookies, eingebettete Karten oder Videos (Google Maps, YouTube), extern geladene Schriften, Bewertungs-Widgets, reCAPTCHA. Cookielose Statistik (z. B. Plausible) geht ohne Banner. Die **Datenschutzerklärung** ist trotzdem Pflicht (Hosting, Server-Logs, Formular).
+
+## Google-Bewertungen
+
+- Händisch gepflegt in Keystatic: **Firmendaten** → Gesamtwertung, Anzahl, Link zum Profil; **Startseite** → „Google-Bewertungen“ (bis zu 3 Zitate mit Sternen, Vorname, Monat).
+- Siegel im Banner und im Abschnitt „Über uns“ erscheinen erst, wenn eine Gesamtwertung eingetragen ist; die Zitate erst, wenn mindestens eine Bewertung eingetragen ist.
+- Später automatisierbar über die Google Places API beim Build (benötigt Google-Cloud-Konto, Place-ID, regelmäßigen Rebuild, Google-Attribution).
+- Kein `aggregateRating` im Schema: Google zeigt eigene Bewertungen eines Unternehmens nicht als Sterne in den Suchergebnissen.

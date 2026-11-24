@@ -5,6 +5,7 @@ import RefCard from '../components/RefCard.astro';
 import Ablauf from '../components/Ablauf.astro';
 import Faq from '../components/Faq.astro';
 import Kontaktformular from '../components/Kontaktformular.astro';
+import GoogleSiegel from '../components/GoogleSiegel.astro';
 import { getFirma, getStartseite, getReferenzen } from '../lib/data';
 
 import bildHolztreppe from '../assets/referenzen/gewendelte-eschentreppe/01.jpg';
@@ -12,6 +13,7 @@ import bildRenovierung from '../assets/referenzen/betontreppe-mit-eiche-belegt/0
 import bildGelaender from '../assets/referenzen/laerchenholz-treppe-art-deco/02.jpg';
 import bildMoebel from '../assets/referenzen/vollholzkueche-erle/01.jpg';
 import heroBild from '../assets/bilder/Elegante Wendeltreppe im hellen Treppenhaus.png';
+import auszeichnung2020 from '../assets/auszeichnungen/treppe-des-jahres-2020-renovation.png';
 
 const firma = await getFirma();
 const start = await getStartseite();
@@ -60,6 +62,12 @@ const leistungen = [
             {firma.telefon}
           </a>
         </div>
+      </div>
+      <div class="hero-siegel">
+        <a class="hero-award" href="/referenzen/steintreppe-mit-holzgelaender/" title="Zum ausgezeichneten Projekt: Steintreppe mit Holzgeländer">
+          <Image src={auszeichnung2020} alt="Auszeichnung „Treppe des Jahres 2020“, Kategorie Renovation, vergeben von Treppen.de" width={230} densities={[1, 2]} loading="eager" />
+        </a>
+        <GoogleSiegel url={firma.googleBewertungenUrl} sterne={firma.googleSterne} anzahl={firma.googleAnzahl} />
       </div>
     </div>
 
@@ -135,14 +143,15 @@ const leistungen = [
       </div>
       {start.bewertungen.length > 0 ? (
         <div class="reviews">
+          <GoogleSiegel url={firma.googleBewertungenUrl} sterne={firma.googleSterne} anzahl={firma.googleAnzahl} hell />
           {start.bewertungen.slice(0, 3).map((b) => (
-            <figure class="review">
-              <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span>
-              <blockquote><p>{b.text}</p></blockquote>
-              <figcaption>{b.name} · {b.datum} · Google</figcaption>
-            </figure>
+            <a class="review" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">
+              <span class="stars" aria-label={`${b.sterne} von 5 Sternen`}>{'★'.repeat(b.sterne)}</span>
+              <blockquote><p>„{b.text}“</p></blockquote>
+              <span class="review-quelle">{[b.name, b.datum, 'Google'].filter(Boolean).join(' · ')}</span>
+            </a>
           ))}
-          {firma.googleBewertungenUrl && <a class="more" href={firma.googleBewertungenUrl} rel="noopener">Alle Bewertungen auf Google →</a>}
+          {firma.googleBewertungenUrl && <a class="link-arrow" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">Alle Bewertungen auf Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>}
         </div>
       ) : (
         <dl class="steckbrief">
@@ -213,16 +222,28 @@ const leistungen = [
       linear-gradient(0deg, rgb(16 16 16 / 0.78) 0, rgb(16 16 16 / 0) 300px),
       linear-gradient(90deg, rgb(16 16 16 / 0.88) 0%, rgb(16 16 16 / 0.66) 36%, rgb(16 16 16 / 0.16) 68%, rgb(16 16 16 / 0) 100%);
   }
-  .hero-inhalt { width: 100%; align-self: center; padding-block: 150px 56px; }
+  .hero-inhalt {
+    width: 100%;
+    align-self: center;
+    padding-block: 150px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 560px) 1fr;
+    gap: 32px;
+  }
+  /* Auszeichnung wie ein Gütesiegel unten rechts, auf Höhe der Buttons */
+  .hero-siegel { justify-self: end; align-self: end; display: grid; justify-items: end; gap: 12px; }
+  .hero-award { display: block; border-radius: 10px; transition: transform .25s ease; }
+  .hero-award:hover { transform: translateY(-2px); }
+  .hero-award :global(img) { width: 230px; height: auto; display: block; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.35)); }
   .hero-text { display: grid; gap: 28px; max-width: 560px; }
-  .hero-banner .label { color: var(--holz-hell); }
+  .hero-banner .label { color: #fff; }
   .hero-banner h1 {
     color: #fff;
     font-size: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
     line-height: 1.12;
   }
   .hero-lead {
-    color: rgb(255 255 255 / 0.88);
+    color: #fff;
     font-size: 1.0625rem;
     max-width: 30em;
   }
@@ -253,7 +274,9 @@ const leistungen = [
     .hero-banner { min-height: 0; }
     .hero-banner :global(.hero-bild) { object-position: 62% 50%; }
     .hero-schleier { background: linear-gradient(180deg, rgb(16 16 16 / 0.62) 0%, rgb(16 16 16 / 0.5) 45%, rgb(16 16 16 / 0.82) 100%); }
-    .hero-inhalt { padding-block: 120px 44px; }
+    .hero-inhalt { padding-block: 120px 44px; grid-template-columns: 1fr; gap: 28px; }
+    .hero-siegel { justify-self: start; justify-items: start; }
+    .hero-award :global(img) { width: 190px; }
     .hero-fakten ul { gap: 8px; }
     .hero-fakten li { padding: 9px 16px; font-size: 0.8125rem; }
   }
@@ -266,11 +289,12 @@ const leistungen = [
   .badges { font-size: var(--fs-small); color: var(--grau-hell); border-top: 1px solid rgb(189 188 185 / 0.4); padding-top: 14px; max-width: 26em; }
   @media (max-width: 860px) { .award .wrap { grid-template-columns: 1fr; } }
 
-  .reviews { display: grid; gap: 20px; }
-  .review { margin: 0; padding-bottom: 20px; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 10px; }
-  .review blockquote { margin: 0; }
-  .review figcaption { font-size: var(--fs-small); color: var(--graphit); }
-  .stars { color: var(--akzent); letter-spacing: 3px; }
+  .reviews { display: grid; gap: 20px; justify-items: start; }
+  .review { width: 100%; padding-bottom: 20px; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 8px; color: var(--schiefer); text-decoration: none; }
+  .review:hover blockquote { color: #000; }
+  .review blockquote { margin: 0; font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.5; }
+  .review-quelle { font-size: var(--fs-small); color: var(--graphit); }
+  .stars { color: #F5B82E; letter-spacing: 2px; }
 
   .kontakt { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   @media (max-width: 860px) { .kontakt { grid-template-columns: 1fr; } }

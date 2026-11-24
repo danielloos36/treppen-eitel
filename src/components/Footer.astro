@@ -7,6 +7,7 @@ interface Props {
     name: string; rechtsform: string; claim: string; strasse: string; plz: string; ort: string;
     telefon: string; telefonLink: string; fax: string; email: string; region: string;
     zeiten: { tage: string; uhrzeit: string }[];
+    googleBewertungenUrl?: string; googleSterne?: string;
   };
 }
 const { firma } = Astro.props;
@@ -31,6 +32,7 @@ const jahr = new Date().getFullYear();
           Fax {firma.fax}<br />
           <a href={`mailto:${firma.email}`}>{firma.email}</a>
         </address>
+        {firma.googleBewertungenUrl && <a class="google-link" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">{firma.googleSterne ? `★ ${firma.googleSterne} · ` : ''}Bewertungen auf Google</a>}
         <dl class="zeiten">
           {firma.zeiten.map((z) => (<><dt>{z.tage}</dt><dd>{z.uhrzeit}</dd></>))}
         </dl>
@@ -77,6 +79,7 @@ const jahr = new Date().getFullYear();
   .brand b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.0625rem; line-height: 1.15; display: block; }
   .brand small { display: block; font-size: 0.75rem; color: var(--grau-hell); }
   address { font-style: normal; }
+  .google-link { font-size: var(--fs-small); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .zeiten { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 0; font-variant-numeric: tabular-nums; }
   .zeiten dt { color: var(--grau-hell); }

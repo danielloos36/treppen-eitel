@@ -13,7 +13,16 @@ fakten:
   - wert: Holz aus der Region
     text: abgelagert, geölt oder lackiert
 ueberUnsText: Reinhard Eitel hat die Schreinerei 1987 gegründet. Heute führt sein Sohn, Schreinermeister Max Demerath, den Betrieb gemeinsam mit ihm. Mit vier Mitarbeiterinnen und Mitarbeitern und immer einem Azubi bauen wir Treppen, die Generationen halten.
-bewertungen: []
+bewertungen:
+  - sterne: 5
+    text: Hr Eitel mit seinem tollen Team hat uns im Rahmen einer Haussanierung ein wunderschöne Holztreppe mit „Altbau-Charme“ eingebaut. Sehr kompetent und professionell, super schnell und sauber gearbeitet. 10/10 Punkte von uns!
+    name: Monika H.
+  - sterne: 5
+    text: Die Firma Eitel hat uns eine Treppe aus Eiche erstellt und montiert. Wir sind sehr zufrieden mit dem Ergebnis und auch mit der kompletten Abwicklung. Herr Eitel und seine Kollegen sind sehr freundlich, zuverlässig und machen eine sehr gute Arbeit!
+    name: Simon S.
+  - sterne: 5
+    text: Tolle Handwerkskunst zu fairen Preisen. Terminzusagen wurden eingehalten (echt eine Seltenheit heutzutage). Vielen Dank Herr Eitel für die schöne Treppe und die nette und freundliche Zusammenarbeit!
+    name: Stefan D.
 faq:
   - frage: Was kostet eine Holztreppe?
     antwort: Das hängt von Holzart, Treppenform, Geländer und der Situation vor Ort ab. Nach der kostenlosen Beratung bei Ihnen erhalten Sie ein unverbindliches Angebot.

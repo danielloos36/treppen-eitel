@@ -32,6 +32,7 @@ Telefon im Header als runder Button (Desktop), im Klappmenü als Text, mobil zus
 2. **Bild-Banner (Hero)** – bildschirmfüllendes Foto (`src/assets/bilder/Elegante Wendeltreppe im hellen Treppenhaus.png`) mit warmem, dunklem Verlauf von links
    - Zeile „Meisterbetrieb in Reichelsheim · seit 1987“, H1 *„Holztreppen nach Maß aus dem Odenwald“*, Einleitung
    - CTAs: **Kostenlose Beratung vor Ort** · Telefon als Textlink
+   - Auszeichnungs-Plakette „Treppe des Jahres 2020 · Renovation“ (Treppen.de) unten rechts auf Höhe der Buttons, verlinkt auf das Projekt „Steintreppe mit Holzgeländer“ (`src/assets/auszeichnungen/`)
 3. **Kennzahlen als Pillen am unteren Rand des Banners** – Treppe des Jahres 2017 & 2020 · Über 1.000 Treppen gebaut · Meisterbetrieb seit 1987 · Montage meist an 1 Tag · Holz aus der Region (in Keystatic unter Startseite → „Kennzahlen im Banner“)
 4. **Leistungen** (3–4 Karten mit Foto) – Holztreppen nach Maß · Treppen renovieren · Geländer & Handläufe · Möbel & Küchen
 5. **Ausgewählte Referenzen** – 6 Projekte mit Holzart/Form als Tag → „Alle Referenzen“
