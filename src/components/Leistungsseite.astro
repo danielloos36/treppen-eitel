@@ -15,15 +15,20 @@ interface Props {
   label: string;
   titel: string;
   intro: string;
-  bild: ImageMetadata;
-  bildAlt: string;
+  /** Foto im Seitenkopf; ohne Foto wird der Slot „aside“ gezeigt (z. B. eine Zeichnung) */
+  bild?: ImageMetadata;
+  bildAlt?: string;
+  /** Übergeordnete Seite für die Brotkrumen, z. B. Holztreppen */
+  eltern?: { label: string; href: string };
+  faqTitel?: string;
   referenzen: Referenz[];
   referenzenTitel?: string;
   faq: { frage: string; antwort: string }[];
   ablauf?: boolean;
   serviceName: string;
 }
-const { seo, label, titel, intro, bild, bildAlt, referenzen, referenzenTitel = 'Beispiele aus unserer Werkstatt', faq, ablauf = true, serviceName } = Astro.props;
+const { seo, label, titel, intro, bild, bildAlt = '', eltern, faqTitel = 'Gut zu wissen', referenzen, referenzenTitel = 'Beispiele aus unserer Werkstatt', faq, ablauf = true, serviceName } = Astro.props;
+const crumbs = eltern ? [eltern, { label }] : [{ label }];
 const service = {
   '@type': 'Service',
   name: serviceName,
@@ -34,12 +39,14 @@ const service = {
 ---
 
 <Base title={seo.title} description={seo.description} image={bild} schema={[service]}>
-  <PageHero crumbs={[{ label }]} label={label} titel={titel} intro={intro}>
+  <PageHero crumbs={crumbs} label={label} titel={titel} intro={intro}>
     <div class="btn-row">
       <a class="btn btn--primary" href="/kontakt/">Kostenlose Beratung anfragen</a>
       <a class="link-arrow" href="#beispiele">Beispiele ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
     </div>
-    <Image slot="aside" src={bild} alt={bildAlt} widths={[480, 700, 850]} sizes="(max-width: 860px) 100vw, 560px" loading="eager" fetchpriority="high" />
+    {bild
+      ? <Image slot="aside" src={bild} alt={bildAlt} widths={[480, 700, 850]} sizes="(max-width: 860px) 100vw, 560px" loading="eager" fetchpriority="high" />
+      : <div slot="aside" class="aside-zeichnung"><slot name="aside" /></div>}
   </PageHero>
 
   <slot />
@@ -67,7 +74,7 @@ const service = {
     <div class="wrap duo">
       <div class="section-head">
         <span class="label">Häufige Fragen</span>
-        <h2>Gut zu wissen</h2>
+        <h2>{faqTitel}</h2>
       </div>
       <Faq items={faq} />
     </div>
@@ -75,3 +82,7 @@ const service = {
 
   <CtaBand />
 </Base>
+
+<style>
+  .aside-zeichnung { background: var(--kalk); aspect-ratio: 5 / 4; display: grid; place-items: center; padding: 32px; }
+</style>

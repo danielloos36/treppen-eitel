@@ -1,0 +1,82 @@
+---
+import Leistungsseite from '../../components/Leistungsseite.astro';
+import Grundriss from '../../components/Grundriss.astro';
+import { getReferenzen } from '../../lib/data';
+
+const referenzen = await getReferenzen((r) => ['steile-buchentreppe-dachboden', 'leitertreppe-fichte'].includes(r.id));
+
+const faq = [
+  { frage: 'Wie viel Platz braucht eine feste Dachbodentreppe?', antwort: 'Eine gerade, steile Treppe kommt je nach Raumhöhe mit etwa 1,5 bis 2 m² Grundfläche aus. Eine Leitertreppe braucht noch weniger. Wie viel Platz bei Ihnen nötig ist, ermitteln wir beim kostenlosen Aufmaß.' },
+  { frage: 'Kann die vorhandene Bodenöffnung bleiben?', antwort: 'Oft ja. Ob die Öffnung für eine feste Treppe reicht, hängt von ihrer Größe und der Raumhöhe ab. Wir prüfen das beim Termin vor Ort und sagen Ihnen, ob und wie sie angepasst werden muss.' },
+  { frage: 'Welches Holz eignet sich?', antwort: 'Für Dachboden- und Leitertreppen ist Fichte leicht und preiswert. Wer mehr Härte und eine ruhige Optik möchte, wählt zum Beispiel Buche. Die Oberfläche wird geölt oder lackiert und versiegelt.' },
+  { frage: 'Wie lange dauert der Einbau?', antwort: 'Wir fertigen die Treppe vorher in unserer Werkstatt. Die Montage unserer Dachboden- und Leitertreppen dauert in der Regel einen Tag.' },
+];
+const pfeil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+---
+
+<Leistungsseite
+  seo={{
+    title: 'Dachbodentreppe aus Holz statt Klappleiter',
+    description: 'Feste Holztreppe statt Klappleiter: steile Treppen und Leitertreppen für Dachboden und ausgebautes Dachgeschoss, nach Maß gefertigt vom Schreiner aus Reichelsheim im Odenwald.',
+  }}
+  serviceName="Dachbodentreppen und platzsparende Treppen"
+  eltern={{ label: 'Holztreppen', href: '/holztreppen/' }}
+  label="Dachbodentreppe"
+  titel="Dachbodentreppen aus Holz statt Klappleiter"
+  intro="Wer den Dachboden nutzt oder ausbaut, kommt mit einer Klappleiter schnell an Grenzen. Eine feste Treppe aus Vollholz ist sicherer, bequemer und trägt auch mal eine Kiste nach oben. Wir bauen sie passend für die Öffnung und den Platz, den Sie haben."
+  referenzen={referenzen}
+  referenzenTitel="Dachbodentreppen aus unserer Werkstatt"
+  faq={faq}
+>
+  <figure slot="aside" class="zeichnung">
+    <Grundriss form="gerade" />
+    <figcaption>Gerade, steile Treppe im Grundriss: Platzbedarf etwa 1,5 bis 2 m²</figcaption>
+  </figure>
+
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Zwei Lösungen</span>
+        <h2>Steile Treppe oder Leitertreppe</h2>
+      </header>
+      <dl class="def-liste">
+        <div>
+          <dt>Gerade, steile Treppe</dt>
+          <dd>Eine vollwertige Treppe mit Wangen, Stufen und Handlauf, nur steiler als eine Wohnhaustreppe. Sie braucht je nach Raumhöhe etwa 1,5 bis 2 m² Grundfläche und lässt sich bequem begehen. Bei unserer Buchentreppe zum ausgebauten Dachboden lädt ein geschwungener Handlauf zum Einstieg ein. Ideal, wenn der Dachboden regelmäßig genutzt wird.</dd>
+        </div>
+        <div>
+          <dt>Leitertreppe</dt>
+          <dd>Noch kompakter: Die Stufen sitzen zwischen zwei Wangen, Handläufe an beiden Seiten führen sicher nach oben. Unsere Leitertreppe aus Fichte ist die feste Alternative zur Klappleiter, etwa für Böden, die vor allem als Lager dienen.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band--hell">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Planung</span>
+        <h2>Worauf es beim Dachboden ankommt</h2>
+      </header>
+      <div class="prose">
+        <p>Bei Dachbodentreppen geht es um Zentimeter. Wir messen bei Ihnen vor Ort Raumhöhe, Bodenöffnung und den verfügbaren Platz am Antritt und schlagen die Lösung vor, die am meisten Komfort bietet.</p>
+        <ul class="check-list">
+          <li>Steigung und Platzbedarf passend abgewogen: je steiler, desto weniger Grundfläche</li>
+          <li>Handläufe, die sicher nach oben führen, auf Wunsch an beiden Seiten</li>
+          <li>Geländer an der Bodenöffnung oben, damit niemand hineinstürzt</li>
+          <li>Holz nach Wunsch, zum Beispiel leichte Fichte oder harte Buche</li>
+          <li>Gefertigt in unserer Werkstatt, Montage meist an einem Tag</li>
+        </ul>
+        <p>Für eine Treppe in ausgebaute Wohnräume gelten andere Anforderungen als für den Zugang zu einem Lagerboden. Welche Vorgaben in Ihrem Fall gelten, klären wir beim Aufmaß.</p>
+        <p>Mehr Platz vorhanden? Dann lohnt ein Blick auf <a href="/holztreppen/gewendelte-treppe/">gewendelte Treppen</a> oder eine klassische <a href="/holztreppen/wangentreppe/">Wangentreppe</a>.</p>
+        <p><a class="link-arrow" href="/kontakt/">Dachbodentreppe anfragen <Fragment set:html={pfeil} /></a></p>
+      </div>
+    </div>
+  </section>
+</Leistungsseite>
+
+<style>
+  .zeichnung { margin: 0; display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .zeichnung :global(.grundriss) { max-width: 180px; }
+  .zeichnung figcaption { font-size: var(--fs-small); color: var(--graphit); max-width: 24em; }
+</style>

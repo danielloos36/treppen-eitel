@@ -1,8 +1,8 @@
 ---
-import Leistungsseite from '../components/Leistungsseite.astro';
-import Grundriss from '../components/Grundriss.astro';
-import { getReferenzen } from '../lib/data';
-import bild from '../assets/referenzen/historische-treppe-eiche/02.jpg';
+import Leistungsseite from '../../components/Leistungsseite.astro';
+import Grundriss from '../../components/Grundriss.astro';
+import { getReferenzen } from '../../lib/data';
+import bild from '../../assets/referenzen/historische-treppe-eiche/02.jpg';
 
 const referenzen = await getReferenzen((r) => r.data.kategorie === 'treppe');
 
@@ -20,6 +20,14 @@ const hoelzer = [
   ['Ahorn', 'Sehr hell und fein. Passt zu hellen, modernen Räumen.'],
   ['Lärche', 'Rötlich und harzreich. Gibt Treppen einen warmen, rustikalen Charakter.'],
   ['Fichte', 'Leicht und preiswert. Gut für Dachboden- und Leitertreppen.'],
+];
+
+const arten = [
+  { href: '/holztreppen/wangentreppe/', titel: 'Wangentreppe', text: 'Die klassische Bauweise: Zwei Wangen tragen die Stufen, eingestemmt oder aufgesattelt. Unser Schwerpunkt seit 1987.' },
+  { href: '/holztreppen/gewendelte-treppe/', titel: 'Gewendelte Treppe', text: 'Viertel-, halb- oder zweimal viertelgewendelt: Die Treppe ändert ihre Richtung und spart so Platz.' },
+  { href: '/holztreppen/dachbodentreppe/', titel: 'Dachbodentreppe', text: 'Steile Treppe oder Leitertreppe aus Vollholz, die feste und sichere Alternative zur Klappleiter.' },
+  { href: '/treppe-renovieren/', titel: 'Treppe renovieren', text: 'Beton-, Stein- oder Stahltreppe erhalten und mit Holzstufen, Blendwangen und neuem Geländer aufwerten.' },
+  { href: '/gelaender-handlaeufe/', titel: 'Geländer & Handläufe', text: 'Gedrechselte Stäbe, geschnitzte Handläufe, Krümmlinge, Galerien. Für neue und bestehende Treppen.' },
 ];
 
 const faq = [
@@ -45,12 +53,32 @@ const faq = [
   referenzenTitel="Treppen aus unserer Werkstatt"
   faq={faq}
 >
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Treppenarten</span>
+        <h2>Welche Treppe suchen Sie?</h2>
+      </div>
+      <ul class="arten">
+        {arten.map((a) => (
+          <li>
+            <a href={a.href}>
+              <h3>{a.titel}</h3>
+              <p>{a.text}</p>
+              <span class="mehr-pfeil" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="band band--hell">
     <div class="wrap">
       <div class="section-head">
         <span class="label">Treppenformen</span>
         <h2>Welche Form passt in Ihren Raum?</h2>
-        <p>Die Form richtet sich nach Platz, Raumhöhe und danach, wo die Treppe ankommen soll. Der holzfarbene Pfeil zeigt die Laufrichtung nach oben.</p>
+        <p>Die Form richtet sich nach Platz, Raumhöhe und danach, wo die Treppe ankommen soll. Der holzfarbene Pfeil zeigt die Laufrichtung nach oben. Mehr zu gewendelten Formen lesen Sie unter <a href="/holztreppen/gewendelte-treppe/">gewendelte Treppe</a>.</p>
       </div>
       <div class="formen">
         {formen.map((f) => (
@@ -83,7 +111,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="band band--tight">
+  <section class="band band--tight" id="holzarten">
     <div class="wrap">
       <div class="section-head">
         <span class="label">Holzarten</span>
@@ -97,6 +125,16 @@ const faq = [
 </Leistungsseite>
 
 <style>
+  .arten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--feld-rand); }
+  @media (max-width: 960px) { .arten { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .arten { grid-template-columns: 1fr; } }
+  .arten li { border-bottom: 1px solid var(--feld-rand); }
+  .arten a { display: grid; gap: 6px; padding: 22px 28px 22px 0; position: relative; color: var(--schiefer); text-decoration: none; height: 100%; }
+  .arten h3 { font-size: var(--fs-h4); }
+  .arten p { color: var(--graphit); font-size: var(--fs-small); }
+  .mehr-pfeil { position: absolute; right: 0; top: 22px; color: var(--holz); transition: transform .2s; }
+  .arten a:hover h3 { color: #000; text-decoration: underline; text-decoration-color: var(--holz); text-underline-offset: 4px; }
+  .arten a:hover .mehr-pfeil { transform: translateX(4px); }
   .formen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   @media (max-width: 900px) { .formen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .form { display: grid; gap: 10px; justify-items: start; align-content: start; }

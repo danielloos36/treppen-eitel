@@ -7,24 +7,25 @@ const ausgewaehlt = ['historische-treppe-eiche', 'laerchenholz-treppe-art-deco',
 const referenzen = (await getReferenzen((r) => ausgewaehlt.includes(r.id))).sort((a, b) => ausgewaehlt.indexOf(a.id) - ausgewaehlt.indexOf(b.id));
 
 const fuellungen = [
-  ['Gedrechselte Stäbe und Baluster', 'In unserer Werkstatt gedrechselt, klassisch oder im Stil des Hauses.'],
-  ['Profilierte Brettchen', 'Auch mit Aussparungen, etwa oval im Stil der Gründerzeit.'],
-  ['Holzstäbe', 'Schlicht, rund oder eckig, eingestemmt in Wange und Handlauf.'],
-  ['Edelstahlstäbe', 'Geschliffen und leicht in der Wirkung. Passt zu modernen Räumen.'],
-  ['Glas oder Drahtseil', 'Für offene Durchblicke, gefertigt mit Partnerbetrieben.'],
+  ['Gedrechselte Stäbe und Baluster', 'In unserer Werkstatt gedrechselt, klassisch oder im Stil des Hauses. Bei der historischen Eichentreppe folgen die kräftig profilierten Baluster den Rundungen der Krümmlinge.'],
+  ['Profilierte Brettchen', 'Eckig in Wange und Handlauf eingestemmt, auch mit Aussparungen. Bei unserer Wangentreppe im Stil der Gründerzeit haben die Brettchen ovale Aussparungen.'],
+  ['Holzstäbe', 'Schlicht, rund oder eckig. Ein Stabgeländer mit durchgehendem Handlauf wirkt ruhig und passt zu vielen Treppen.'],
+  ['Edelstahlstäbe', 'Geschliffen und leicht in der Wirkung, in Handlauf und Geländerschwelle eingestemmt. Passt zu hellen, modernen Räumen.'],
+  ['Glas oder Drahtseil', 'Für offene Durchblicke. Diese Sonderanfertigungen setzen wir mit langjährigen Partnerbetrieben um.'],
 ];
 
 const faq = [
-  { frage: 'Kann ich nur das Geländer erneuern lassen?', antwort: 'Ja. Wir bauen neue Geländer und Handläufe an bestehende Treppen, auch an Stein- und Betontreppen.' },
-  { frage: 'Wie wird ein Geländer kindersicher?', antwort: 'Die Abstände der Geländerstäbe halten wir auf höchstens 12 cm, und wir vermeiden waagerechte Elemente, die zum Klettern einladen.' },
-  { frage: 'Bauen Sie auch Galerie- und Brüstungsgeländer?', antwort: 'Ja. Oft geht das Treppengeländer nahtlos in die Galerie über, wie bei unserer Ahorntreppe mit Geländergalerie.' },
+  { frage: 'Kann ich nur das Geländer erneuern lassen?', antwort: 'Ja. Wir bauen neue Geländer und Handläufe an bestehende Treppen, auch an Stein- und Betontreppen. Für eine solche Renovierung wurden wir 2020 als „Treppe des Jahres“ ausgezeichnet.' },
+  { frage: 'Wie wird ein Geländer kindersicher?', antwort: 'Die Abstände der Geländerstäbe halten wir auf höchstens 12 cm, und wir vermeiden waagerechte Elemente, die zum Klettern einladen. Alle Geländer erfüllen die Anforderungen der DIN-Normen.' },
+  { frage: 'Bauen Sie auch Galerie- und Brüstungsgeländer?', antwort: 'Ja. Oft geht das Treppengeländer nahtlos in die Galerie über, wie bei unserer Ahorntreppe mit Geländergalerie, oder der Handlauf läuft ohne Pfosten in das Brüstungsgeländer.' },
+  { frage: 'Welches Handlaufprofil ist das richtige?', antwort: 'Das hängt vom Stil des Hauses und vom Griffgefühl ab. Wir zeigen Ihnen beim Termin Muster, zum Beispiel ein klassisches Omega-Profil, ein Griffrillenprofil oder einen schlichten runden Handlauf.' },
 ];
 ---
 
 <Leistungsseite
   seo={{
     title: 'Treppengeländer & Handläufe aus Holz',
-    description: 'Treppengeländer und Handläufe vom Schreiner: gedrechselte Stäbe, geschnitzte Handläufe, Krümmlinge, Edelstahl oder Glas. Kindersicher nach DIN. Aus Reichelsheim im Odenwald.',
+    description: 'Treppengeländer und Handläufe vom Schreiner: gedrechselte Stäbe, Brettchen, geschnitzte Handläufe, Krümmlinge, Galerien. Kindersicher nach DIN. Aus Reichelsheim im Odenwald.',
   }}
   serviceName="Treppengeländer und Handläufe"
   label="Geländer & Handläufe"
@@ -37,40 +38,52 @@ const faq = [
   faq={faq}
   ablauf={false}
 >
-  <section class="band band--hell">
-    <div class="wrap duo">
-      <div class="stack">
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
         <span class="label">Geländerfüllungen</span>
         <h2>Vom gedrechselten Baluster bis zum Edelstahlstab</h2>
-        <p>Die Füllung bestimmt, wie offen oder geschlossen eine Treppe wirkt. Standardmaterialien verarbeiten wir selbst, für Sonderanfertigungen arbeiten wir mit langjährigen Partnerbetrieben zusammen.</p>
-      </div>
-      <dl class="liste">
+        <p class="muted">Die Füllung bestimmt, wie offen oder geschlossen eine Treppe wirkt. Standardmaterialien verarbeiten wir selbst.</p>
+      </header>
+      <dl class="def-liste">
         {fuellungen.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}
       </dl>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap duo">
-      <div class="stack">
-        <span class="label">Handläufe</span>
+  <section class="band band--hell">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Handläufe & Pfosten</span>
         <h2>Krümmlinge aus einem Stück</h2>
-        <p>Ein guter Handlauf führt ohne Absatz von unten nach oben. Dafür leimen wir Krümmlinge, die dem Schwung der Treppe folgen, und schnitzen Antrittsschnecken von Hand. Profile wählen Sie nach Stil und Griffgefühl, zum Beispiel ein klassisches Omega-Profil oder ein Griffrillenprofil.</p>
+      </header>
+      <div class="prose">
+        <p>Ein guter Handlauf führt ohne Absatz von unten nach oben. Dafür leimen wir Krümmlinge, die dem Schwung der Treppe folgen, und schnitzen Antrittskrümmlinge und Schnecken von Hand. Bei unserer Lärchenholz-Treppe läuft der Handlauf mit Griffrillenprofil in einer handgeschnitzten Schnecke aus.</p>
+        <p>Auch die Pfosten prägen den Charakter: profilierte Antrittspfosten wie bei der Steintreppe mit Holzgeländer, Pfosten mit ovalen Aussparungen im Stil der Gründerzeit oder gar keine Pfosten, wenn die Treppe besonders leicht wirken soll wie unsere Eschentreppe im offenen Wohnraum.</p>
+        <ul class="check-list">
+          <li>Durchgehende Handläufe mit Krümmlingen in Wendelungen</li>
+          <li>Handgeschnitzte Antrittskrümmlinge und Schnecken</li>
+          <li>Profile passend zum Stil des Hauses, etwa Omega- oder Griffrillenprofil</li>
+          <li>Pfosten profiliert, mit Aussparungen oder ganz ohne</li>
+        </ul>
       </div>
-      <ul class="check-list">
-        <li>Durchgehende Handläufe mit Krümmlingen in Wendelungen</li>
-        <li>Handgeschnitzte Antrittskrümmlinge und Schnecken</li>
-        <li>Profile passend zum Stil des Hauses</li>
-        <li>Brüstungs- und Galeriegeländer aus einem Guss</li>
-        <li>Kindersicher: Stababstand höchstens 12 cm</li>
-      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Sicherheit & Bestand</span>
+        <h2>Galerien, Kindersicherheit und neue Geländer für alte Treppen</h2>
+      </header>
+      <div class="prose">
+        <h3>Galerie- und Brüstungsgeländer</h3>
+        <p>Ein Geländer endet selten an der obersten Stufe. Wir führen es als Brüstungs- oder Galeriegeländer weiter, aus einem Guss mit der Treppe. Bei unserer Buchentreppe im runden Treppenhaus greift das Brüstungsgeländer den spitzen Winkel der Deckenkante auf.</p>
+        <h3>Kindersicher nach DIN</h3>
+        <p>Sind Kinder im Haus, halten wir die Abstände der Geländerstäbe auf höchstens 12 cm und vermeiden Leitereffekte, damit niemand hinüberklettert. Alle Geländer erfüllen die Sicherheitsanforderungen der DIN-Normen.</p>
+        <h3>Neues Geländer für eine bestehende Treppe</h3>
+        <p>Ein neues Geländer kann eine alte Treppe völlig verwandeln. Bei einer Steintreppe aus den 1950er Jahren haben wir das Metallgeländer durch ein Holzgeländer mit Eichenhandlauf ersetzt und die Wangen verkleidet. Mehr dazu unter <a href="/treppe-renovieren/">Treppen renovieren</a>.</p>
+      </div>
     </div>
   </section>
 </Leistungsseite>
-
-<style>
-  .liste { margin: 0; display: grid; border-top: 1px solid var(--feld-rand); }
-  .liste div { padding: 16px 0; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 4px; }
-  .liste dt { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--fs-h4); }
-  .liste dd { margin: 0; color: var(--graphit); font-size: var(--fs-small); }
-</style>

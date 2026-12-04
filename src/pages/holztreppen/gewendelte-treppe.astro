@@ -1,0 +1,109 @@
+---
+import Leistungsseite from '../../components/Leistungsseite.astro';
+import Grundriss from '../../components/Grundriss.astro';
+import { getReferenzen } from '../../lib/data';
+import bild from '../../assets/referenzen/buchentreppe-gebogenes-treppenhaus/01.jpg';
+
+const auswahl = ['gewendelte-eschentreppe', 'historische-treppe-eiche', 'buchentreppe-frei-im-raum', 'buchentreppe-gebogenes-treppenhaus', 'laerchenholz-treppe-art-deco', 'betontreppe-mit-eiche-belegt'];
+const referenzen = (await getReferenzen((r) => auswahl.includes(r.id))).sort((a, b) => auswahl.indexOf(a.id) - auswahl.indexOf(b.id));
+
+const varianten = [
+  { form: 'viertel', titel: 'Viertelgewendelt', text: 'Die Treppe dreht sich einmal um 90°. Sie passt gut in eine Raumecke und braucht weniger Länge als eine gerade Treppe. Beispiel: unsere gewendelte Eschentreppe auf engem Raum.' },
+  { form: 'halb', titel: 'Halbgewendelt', text: 'Die Treppe dreht sich in einer Kurve um 180° und kommt über dem Antritt an. Sie braucht wenig Grundfläche und eignet sich für schmale Treppenhäuser.' },
+] as const;
+
+const faq = [
+  { frage: 'Ist eine gewendelte Treppe unbequemer als eine gerade?', antwort: 'Nicht, wenn die Stufen richtig verzogen sind. Entscheidend ist, dass die Auftritte auf der Lauflinie gleich breit bleiben. Das planen wir für jede Treppe einzeln und prüfen es am 1:1-Aufriss, bevor wir zuschneiden.' },
+  { frage: 'Wie viel Platz braucht eine gewendelte Treppe?', antwort: 'Das hängt von Geschosshöhe, Laufbreite und Form ab. Eine halb- oder zweimal viertelgewendelte Treppe braucht deutlich weniger Länge als eine gerade Treppe gleicher Höhe. Die genauen Maße ermitteln wir beim kostenlosen Aufmaß.' },
+  { frage: 'Kann ich eine gewendelte Betontreppe mit Holz belegen lassen?', antwort: 'Ja. Wir haben zum Beispiel eine gewendelte Betontreppe über zwei Geschosse mit Tritt- und Setzstufen aus Eiche belegt. Der Überstand folgt dabei dem Verlauf der Betonkante. Mehr dazu unter „Treppen renovieren“.' },
+  { frage: 'Wie lange dauert die Montage?', antwort: 'Alle Teile fertigen wir vorher in unserer Werkstatt und stecken die wichtigsten zur Probe zusammen. Die meisten Treppen montieren wir deshalb an einem Tag, bei Anlagen über mehrere Geschosse rechnen wir etwa einen Tag je Etage.' },
+];
+const pfeil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+---
+
+<Leistungsseite
+  seo={{
+    title: 'Gewendelte Holztreppe nach Maß',
+    description: 'Viertel-, halb- oder zweimal viertelgewendelte Holztreppen nach Maß: platzsparend geplant und in eigener Werkstatt gefertigt. Meisterbetrieb in Reichelsheim im Odenwald.',
+  }}
+  serviceName="Gewendelte Holztreppen"
+  eltern={{ label: 'Holztreppen', href: '/holztreppen/' }}
+  label="Gewendelte Treppe"
+  titel="Gewendelte Holztreppen, die Platz sparen"
+  intro="Wo eine gerade Treppe zu lang wäre, ändert eine gewendelte Treppe ihre Richtung. Viele unserer Treppen sind gewendelt, von der kompakten Treppe auf engem Raum bis zur Treppenanlage über mehrere Geschosse."
+  bild={bild}
+  bildAlt="Buchentreppe mit gebogenen Wangen in einem zweistöckigen Treppenhaus"
+  referenzen={referenzen}
+  referenzenTitel="Gewendelte Treppen aus unserer Werkstatt"
+  faq={faq}
+>
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Grundlagen</span>
+        <h2>Was bedeutet „gewendelt“?</h2>
+      </header>
+      <div class="prose">
+        <p>In der Wendelung laufen die Stufen nicht parallel, sondern fächerförmig um eine Kurve. Fachleute sprechen von verzogenen Stufen. Damit man auch in der Kurve sicher und im gewohnten Rhythmus geht, müssen die Stufen so verzogen werden, dass ihre Auftrittsbreite auf der Lauflinie gleich bleibt.</p>
+        <p>Das lässt sich nicht von der Stange planen. Wir konstruieren jede gewendelte Treppe für den vorhandenen Raum und zeichnen sie im Maßstab 1:1 auf, bevor wir das erste Brett zuschneiden. Dabei gelten die Vorgaben der DIN 18065 für Steigung, Auftritt und Laufbreite.</p>
+        <p>Eine gewendelte Treppe kann als <a href="/holztreppen/wangentreppe/">Wangentreppe</a> gebaut werden, eingestemmt oder aufgesattelt. Auch bestehende gewendelte Beton- und Stahltreppen belegen wir mit Holz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--hell">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Varianten</span>
+        <h2>Welche Wendelung passt zu Ihrem Raum?</h2>
+        <p>Der Pfeil zeigt die Laufrichtung nach oben, der Punkt die unterste Stufe.</p>
+      </div>
+      <div class="varianten">
+        {varianten.map((v) => (
+          <div class="variante">
+            <Grundriss form={v.form} />
+            <h3>{v.titel}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+        <div class="variante variante--text">
+          <h3>Zweimal viertelgewendelt</h3>
+          <p>Zwei Wendelungen um je 90°, oft mit einem geraden Stück dazwischen. Die Form eignet sich gut für Treppenanlagen über mehrere Geschosse. So sind unsere historische Eichentreppe und die mit Eiche belegte Betontreppe gebaut.</p>
+          <h3>Im Antritt gewendelt</h3>
+          <p>Nur die unteren Stufen drehen sich, der Rest der Treppe läuft gerade. Das ergibt einen einladenden Treppenanfang und spart unten Platz. Beispiele sind unsere Lärchenholz-Treppe im Stil des Art déco und die Eschentreppe im offenen Wohnraum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Handwerk</span>
+        <h2>Die Kunst liegt in der Kurve</h2>
+      </header>
+      <div class="prose">
+        <p>An einer gewendelten Treppe sieht man, wie sorgfältig gearbeitet wurde. Wir führen Wange und Handlauf mit Krümmlingen durchgehend nach oben, ohne Knick und ohne sichtbare Stöße. Die Krümmlinge leimen wir in der Werkstatt aus einem Stück. Am Antritt schnitzen wir auf Wunsch einen Antrittskrümmling oder eine Schnecke von Hand.</p>
+        <p>Auch ungewöhnliche Räume sind kein Hindernis: Bei einem zweistöckigen Treppenhaus mit runder Außenwand folgen die gebogenen Wangen unserer Buchentreppe genau dem Radius der Wand.</p>
+        <ul class="check-list">
+          <li>Planung für Ihren Raum, 1:1-Aufriss als Zuschnittplan</li>
+          <li>Krümmlinge für Wange und Handlauf aus einem Stück geleimt</li>
+          <li>Probeaufbau der Wendelung in der Werkstatt</li>
+          <li>Montage meist an einem Tag</li>
+        </ul>
+        <p><a class="link-arrow" href="/kontakt/">Gewendelte Treppe anfragen <Fragment set:html={pfeil} /></a></p>
+      </div>
+    </div>
+  </section>
+</Leistungsseite>
+
+<style>
+  .varianten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  @media (max-width: 960px) { .varianten { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .varianten { grid-template-columns: 1fr; } }
+  .variante { display: grid; gap: 10px; align-content: start; justify-items: start; }
+  .variante h3 { font-size: var(--fs-h4); }
+  .variante h3 + p { margin-bottom: 8px; }
+  .variante p { color: var(--graphit); font-size: var(--fs-small); }
+  .variante--text { padding-top: 4px; }
+</style>

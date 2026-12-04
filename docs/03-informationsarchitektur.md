@@ -6,12 +6,12 @@ Ziel: Besucher:innen verstehen in **5 Sekunden**: *Wer? (Meister-Schreinerei, Od
 
 ```
 /                                   Startseite
-/holztreppen/                       Holztreppen nach Maß (Hauptleistung, Hub)
-  /holztreppen/treppenformen/       Ratgeber: gerade, gewendelt, Podest, Bogen, Spindel (Grundrisse)
-  /holztreppen/holzarten/           Ratgeber: Eiche, Buche, Esche, Ahorn, Lärche, Fichte …
+/holztreppen/                       Holztreppen nach Maß (Hub: Treppenarten, Treppenformen, Holzarten)
+  /holztreppen/wangentreppe/        Wangentreppe, eingestemmt oder aufgesattelt   ✅
+  /holztreppen/gewendelte-treppe/   Viertel-, halb-, zweimal viertelgewendelt     ✅
+  /holztreppen/dachbodentreppe/     Steile Treppe & Leitertreppe statt Klappleiter ✅
 /treppe-renovieren/                 Treppen renovieren & belegen (Beton/Stein/Stahl → Holz)
 /gelaender-handlaeufe/              Geländer, Handläufe, Galerien
-/dachbodentreppen/                  Raumspar- & Leitertreppen (optional, je nach Suchvolumen)
 /moebel-kuechen/                    Möbel & Küchen aus Vollholz
 /referenzen/                        Alle Projekte, filterbar (Neubau/Renovierung/Möbel, Holzart)
   /referenzen/<projekt-slug>/       Projektseite mit Steckbrief

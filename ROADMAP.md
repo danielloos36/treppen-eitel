@@ -37,6 +37,10 @@ Schritt für Schritt. Haken setzen, wenn erledigt.
 - [x] Hobelspan-Animation an den Buttons entfernt
 - [x] Google-Wertung (5,0 · 14) und 3 Bewertungen eingetragen
 - [x] Schrift im Banner durchgehend weiß
+- [x] SEO-Unterseiten: Wangentreppe, Gewendelte Treppe, Dachbodentreppe (je 500–700 Wörter); Holztreppen als Übersicht mit Treppenarten
+- [x] Möbel & Küchen und Geländer auf ~500 Wörter ausgebaut
+- [ ] Neue Texte vom Kunden fachlich gegenlesen lassen
+- [ ] Referenzseiten mit Ort + Ausgangslage/Lösung erweitern (sobald Orte da)
 - [ ] Animationen im echten Browser testen (Desktop + Handy) → Feedback: zu viel / genau richtig?
 - [ ] Startseite & Unterseiten im Browser durchsehen → Freigabe
 - [ ] Weitere Ideen gegen den KI-Look: beschriftete Fotos (Werkzeichnung), Werkstatt-Schrift für Maße, asymmetrisches Referenz-Layout

@@ -291,6 +291,19 @@ body.holz-hintergrund {
   transform: rotate(-45deg);
 }
 
+/* ---------- Längere Textabschnitte: Überschrift links, Text rechts ---------- */
+.text-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.text-block > header { display: grid; gap: 14px; position: sticky; top: 96px; }
+.text-block .prose h3 { font-size: var(--fs-h4); margin-top: 0.6em; }
+.text-block .prose ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+@media (max-width: 860px) { .text-block { grid-template-columns: 1fr; } .text-block > header { position: static; } }
+
+.def-liste { margin: 0; display: grid; border-top: 1px solid var(--feld-rand); }
+.def-liste > div { padding: 18px 0; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 6px; }
+.def-liste dt { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--fs-h4); }
+.def-liste dd { margin: 0; color: var(--graphit); }
+.def-liste dd a { color: var(--schiefer); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

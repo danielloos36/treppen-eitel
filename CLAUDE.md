@@ -25,4 +25,5 @@ Kommunikation mit dem User auf **Deutsch**. Vorgehen **Schritt für Schritt**, E
 - Design-Tokens nur in `src/styles/global.css`; Überschriften nie fetter als 500
 - Keine Pillen/Rahmen-Buttons; Holzflächen + Baumkante sind das Erkennungsmerkmal (siehe Style Guide, Abschnitt „Holzoptik & Baumkante“)
 - Animationen: `src/scripts/werkstatt.ts` + `src/styles/animationen.css`; Kanten (auch Säge-Varianten) nur über `python3 design/werkzeuge/kanten-generator.py` neu erzeugen
-- Visuelle Prüfung: Headless-Chrome rendert mind. 500 px breit – für Mobil-Screenshots Geräte-Emulation per DevTools-Protokoll nutzen
+- Visuelle Prüfung: `node design/werkzeuge/screenshot.mjs <url> <out.png> [breite] [höhe] [dpr] [ganzeSeite]` (Geräte-Emulation; Headless-Chrome rendert sonst mind. 500 px breit)
+- SEO-Unterseiten nur für Leistungen, die der Betrieb wirklich anbietet; Ziel 400–800 Wörter eigener Text, keine erfundenen Fakten

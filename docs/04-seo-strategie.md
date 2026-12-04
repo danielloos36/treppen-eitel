@@ -68,3 +68,26 @@ Keine feste Ortsliste und keine einzelnen Stadt-Landingpages (die wirken ohne ec
 | `/datenschutzerklaerung/` | `/datenschutz/` |
 
 Die genaue Slug-Liste wird beim Anlegen der Referenzen ergänzt.
+
+## Stand Unterseiten & Inhaltstiefe (28.11.2026)
+
+Grundsatz: **eine Seite = ein Suchthema**, nur für Arten, die der Betrieb wirklich baut und zu denen es Referenzen gibt. Keine dünnen Seiten (Ziel: 400–800 Wörter eigener Text, eigene Fotos, eigener Title/H1/Description).
+
+| Seite | Thema / Keywords | eigener Text |
+|---|---|---|
+| `/holztreppen/` | Übersicht Holztreppen, Treppenformen, Holzarten | ~610 Wörter |
+| `/holztreppen/wangentreppe/` | Wangentreppe, eingestemmt, aufgesattelt | ~710 |
+| `/holztreppen/gewendelte-treppe/` | gewendelte Treppe, viertel-/halbgewendelt | ~665 |
+| `/holztreppen/dachbodentreppe/` | Dachbodentreppe, Klappleiter-Alternative, steile Treppe, Leitertreppe | ~510 |
+| `/treppe-renovieren/` | Treppe renovieren, Betontreppe belegen | ~400 |
+| `/gelaender-handlaeufe/` | Treppengeländer, Handlauf, kindersicher | ~540 |
+| `/moebel-kuechen/` | Massivholzmöbel, Vollholzküche | ~525 |
+
+(gezählt ohne wiederkehrende Bausteine wie Ablauf, Referenzkarten, Abschluss-Sektion)
+
+**Offen / nächste Schritte**
+- Weitere Treppenarten (Faltwerk, Spindel, Stahl-Holz, Glasgeländer) nur, wenn der Kunde sie anbietet → offene Fragen
+- Referenzseiten: Projektorte ergänzen (Ort in Titel + Text), je ein Absatz Ausgangslage/Lösung
+- `/treppe-renovieren/` auf ~500 Wörter ausbauen, sobald Vorher/Nachher-Fotos da sind
+- Preise: bewusst keine (Kundenentscheidung); FAQ erklärt Preisfaktoren
+- Nach Launch: Search Console auswerten und Seiten gezielt nachschärfen

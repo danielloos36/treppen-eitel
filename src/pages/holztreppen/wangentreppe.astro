@@ -1,0 +1,91 @@
+---
+import Leistungsseite from '../../components/Leistungsseite.astro';
+import { getReferenzen } from '../../lib/data';
+import bild from '../../assets/referenzen/wangentreppe-gruenderzeit/01.jpg';
+
+const auswahl = ['historische-treppe-eiche', 'wangentreppe-gruenderzeit', 'laerchenholz-treppe-art-deco', 'buchentreppe-gebogenes-treppenhaus', 'ahorntreppe-mit-galerie', 'buchentreppe-frei-im-raum'];
+const referenzen = (await getReferenzen((r) => auswahl.includes(r.id))).sort((a, b) => auswahl.indexOf(a.id) - auswahl.indexOf(b.id));
+
+const faq = [
+  { frage: 'Ist eine Wangentreppe ohne Stahl stabil genug?', antwort: 'Ja. Die beiden Wangen tragen die Last der Stufen. Unsere Holzverbindungen sind auf Stabilität und eine lange Lebensdauer ausgelegt, und jede Treppe erfüllt die Sicherheitsanforderungen der DIN-Normen.' },
+  { frage: 'Eingestemmt oder aufgesattelt: was ist besser?', antwort: 'Beide Bauweisen sind gleich solide. Der Unterschied liegt in der Wirkung: Eingestemmte Treppen wirken geschlossen und klassisch, aufgesattelte kräftiger und offener. Beim Termin vor Ort zeigen wir Ihnen Beispiele beider Varianten.' },
+  { frage: 'Kann eine Wangentreppe gewendelt sein?', antwort: 'Ja. In der Wendelung führen wir die Wangen mit gebogenen Krümmlingen weiter, die wir in unserer Werkstatt aus einem Stück leimen. Viele unserer Wangentreppen sind gewendelt.' },
+  { frage: 'Mit oder ohne Setzstufen?', antwort: 'Mit Setzstufen ist die Treppe geschlossen und wirkt ruhig. Ohne Setzstufen fällt Licht zwischen den Stufen hindurch und die Treppe wirkt leichter. Wir bauen beide Varianten und beraten Sie, was zu Ihrem Raum passt.' },
+];
+const pfeil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+---
+
+<Leistungsseite
+  seo={{
+    title: 'Wangentreppe aus Holz nach Maß',
+    description: 'Eingestemmte und aufgesattelte Wangentreppen aus Eiche, Buche, Esche oder Ahorn, geplant und gebaut vom Meisterbetrieb in Reichelsheim im Odenwald. Zweimal „Treppe des Jahres“.',
+  }}
+  serviceName="Wangentreppen aus Holz"
+  eltern={{ label: 'Holztreppen', href: '/holztreppen/' }}
+  label="Wangentreppe"
+  titel="Wangentreppen aus Holz, eingestemmt oder aufgesattelt"
+  intro="Die Wangentreppe ist die klassische Bauweise im Holztreppenbau und seit 1987 unser Schwerpunkt. Zwei seitliche Wangen tragen die Stufen. Wie die Stufen mit den Wangen verbunden sind, prägt den Charakter der ganzen Treppe."
+  bild={bild}
+  bildAlt="Eingestemmte Wangentreppe im Stil der Gründerzeit mit weißen Wangen und Brettchengeländer"
+  referenzen={referenzen}
+  referenzenTitel="Wangentreppen aus unserer Werkstatt"
+  faq={faq}
+>
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Bauweise</span>
+        <h2>Was ist eine Wangentreppe?</h2>
+      </header>
+      <div class="prose">
+        <p>Bei einer Wangentreppe tragen zwei durchgehende, kräftige Bretter die Stufen: die Wangen. Die Wange an der Wand heißt Wandwange, die zum Raum hin Freiwange. Weil die Wangen die Kräfte aufnehmen, braucht die Treppe keinen Unterbau aus Stahl und lässt sich vollständig aus Holz bauen.</p>
+        <p>Wangentreppen gibt es gerade, gewendelt oder mit Podest. In den Wendelungen führen wir die Wangen über gebogene Teile weiter, die Krümmlinge. Wir leimen sie in unserer Werkstatt aus einem Stück, damit die Wange ohne Stoß um die Kurve läuft. Genauso führen wir den Handlauf: geschwungen und ohne Knick von unten bis oben.</p>
+        <p>So ist zum Beispiel unsere historische Eichentreppe entstanden, die 2017 als „Treppe des Jahres“ in der Kategorie Tradition ausgezeichnet wurde. Ihre Tritt- und Setzstufen sind in die Wangen eingestemmt, der Handlauf läuft über einen geschnitzten Antrittskrümmling nach oben.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--hell">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Zwei Varianten</span>
+        <h2>Eingestemmt oder aufgesattelt</h2>
+      </header>
+      <dl class="def-liste">
+        <div>
+          <dt>Eingestemmte Wangentreppe</dt>
+          <dd>Die Stufen sitzen in Nuten, die in die Innenseite der Wangen eingearbeitet sind. Von der Seite sieht man nur die ruhige Fläche der Wange. Die Treppe wirkt geschlossen und klassisch und passt in den Altbau ebenso wie in klare, moderne Räume. Mit Setzstufen ist sie geschlossen, ohne Setzstufen lässt sie Licht durch und wirkt leichter, wie unsere Buchentreppe im Treppenhaus mit gebogenen Wänden.</dd>
+        </div>
+        <div>
+          <dt>Aufgesattelte Wangentreppe</dt>
+          <dd>Die Stufen liegen oben auf den Wangen, die dafür treppenförmig ausgeschnitten sind. Die Stufenenden sind von der Seite sichtbar, die Treppe wirkt kräftiger und offener. Ein Beispiel ist unsere rustikale Ahorntreppe, deren Geländer oben in eine Galerie übergeht.</dd>
+        </div>
+        <div>
+          <dt>Wangen als Verkleidung</dt>
+          <dd>Auch bestehende Stein- oder Betontreppen lassen sich mit Wangen aus Holz verkleiden. Bei unserer Steintreppe mit Holzgeländer haben wir die Betonwangen mit weiß lackierten Blendwangen versehen. Dafür gab es 2020 die Auszeichnung „Treppe des Jahres“ in der Kategorie Renovation. Mehr dazu unter <a href="/treppe-renovieren/">Treppen renovieren</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Handwerk</span>
+        <h2>Worauf wir bei jeder Wangentreppe achten</h2>
+      </header>
+      <div class="prose">
+        <p>Jede Wangentreppe ist ein Einzelstück. Nach dem Aufmaß bei Ihnen konstruieren wir die Treppe und zeichnen sie im Maßstab 1:1 auf. Dieser Aufriss dient als Plan für den Zuschnitt. In der Werkstatt stecken wir die wichtigsten Teile wie Ecktritte und Wangenkrümmlinge einmal probeweise zusammen. So passt auf der Baustelle alles, und die Montage dauert meist nur einen Tag.</p>
+        <ul class="check-list">
+          <li>Abgelagertes Holz, größtenteils aus Wäldern der Region: Eiche, Buche, Esche, Ahorn oder Lärche</li>
+          <li>Oberfläche biologisch geölt oder lackiert und versiegelt</li>
+          <li>Geländer nach Wunsch: gedrechselte Stäbe, Brettchen, Holzstäbe oder Edelstahl</li>
+          <li>Erfüllt die Sicherheitsanforderungen der DIN-Normen, bestmöglicher Schallschutz als Standard</li>
+          <li>Kindersicher auf Wunsch: Stababstand höchstens 12 cm, kein Leitereffekt</li>
+        </ul>
+        <p>Welches Holz zu Ihrer Treppe passt, erklären wir in unserer <a href="/holztreppen/#holzarten">Übersicht der Holzarten</a>. Wie sich die Treppe um eine Ecke führen lässt, lesen Sie unter <a href="/holztreppen/gewendelte-treppe/">gewendelte Treppen</a>.</p>
+        <p><a class="link-arrow" href="/kontakt/">Wangentreppe anfragen <Fragment set:html={pfeil} /></a></p>
+      </div>
+    </div>
+  </section>
+</Leistungsseite>

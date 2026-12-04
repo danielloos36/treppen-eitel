@@ -5,28 +5,23 @@ import bild from '../assets/referenzen/vollholzkueche-erle/02.jpg';
 
 const referenzen = await getReferenzen((r) => r.data.kategorie === 'moebel');
 
-const bereiche = [
-  { titel: 'Küchen aus Vollholz', text: 'Massive Fronten, gezinkte Schubkästen, Arbeitsplatten auch in Kombination mit Stein. Geplant für Ihren Raum, eingebaut meist an einem Tag.' },
-  { titel: 'Tische nach Maß', text: 'Esstische rund oder eckig, auf Wunsch zum Ausziehen mit Auszügen aus Vollholz.' },
-  { titel: 'Einbauten & Innenausbau', text: 'Vitrinen, Schränke und Türen, die zur Treppe und zum Haus passen. Dazu Schreinerarbeiten bei Bau und Renovierung.' },
-];
-
 const faq = [
-  { frage: 'Welche Hölzer verwenden Sie für Möbel?', antwort: 'Zum Beispiel Erle, Ahorn, Kirschbaum, Eiche und Buche. Wir verwenden abgelagertes Holz, größtenteils aus der Region.' },
-  { frage: 'Können Möbel zur Treppe passen?', antwort: 'Ja. Oft fertigen wir Treppe, Vitrine oder Tür in einem Auftrag, aus demselben Holz und im selben Stil.' },
-  { frage: 'Übernehmen Sie auch kleinere Schreinerarbeiten?', antwort: 'Sprechen Sie uns an. Wir unterstützen bei Schreinerarbeiten rund um Bau und Renovierung von Wohn- und Geschäftshäusern.' },
+  { frage: 'Welche Hölzer verwenden Sie für Möbel?', antwort: 'Zum Beispiel Erle, Ahorn, Kirschbaum, Eiche und Buche. Wir verwenden abgelagertes Holz, größtenteils aus der Region, und ölen die Oberflächen auf Wunsch biologisch.' },
+  { frage: 'Können Möbel zur Treppe passen?', antwort: 'Ja. Oft fertigen wir Treppe, Vitrine oder Tür in einem Auftrag, aus demselben Holz und im selben Stil. So wirken Treppe und Einrichtung wie aus einem Guss.' },
+  { frage: 'Wie lange dauert die Montage einer Küche?', antwort: 'Weil wir alle Teile vorher in der Werkstatt fertigen, geht der Einbau schnell. Unsere Vollholzküche aus Erle war zum Beispiel an einem Tag montiert.' },
+  { frage: 'Übernehmen Sie auch kleinere Schreinerarbeiten?', antwort: 'Sprechen Sie uns an. Wir unterstützen bei Schreinerarbeiten rund um Bau und Renovierung von Wohn- und Geschäftshäusern, etwa bei Türen, Verkleidungen und Einbauten.' },
 ];
 ---
 
 <Leistungsseite
   seo={{
     title: 'Möbel & Küchen aus Vollholz vom Schreiner',
-    description: 'Küchen, Tische und Einbauten aus Vollholz, gefertigt in unserer Schreinerei in Reichelsheim im Odenwald. Aus Erle, Ahorn, Kirschbaum und mehr.',
+    description: 'Küchen, Esstische, Einbauten und Türen aus Vollholz, gefertigt in unserer Schreinerei in Reichelsheim im Odenwald. Aus Erle, Ahorn, Kirschbaum, Eiche und Buche.',
   }}
   serviceName="Möbel und Küchen aus Vollholz"
   label="Möbel & Küchen"
   titel="Möbel und Küchen aus Vollholz"
-  intro="Neben Treppen bauen wir in unserer Werkstatt Küchen, Tische und Einbauten aus Vollholz. Mit derselben Sorgfalt: gezinkte Schubkästen, Auszüge aus Holz und Maße, die genau in Ihren Raum passen."
+  intro="Neben Treppen bauen wir in unserer Werkstatt Küchen, Tische, Einbauten und Türen aus Vollholz. Mit derselben Sorgfalt wie bei unseren Treppen: gezinkte Schubkästen, Auszüge aus Holz und Maße, die genau in Ihren Raum passen."
   bild={bild}
   bildAlt="Vollholzküche aus Erle mit geölten Fronten"
   referenzen={referenzen}
@@ -34,23 +29,58 @@ const faq = [
   faq={faq}
   ablauf={false}
 >
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">Aus einer Hand</span>
+        <h2>Möbel vom Treppenbauer</h2>
+      </header>
+      <div class="prose">
+        <p>Wer jeden Tag Wangen, Krümmlinge und Handläufe baut, kennt Holz und seine Verbindungen genau. Dieses Wissen steckt auch in unseren Möbeln. Wir planen sie für einen bestimmten Raum und fertigen sie vollständig in unserer Werkstatt in Reichelsheim.</p>
+        <p>Oft entstehen Möbel zusammen mit einer Treppe. Zu unserer Eschentreppe im offenen Wohnraum gehört ein Vitrinenschrank, dessen Glasschiebetüren sich von beiden Seiten öffnen lassen. Bei der Lärchenholz-Treppe im Stil des Art déco haben wir die Kellertür passend als weiß lackierte Tür mit Rahmen und Füllung gebaut. Und bei der Wangentreppe im Stil der Gründerzeit haben wir den Kellerabgang mit Holz verkleidet und mit einer Tür der Klimaklasse III verschlossen.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band band--hell">
-    <div class="wrap">
-      <div class="section-head">
+    <div class="wrap text-block">
+      <header>
         <span class="label">Was wir fertigen</span>
         <h2>Vom Esstisch bis zur ganzen Küche</h2>
-      </div>
-      <div class="bereiche">
-        {bereiche.map((b) => <div class="bereich"><h3>{b.titel}</h3><p>{b.text}</p></div>)}
+      </header>
+      <dl class="def-liste">
+        <div>
+          <dt>Küchen aus Vollholz</dt>
+          <dd>Massive Fronten, handwerklich gezinkte Schubkästen und auf Wunsch eine Arbeitsplatte aus Holz und Stein. Bei unserer Küche aus Erle sind Kochfeld und Spüle in pflegeleichte Granitplatten eingelassen, die Schubkästen laufen auf kugelgelagerten Metallauszügen. Zum Wohnraum hin leitet eine abgerundete Tischplatte mit Regalfächern über.</dd>
+        </div>
+        <div>
+          <dt>Tische nach Maß</dt>
+          <dd>Runde und eckige Esstische, auf Wunsch zum Ausziehen. Die Ansteckplatten lagern auf Auszügen aus Vollholz. Unser Ausziehtisch aus Ahorn wächst von 1,60 auf 2,60 m und wirkt durch abgeschrägte Kanten und sich verjüngende Beine trotzdem leicht. Beim Tisch aus Kirschbaum sorgt eine umlaufende Schattenfuge für eine leichte Erscheinung.</dd>
+        </div>
+        <div>
+          <dt>Einbauten, Türen und Innenausbau</dt>
+          <dd>Vitrinen, Schränke, Türen und Verkleidungen, die zur Treppe und zum Haus passen. Ein Kunde hat sich bei uns einen Schlafboden mit Treppe, eine Schiebetür und eine Abschlusstür aus massiver Buche anfertigen lassen, alles aus einer Werkstatt.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap text-block">
+      <header>
+        <span class="label">So arbeiten wir</span>
+        <h2>Vom Aufmaß bis zum Einbau</h2>
+      </header>
+      <div class="prose">
+        <p>Wir kommen zu Ihnen, nehmen Maß und besprechen, wie das Möbelstück genutzt werden soll. Danach entwerfen wir es für Ihren Raum und schlagen Holzart und Oberfläche vor. Gefertigt wird alles in unserer Werkstatt, eingebaut von denselben Händen.</p>
+        <ul class="check-list">
+          <li>Holzarten zum Beispiel Erle, Ahorn, Kirschbaum, Eiche und Buche</li>
+          <li>Abgelagertes Holz, größtenteils aus der Region</li>
+          <li>Oberflächen geölt oder lackiert und versiegelt</li>
+          <li>Klassische Holzverbindungen wie Zinkungen statt Beschläge, wo es sinnvoll ist</li>
+          <li>Kurze Montage, weil alles vorher in der Werkstatt passgenau entsteht</li>
+        </ul>
       </div>
     </div>
   </section>
 </Leistungsseite>
-
-<style>
-  .bereiche { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--feld-rand); }
-  @media (max-width: 860px) { .bereiche { grid-template-columns: 1fr; } }
-  .bereich { padding: 24px 0; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 8px; align-content: start; }
-  .bereich h3 { font-size: var(--fs-h4); }
-  .bereich p { color: var(--graphit); }
-</style>

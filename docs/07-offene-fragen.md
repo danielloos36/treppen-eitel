@@ -32,4 +32,6 @@ Status: ⬜ offen · 🔶 teilweise / wartet auf Material · ✅ geklärt
 - ⬜ In welchen Orten wurden die bestehenden Referenzprojekte gebaut?
 - ✅ Google-Bewertungen eingetragen (Stand 20.11.2026: 5,0 Sterne, 14 Rezensionen; Zitate von Monika H., Simon S., Stefan D.) – Wertung gelegentlich aktualisieren
 - ⬜ Plakette „Treppe des Jahres 2017 · Tradition“ als Grafik vorhanden?
+- ⬜ Bauen Sie auch Faltwerktreppen, Spindeltreppen, Stahl-Holz-Treppen oder Glasgeländer? (Nur dann bekommen diese eigene Seiten.)
+- ⬜ Texte der neuen Seiten Wangentreppe, Gewendelte Treppe, Dachbodentreppe, Möbel & Küchen, Geländer gegenlesen lassen (fachlich korrekt?)
 - ⬜ Gibt es auch für das Logo eine Farbvariante bzw. eine Version für dunklen Hintergrund?
