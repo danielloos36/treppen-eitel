@@ -24,7 +24,10 @@ const dateien = [];
 })(dir);
 
 // CSS: url(/…) – auch in <style>-Blöcken und style-Attributen der HTML-Seiten
-const cssUrls = (s) => s.replace(new RegExp(`url\\((['"]?)/${ohneBasis}`, 'g'), `url($1${basis}/`);
+// und image-set("/…" 1x, …): der CSS-Optimierer schreibt url('/…') darin zu einem reinen String um
+const cssUrls = (s) => s
+  .replace(new RegExp(`url\\((['"]?)/${ohneBasis}`, 'g'), `url($1${basis}/`)
+  .replace(/image-set\(([^;}]*)/g, (m) => m.replace(new RegExp(`(["'])/${ohneBasis}(?=[\\w.@-])`, 'g'), `$1${basis}/`));
 
 let geaendert = 0;
 for (const datei of dateien) {
