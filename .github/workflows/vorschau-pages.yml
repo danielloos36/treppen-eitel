@@ -1,0 +1,44 @@
+# Kunden-Vorschau auf GitHub Pages: https://danielloos36.github.io/treppen-eitel/
+# Baut die Seite bei jedem Push auf den Design-Branch und veröffentlicht sie
+# (Unterordner-Pfade + noindex über design/werkzeuge/pages-vorschau.mjs).
+name: Vorschau auf GitHub Pages
+
+on:
+  push:
+    branches: [dev-design-1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx astro build
+      - run: node design/werkzeuge/pages-vorschau.mjs dist /treppen-eitel
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -76,3 +76,10 @@ Plain CSS mit Custom Properties (Tokens aus [05-brand-ci.md](05-brand-ci.md)), k
 - Siegel im Banner und im Abschnitt „Über uns“ erscheinen erst, wenn eine Gesamtwertung eingetragen ist; die Zitate erst, wenn mindestens eine Bewertung eingetragen ist.
 - Später automatisierbar über die Google Places API beim Build (benötigt Google-Cloud-Konto, Place-ID, regelmäßigen Rebuild, Google-Attribution).
 - Kein `aggregateRating` im Schema: Google zeigt eigene Bewertungen eines Unternehmens nicht als Sterne in den Suchergebnissen.
+
+## Kunden-Vorschau auf GitHub Pages (04.12.2026)
+- Adresse: https://danielloos36.github.io/treppen-eitel/ (noindex, robots.txt sperrt alles)
+- Workflow `.github/workflows/vorschau-pages.yml` baut bei jedem Push auf `dev-design-1` und veröffentlicht.
+- Pages liegt im Unterordner `/treppen-eitel/`: `design/werkzeuge/pages-vorschau.mjs` setzt nach dem Build den Unterordner vor alle internen Pfade (href/src/srcset/url()) – der Quellcode und der normale Build bleiben unverändert.
+- Einstellungen im Repo: Settings → Pages → Source „GitHub Actions“; Settings → Environments → github-pages muss den Branch `dev-design-1` erlauben.
+- Das Kontaktformular (Netlify Forms) funktioniert in der Vorschau nicht.
