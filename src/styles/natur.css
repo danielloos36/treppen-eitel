@@ -1,0 +1,73 @@
+/* Theme „natur“ – rustikaler, natürlicher, minimalistischer (angelehnt an matalia.de).
+   Standard für alle Seiten (Base.astro, theme = 'natur'); der alte Holz-Stil bleibt über
+   <Base theme="klassisch"> abrufbar.
+
+   Grundideen: warmes Papierweiß statt Reinweiß · warmes Fast-Schwarz statt Anthrazit ·
+   keine Signaturfarbe (Akzente neutral) · leicht gerundete Ecken (Bilder 6px, Buttons 4px) · keine Holzflächen. */
+
+body.theme-natur {
+  --weiss: #F8F6F1;          /* Papierweiß (Seitenhintergrund) */
+  --kalk: #EFEBE3;           /* helle Fläche, Karten */
+  --line: #E4DED3;
+  --feld-rand: #D4CDC1;
+  --schiefer: #29241F;       /* warmes Fast-Schwarz: Text, dunkle Flächen */
+  --graphit: #6B6259;        /* Nebentext (5,3 : 1 auf Papierweiß) */
+  --akzent: #29241F;         /* Buttons */
+  --akzent-dunkel: #000;
+  --holz: #5A524A;           /* Akzent neutral warm-grau: Labels, Linkunterstreichung, Ziffern (7,4 : 1) */
+  --holz-hell: #CFC6BA;      /* Akzent auf dunklem Grund */
+  --rund: 6px;               /* Bildecken: leicht gerundet, nicht weich */
+  --radius: 4px;             /* Buttons, Formularfelder, Siegel */
+  background: var(--weiss);
+  color: var(--schiefer);
+}
+
+/* Pillen-Buttons, weiche Bildecken */
+.theme-natur .btn { border-radius: var(--radius); padding-inline: 24px; }
+.theme-natur .rund-bild { border-radius: var(--rund); overflow: hidden; }
+
+/* Helle Abschnitte schlicht: kein Holz, gerade Kanten */
+body.theme-natur .band--hell {
+  background: var(--kalk);
+  clip-path: none;
+  margin-block: 0;
+  padding-block: var(--abstand-band);
+}
+
+/* Header: beim Scrollen papierweiß bzw. warm-dunkel */
+body.theme-natur .site-head.ist-gescrollt { background: rgb(248 246 241 / 0.94); }
+body.theme-natur .site-head.site-head--transparent.ist-gescrollt,
+body.theme-natur .site-head.site-head--transparent.menue-offen { background: rgb(36 31 26 / 0.9); }
+
+/* Fußzeile: echtes Eichenfoto (design/quellen/pexels-…5042497.jpg), warm abgedunkelt, damit die helle Schrift gut lesbar bleibt.
+   Gerade Kante – die Baumkante gehört nur den Holzflächen des alten Stils. */
+body.theme-natur footer.site-foot {
+  background: var(--schiefer) url('/texturen/footer-eiche-1x.webp') center / cover;
+  background-image:
+    linear-gradient(rgb(26 18 11 / 0.76), rgb(26 18 11 / 0.86)),
+    image-set(url('/texturen/footer-eiche-1x.webp') 1x, url('/texturen/footer-eiche-2x.webp') 2x);
+  background-size: cover;
+  background-position: center;
+  clip-path: none;
+  margin-top: 0;
+  padding-top: 72px;
+}
+body.theme-natur footer.site-foot .legal { border-top-color: rgb(255 255 255 / 0.22); }
+
+/* Seitenbreite: breiter als der alte Stil (1180px), aber nicht über die ganze Breite */
+body.theme-natur {
+  --wrap: 1440px;
+  --gutter-l: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+}
+
+/* Keine Unterstriche: Links nur über Farbe/Gewicht erkennbar, Pfeil-Links ohne Linie.
+   Links im Fließtext bleiben durch kräftigeres Gewicht erkennbar (Barrierefreiheit). */
+body.theme-natur a { text-decoration: none; }
+body.theme-natur .link-arrow { border-bottom: 0; padding-bottom: 0; }
+body.theme-natur .link-arrow:hover { color: var(--graphit); }
+body.theme-natur .link-arrow svg { transition: transform .2s; }
+body.theme-natur .link-arrow:hover svg { transform: translateX(3px); }
+body.theme-natur :is(p, li, dd) > a:not([class]) { font-weight: 600; color: var(--schiefer); }
+body.theme-natur :is(p, li, dd) > a:not([class]):hover { color: var(--graphit); }
+body.theme-natur .more:hover, body.theme-natur .breadcrumbs a:hover { text-decoration: none; }

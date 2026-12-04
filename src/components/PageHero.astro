@@ -52,7 +52,7 @@ const hasAside = Astro.slots.has('aside');
     gap: clamp(32px, 5vw, 72px);
     align-items: center;
   }
-  .page-hero-aside :global(img) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  .page-hero-aside :global(img) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--rund, 0px); }
   @media (max-width: 860px) {
     .page-hero--split .wrap { grid-template-columns: 1fr; }
   }

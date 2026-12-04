@@ -113,6 +113,7 @@ function spanFliegt(x: number, y: number, groesse: number, farben: string[]) {
 // deutlich im Blickfeld ist (obere ~60 % des Bildschirms). Alle anderen sind fertig gesägt.
 
 function startSaegen() {
+  if (document.body.classList.contains('theme-natur')) return; // Theme „natur“: keine Holzflächen, keine Säge
   const brett = document.querySelector<HTMLElement>('main .band--hell, main .band--dark');
   if (!brett) return;
   // Schon beim Laden sichtbar? Dann bleibt er fertig gesägt.

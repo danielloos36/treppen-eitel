@@ -103,11 +103,11 @@ const leistungLink = {
 <style>
   .projekt-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   @media (max-width: 900px) { .projekt-grid { grid-template-columns: 1fr; } }
-  .titelbild { margin: 0; }
+  .titelbild { margin: 0; border-radius: var(--rund, 0px); overflow: hidden; }
   .titelbild img { width: 100%; aspect-ratio: 1; object-fit: cover; }
   .award-note { font-size: var(--fs-small); }
   .galerie { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .galerie figure { margin: 0; }
+  .galerie figure { margin: 0; border-radius: var(--rund, 0px); overflow: hidden; }
   .galerie img { width: 100%; aspect-ratio: 1; object-fit: cover; }
   @media (max-width: 900px) { .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .galerie { grid-template-columns: 1fr; } }

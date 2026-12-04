@@ -26,7 +26,7 @@ const auszeichnung = d.auszeichnung?.split(' · ')[0];
 
 <style>
   .ref { display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; }
-  figure { margin: 0 0 4px; overflow: hidden; }
+  figure { margin: 0 0 4px; overflow: hidden; border-radius: var(--rund, 0px); }
   img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
   .ref:hover img { transform: scale(1.03); }
   .ref-title { font-size: var(--fs-h4); line-height: 1.35; }

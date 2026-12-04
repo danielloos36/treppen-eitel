@@ -108,9 +108,12 @@ p { margin: 0; max-width: 66ch; }
 .band { padding-block: var(--abstand-band); }
 .band--tight { padding-block: var(--abstand-band-eng); }
 /* Holzmaserung: 1x für normale, 2x für hochauflösende Bildschirme (Retina) */
+/* Helle Holzfläche: weiß geölte Eiche, verleimt aus mehreren Brettern
+   (erzeugt mit design/werkzeuge/eiche-generator.html). 2000 px breit, wiederholt sich nach unten
+   brettweise – Wiederholungen zur Seite erst bei Bildschirmen über 2000 px. */
 .band--hell {
-  background: var(--kalk) url('/texturen/holz-hell-1x.webp') 0 0 / 1600px 1000px;
-  background-image: image-set(url('/texturen/holz-hell-1x.webp') 1x, url('/texturen/holz-hell-2x.webp') 2x);
+  background: var(--kalk) url('/texturen/eiche-hell-1x.webp') center top / 2000px auto;
+  background-image: image-set(url('/texturen/eiche-hell-1x.webp') 1x, url('/texturen/eiche-hell-2x.webp') 2x);
 }
 .band--dark {
   background: var(--schiefer) url('/texturen/holz-dunkel-1x.webp') 0 0 / 1600px 1000px;

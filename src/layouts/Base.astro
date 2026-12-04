@@ -4,6 +4,7 @@ import '@fontsource-variable/nunito-sans';
 import '../styles/global.css';
 import '../styles/kanten.css';
 import '../styles/animationen.css';
+import '../styles/natur.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
@@ -19,9 +20,11 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Seite beginnt mit Bild-Banner: Header liegt transparent darüber */
   headerTransparent?: boolean;
+  /** Gestaltungs-Variante. „natur“ = neues, rustikaleres Design (vorerst nur Startseite) */
+  theme?: 'natur' | 'klassisch';
 }
 
-const { title, description, image, noindex = false, schema = [], headerTransparent = false } = Astro.props;
+const { title, description, image, noindex = false, schema = [], headerTransparent = false, theme = 'natur' } = Astro.props;
 // Dezente Holzmaserung auf dem ganzen Seitenhintergrund (statt nur in den Holzabschnitten)
 const HOLZ_HINTERGRUND = false;
 const firma = await getFirma();
@@ -75,7 +78,7 @@ const business = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F8F6F1" />
     <script is:inline>
       // Animationen nur, wenn das System keine reduzierte Bewegung wünscht.
       // Sicherung: Läuft das Animationsskript nicht, wird nach 3 s alles normal angezeigt.
@@ -97,7 +100,7 @@ const business = {
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
   </head>
-  <body class:list={[{ 'holz-hintergrund': HOLZ_HINTERGRUND }]}>
+  <body class:list={[{ 'holz-hintergrund': HOLZ_HINTERGRUND }, theme !== 'klassisch' && `theme-${theme}`]}>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <Header firma={firma} transparent={headerTransparent} />
     <main id="inhalt">

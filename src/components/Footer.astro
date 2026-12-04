@@ -17,27 +17,41 @@ const jahr = new Date().getFullYear();
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
-      <div class="stack">
+      <div class="col col--marke">
         <a class="brand" href="/">
           <Image src={logo} alt="" width={52} height={52} densities={[1, 2]} />
           <span><b>{firma.name}</b><small>{firma.claim}</small></span>
         </a>
         <p class="muted">{firma.region}</p>
+        {firma.googleBewertungenUrl && (
+          <a class="google-link" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">
+            <span class="sterne" aria-hidden="true">★★★★★</span>
+            {firma.googleSterne ? `${firma.googleSterne} · ` : ''}Bewertungen auf Google
+          </a>
+        )}
       </div>
-      <div class="stack">
+
+      <div class="col">
         <span class="label">Kontakt</span>
         <address>
-          {firma.strasse}<br />{firma.plz} {firma.ort}<br />
-          Tel. <a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br />
-          Fax {firma.fax}<br />
-          <a href={`mailto:${firma.email}`}>{firma.email}</a>
+          <span>{firma.strasse}</span>
+          <span>{firma.plz} {firma.ort}</span>
         </address>
-        {firma.googleBewertungenUrl && <a class="google-link" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">{firma.googleSterne ? `★ ${firma.googleSterne} · ` : ''}Bewertungen auf Google</a>}
-        <dl class="zeiten">
+        <dl class="liste">
+          <dt>Tel.</dt><dd><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></dd>
+          <dt>Fax</dt><dd>{firma.fax}</dd>
+          <dt>E-Mail</dt><dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>
+        </dl>
+      </div>
+
+      <div class="col">
+        <span class="label">Erreichbarkeit</span>
+        <dl class="liste">
           {firma.zeiten.map((z) => (<><dt>{z.tage}</dt><dd>{z.uhrzeit}</dd></>))}
         </dl>
       </div>
-      <div class="stack">
+
+      <nav class="col" aria-label="Leistungen">
         <span class="label">Leistungen</span>
         <ul>
           <li><a href="/holztreppen/">Holztreppen nach Maß</a></li>
@@ -50,12 +64,15 @@ const jahr = new Date().getFullYear();
           <li><a href="/referenzen/">Referenzen</a></li>
           <li><a href="/ueber-uns/">Über uns</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
+
     <div class="legal">
       <span>© {jahr} {firma.rechtsform}</span>
-      <a href="/impressum/">Impressum</a>
-      <a href="/datenschutz/">Datenschutz</a>
+      <span class="legal-links">
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+      </span>
     </div>
   </div>
 </footer>
@@ -71,22 +88,28 @@ const jahr = new Date().getFullYear();
     padding-block: calc(56px + var(--kante) * 2) 32px;
     clip-path: var(--kante-oben);
   }
-  .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
-  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
-  .site-foot a { color: var(--weiss); }
-  .site-foot a:hover { color: var(--grau-hell); }
-  .muted { color: var(--grau-hell); }
-  .label { color: var(--holz-hell); }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  /* Vier Spalten: Marke · Kontakt · Erreichbarkeit · Leistungen. Links ohne Unterstrich, Hover über Helligkeit. */
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr 1fr; gap: 40px 32px; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+  .col { display: grid; gap: 16px; align-content: start; }
+  .col--marke { gap: 20px; padding-right: 24px; }
+  /* Alle Schriften voll deckend weiß; Hover nur über Farbe */
+  .site-foot, .site-foot a, .site-foot .label { color: var(--weiss); }
+  .site-foot a { text-decoration: none; transition: color .2s; }
+  .site-foot a:hover { color: var(--holz-hell); }
+  .site-foot .muted { color: var(--weiss); max-width: 30em; }
+  .brand { display: flex; align-items: center; gap: 14px; }
   .brand img { width: 52px; height: 52px; }
-  .brand b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.0625rem; line-height: 1.15; display: block; }
-  .brand small { display: block; font-size: 0.75rem; color: var(--grau-hell); }
-  address { font-style: normal; }
-  .google-link { font-size: var(--fs-small); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .zeiten { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 0; font-variant-numeric: tabular-nums; }
-  .zeiten dt { color: var(--grau-hell); }
-  .zeiten dd { margin: 0; }
-  .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #383836; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--fs-small); color: var(--grau-hell); }
+  .brand b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.1875rem; line-height: 1.15; display: block; }
+  .brand small { display: block; margin-top: 2px; font-size: 0.8125rem; }
+  address { font-style: normal; display: grid; }
+  .liste { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; font-variant-numeric: tabular-nums; }
+  .liste dd { margin: 0; }
+  .google-link { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: var(--fs-small); padding: 9px 14px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: var(--radius, 4px); background: rgb(0 0 0 / 0.18); }
+  .sterne { color: #F5B82E; letter-spacing: 1px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .legal { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--fs-small); }
+  .legal-links { display: flex; gap: 24px; }
   @media (max-width: 760px) { .site-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
 </style>

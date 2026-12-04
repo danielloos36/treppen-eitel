@@ -39,6 +39,16 @@ Schritt für Schritt. Haken setzen, wenn erledigt.
 - [x] Schrift im Banner durchgehend weiß
 - [x] SEO-Unterseiten: Wangentreppe, Gewendelte Treppe, Dachbodentreppe (je 500–700 Wörter); Holztreppen als Übersicht mit Treppenarten
 - [x] Möbel & Küchen und Geländer auf ~500 Wörter ausgebaut
+- [x] Helle Holzfläche neu als weiß geölte Eiche (realistische Fladerung, Poren, mehrere Bretter) statt laminatartiger Streifen
+- [x] Startseite neu im Theme „natur“ (rustikal, natürlich, minimalistisch; Vorbild matalia.de)
+- [x] Startseite: Grün entfernt, Ablauf ohne Holz, Referenzen dreispaltig
+- [x] Startseite: Leistungen dreispaltig (6 Kacheln), Bild-Text-Bilder quadratisch
+- [x] Leistungskacheln: Titel groß auf dem Bild (Overlay)
+- [x] Theme „natur“ auf alle Unterseiten übertragen (Standard in Base.astro): runde Bildecken (Seitenkopf, Referenzkarten, Projektgalerie, Werkstatt), Bildkacheln als Komponente (Startseite + „Welche Treppe suchen Sie?“ auf /holztreppen/), Kontakt-Abschluss einheitlich wie Startseite, weichere Formularfelder, Laufpfeil in Grundrissen neutral
+- [x] Rustikalere Ecken (Bilder 6px, Buttons 4px) und minimalistische Navigation (Textlinks statt Kapsel)
+- [x] Footer mit Eichenfoto als Hintergrund; Test: Seitenbreite über die volle Breite
+- [x] Seitenbreite 1440px statt voller Breite; Navigation mittig mit Trennstrichen; Footer minimalistisch (4 Spalten, volle Deckkraft); keine Unterstriche; Kernfakten-Zeile unter dem Hero hervorgehoben
+- [ ] Bessere Fotos für Dachbodentreppe (vorhandene nur 150 px breit, in den Kacheln unscharf) → Fotoshooting
 - [ ] Neue Texte vom Kunden fachlich gegenlesen lassen
 - [ ] Referenzseiten mit Ort + Ausgangslage/Lösung erweitern (sobald Orte da)
 - [ ] Animationen im echten Browser testen (Desktop + Handy) → Feedback: zu viel / genau richtig?

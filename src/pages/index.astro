@@ -1,17 +1,21 @@
 ---
+// Startseite im Theme „natur“: ruhiger, rustikaler, weniger Elemente (Vorbild: matalia.de)
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import RefCard from '../components/RefCard.astro';
 import Ablauf from '../components/Ablauf.astro';
 import Faq from '../components/Faq.astro';
-import Kontaktformular from '../components/Kontaktformular.astro';
 import GoogleSiegel from '../components/GoogleSiegel.astro';
-import { getFirma, getStartseite, getReferenzen } from '../lib/data';
+import Kacheln from '../components/Kacheln.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getFirma, getStartseite, getReferenzen, KATEGORIEN, merkmale } from '../lib/data';
 
-import bildHolztreppe from '../assets/referenzen/gewendelte-eschentreppe/01.jpg';
+import bildHolztreppe from '../assets/referenzen/historische-treppe-eiche/02.jpg';
+import bildWange from '../assets/referenzen/wangentreppe-gruenderzeit/03.jpg';
+import bildGewendelt from '../assets/referenzen/gewendelte-eschentreppe/01.jpg';
 import bildRenovierung from '../assets/referenzen/betontreppe-mit-eiche-belegt/01.jpg';
 import bildGelaender from '../assets/referenzen/laerchenholz-treppe-art-deco/02.jpg';
 import bildMoebel from '../assets/referenzen/vollholzkueche-erle/01.jpg';
+import bildIntro from '../assets/referenzen/historische-treppe-eiche/06.jpg';
 import heroBild from '../assets/bilder/Elegante Wendeltreppe im hellen Treppenhaus.png';
 import auszeichnung2020 from '../assets/auszeichnungen/treppe-des-jahres-2020-renovation.png';
 
@@ -22,11 +26,15 @@ const alle = await getReferenzen();
 const awardRef = alle.find((r) => r.id === 'steintreppe-mit-holzgelaender')!;
 
 const leistungen = [
-  { href: '/holztreppen/', titel: 'Holztreppen nach Maß', text: 'Gerade, gewendelt oder mit Podest. Eingestemmt oder aufgesattelt, genau für Ihren Grundriss.', bild: bildHolztreppe, alt: 'Gewendelte Eschentreppe mit Wangenkrümmlingen' },
-  { href: '/treppe-renovieren/', titel: 'Treppen renovieren', text: 'Beton-, Stein- und Stahltreppen belegen wir mit Holz und geben ihnen ein neues Geländer.', bild: bildRenovierung, alt: 'Gewendelte Betontreppe, mit Stufen aus Eiche belegt' },
-  { href: '/gelaender-handlaeufe/', titel: 'Geländer & Handläufe', text: 'Gedrechselte Stäbe, geschnitzte Handläufe, Edelstahl oder Glas. Kindersicher nach DIN.', bild: bildGelaender, alt: 'Handgeschnitzte Schnecke am Ende eines Handlaufs' },
-  { href: '/moebel-kuechen/', titel: 'Möbel & Küchen', text: 'Tische, Küchen und Einbauten aus Vollholz, passend zum Raum und zur Treppe.', bild: bildMoebel, alt: 'Vollholzküche aus Erle mit runder Tischplatte' },
+  { href: '/holztreppen/', titel: 'Holztreppen nach Maß', text: 'Gerade, gewendelt oder mit Podest, genau für Ihren Grundriss.', bild: bildHolztreppe, alt: 'Eichentreppe über zwei Geschosse mit Balustergeländer' },
+  { href: '/holztreppen/wangentreppe/', titel: 'Wangentreppen', text: 'Die klassische Bauweise, eingestemmt oder aufgesattelt.', bild: bildWange, alt: 'Wangentreppe mit Holzstufen und weißem Geländer im Stil der Gründerzeit' },
+  { href: '/holztreppen/gewendelte-treppe/', titel: 'Gewendelte Treppen', text: 'Viertel- oder halbgewendelt, wenn der Platz knapp ist.', bild: bildGewendelt, alt: 'Gewendelte Eschentreppe mit Wangenkrümmlingen' },
+  { href: '/treppe-renovieren/', titel: 'Treppen renovieren', text: 'Alte Beton-, Stein- und Stahltreppen mit Holz belegen.', bild: bildRenovierung, alt: 'Gewendelte Betontreppe, mit Stufen aus Eiche belegt' },
+  { href: '/gelaender-handlaeufe/', titel: 'Geländer & Handläufe', text: 'Gedrechselt, geschnitzt, aus einem Stück gebogen.', bild: bildGelaender, alt: 'Handgeschnitzte Schnecke am Ende eines Handlaufs' },
+  { href: '/moebel-kuechen/', titel: 'Möbel & Küchen', text: 'Tische, Küchen und Einbauten aus Vollholz.', bild: bildMoebel, alt: 'Vollholzküche aus Erle mit runder Tischplatte' },
 ];
+const pfeil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+const telefonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>';
 ---
 
 <Base
@@ -35,271 +43,292 @@ const leistungen = [
   image={heroBild}
   headerTransparent
 >
-  <section class="hero-banner auf-dunkel" aria-labelledby="hero-titel">
-    <Image
-      class="hero-bild"
-      src={heroBild}
-      alt="Blick von oben in ein Treppenhaus: Eichentreppe mit durchgehendem Handlauf und weißen Geländerbrettchen mit ovalen Aussparungen"
-      widths={[640, 960, 1280, 1672]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="hero-schleier" aria-hidden="true"></div>
-
-    <div class="wrap hero-inhalt">
-      <div class="hero-text">
-        <span class="label">{start.heroLabel}</span>
-        <h1 id="hero-titel">{start.heroTitel}</h1>
-        <p class="hero-lead">{start.heroText}</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/kontakt/">
-            Kostenlose Beratung vor Ort
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </a>
-          <a class="link-arrow hero-phone" href={`tel:${firma.telefonLink}`}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-            {firma.telefon}
-          </a>
-        </div>
-      </div>
-      <div class="hero-siegel">
-        <a class="hero-award" href="/referenzen/steintreppe-mit-holzgelaender/" title="Zum ausgezeichneten Projekt: Steintreppe mit Holzgeländer">
-          <Image src={auszeichnung2020} alt="Auszeichnung „Treppe des Jahres 2020“, Kategorie Renovation, vergeben von Treppen.de" width={230} densities={[1, 2]} loading="eager" />
-        </a>
-        <GoogleSiegel url={firma.googleBewertungenUrl} sterne={firma.googleSterne} anzahl={firma.googleAnzahl} />
+  <!-- 1. Einstieg: großes Foto, wenig Text, mittig -->
+  <section class="einstieg auf-dunkel" aria-labelledby="hero-titel">
+    <Image class="einstieg-bild" src={heroBild} alt="Blick von oben in ein Treppenhaus: Eichentreppe mit durchgehendem Handlauf und weißen Geländerbrettchen" widths={[640, 960, 1280, 1672]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="einstieg-schleier" aria-hidden="true"></div>
+    <div class="wrap einstieg-text">
+      <p class="einstieg-zeile">Schreinerei Demerath &amp; Eitel · Reichelsheim im Odenwald</p>
+      <h1 id="hero-titel">{start.heroTitel}</h1>
+      <p class="einstieg-lead">Von Hand geplant, in unserer Werkstatt gefertigt und von uns eingebaut. Seit 1987.</p>
+      <div class="btn-row einstieg-aktionen">
+        <a class="btn btn--primary" href="/kontakt/">Kostenlose Beratung vor Ort</a>
+        <a class="link-arrow einstieg-telefon" href={`tel:${firma.telefonLink}`}><Fragment set:html={telefonIcon} /> {firma.telefon}</a>
       </div>
     </div>
+  </section>
 
-    <div class="hero-fakten">
-      <ul class="wrap" aria-label="Auf einen Blick">
-        {start.fakten.map((f) => <li>{f.wert}</li>)}
+  <!-- 2. Vertrauen in einer ruhigen Zeile -->
+  <section class="vertrauen" aria-label="Auszeichnungen und Bewertungen">
+    <div class="wrap vertrauen-zeile">
+      <a href={`/referenzen/${awardRef.id}/`} class="vertrauen-award" title="Zum ausgezeichneten Projekt">
+        <Image src={auszeichnung2020} alt="Auszeichnung „Treppe des Jahres 2020“, Kategorie Renovation, vergeben von Treppen.de" width={170} densities={[1, 2]} />
+      </a>
+      <GoogleSiegel url={firma.googleBewertungenUrl} sterne={firma.googleSterne} anzahl={firma.googleAnzahl} hell />
+    </div>
+    <div class="wrap">
+      <ul class="fakten">
+        {start.fakten.map((f) => (
+          <li title={f.text}>{f.wert}</li>
+        ))}
       </ul>
     </div>
   </section>
 
+  <!-- 3. Wer wir sind -->
   <section class="band">
+    <div class="wrap bild-text">
+      <Image class="rund-bild bild-text-bild" src={bildIntro} alt="Eichentreppe mit gedrechselten Balustern, gefertigt in unserer Werkstatt" widths={[480, 700, 850]} sizes="(max-width: 860px) 100vw, 560px" />
+      <div class="stack">
+        <span class="label">Über uns</span>
+        <h2>Wir bauen Treppen, die Generationen halten</h2>
+        <p>{start.ueberUnsText}</p>
+        <p>Jede Treppe zeichnen wir im Maßstab 1:1 auf, fertigen sie in unserer Werkstatt in Reichelsheim und bauen sie selbst bei Ihnen ein.</p>
+        <div><a class="link-arrow" href="/ueber-uns/">Mehr über uns <Fragment set:html={pfeil} /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Leistungen als große Bildkacheln -->
+  <section class="band band--eng-oben">
     <div class="wrap">
       <div class="section-head">
         <span class="label">Was wir bauen</span>
-        <h2>Aus einer Werkstatt, von Hand gefertigt</h2>
+        <h2>Treppen, Geländer und Möbel aus Holz</h2>
       </div>
-      <div class="cards">
-        {leistungen.map((l) => (
-          <a class="card" href={l.href}>
-            <figure><Image src={l.bild} alt={l.alt} widths={[400, 600]} sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 280px" /></figure>
-            <h3>{l.titel}</h3>
-            <p>{l.text}</p>
-          </a>
-        ))}
-      </div>
+      <Kacheln items={leistungen} />
     </div>
   </section>
 
-  <section class="band band--dark award" aria-labelledby="award-titel">
-    <div class="wrap">
-      <a href={`/referenzen/${awardRef.id}/`} class="award-bild">
-        <Image src={awardRef.data.bilder[0].bild} alt={awardRef.data.bilder[0].alt} widths={[400, 600]} sizes="(max-width: 860px) 100vw, 520px" />
-      </a>
-      <div class="stack-lg">
-        <div class="stack">
-          <span class="label">{awardRef.data.auszeichnung}</span>
-          <h2 id="award-titel">Ausgezeichnet für eine Steintreppe mit Holzgeländer</h2>
-        </div>
-        <blockquote>
-          <p>„Diese Treppe stellt eine gefühlvolle Meisterleistung dar. Sie repräsentiert auf eindrucksvolle Weise die Kompetenz des Treppenbauers, Werte zu bewahren und Bestehendes in neuem Glanz erstrahlen zu lassen.“</p>
-          <cite>Jury des Fachportals treppen.de</cite>
-        </blockquote>
-        <p class="badges">Treppe des Jahres 2017 · Tradition<br />Treppe des Jahres 2020 · Renovation</p>
-        <div><a class="link-arrow" href={`/referenzen/${awardRef.id}/`}>Zum Projekt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
-      </div>
-    </div>
-  </section>
-
-  <Ablauf />
-
-  <section class="band">
+  <!-- 5. Referenzen: ein Projekt nach dem anderen -->
+  <section class="band nacht" aria-labelledby="ref-titel">
     <div class="wrap">
       <div class="section-head section-head--row">
         <div class="stack">
           <span class="label">Referenzen</span>
-          <h2>Jede Treppe ein Einzelstück</h2>
+          <h2 id="ref-titel">Jede Treppe ein Einzelstück</h2>
         </div>
-        <a class="link-arrow" href="/referenzen/">Alle Referenzen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a class="link-arrow" href="/referenzen/">Alle Referenzen <Fragment set:html={pfeil} /></a>
       </div>
-      <div class="refs">
-        {highlights.map((r) => <RefCard referenz={r} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--hell">
-    <div class="wrap duo">
-      <div class="stack">
-        <span class="label">Über uns</span>
-        <h2>Ein Familienbetrieb mit Werkstatt in Reichelsheim</h2>
-        <p>{start.ueberUnsText}</p>
-        <div><a class="link-arrow" href="/ueber-uns/">Lernen Sie uns kennen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
-      </div>
-      {start.bewertungen.length > 0 ? (
-        <div class="reviews">
-          <GoogleSiegel url={firma.googleBewertungenUrl} sterne={firma.googleSterne} anzahl={firma.googleAnzahl} hell />
-          {start.bewertungen.slice(0, 3).map((b) => (
-            <a class="review" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">
-              <span class="stars" aria-label={`${b.sterne} von 5 Sternen`}>{'★'.repeat(b.sterne)}</span>
-              <blockquote><p>„{b.text}“</p></blockquote>
-              <span class="review-quelle">{[b.name, b.datum, 'Google'].filter(Boolean).join(' · ')}</span>
+      <div class="karussell" data-karussell>
+        <div class="karussell-spur" tabindex="0" aria-label="Ausgewählte Projekte, seitlich blättern">
+          {highlights.map((r) => (
+            <a class="dia" href={`/referenzen/${r.id}/`}>
+              <Image class="rund-bild" src={r.data.bilder[0].bild} alt={r.data.bilder[0].alt} widths={[400, 600, 850]} sizes="(max-width: 700px) 85vw, (max-width: 1000px) 45vw, 380px" />
+              <p class="meta">{[r.data.auszeichnung?.split(' · ')[0], KATEGORIEN[r.data.kategorie], ...merkmale(r)].filter(Boolean).join(' · ')}</p>
+              <h3>{r.data.titel}</h3>
+              <p class="dia-kurz">{r.data.kurz}</p>
             </a>
           ))}
-          {firma.googleBewertungenUrl && <a class="link-arrow" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">Alle Bewertungen auf Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>}
         </div>
-      ) : (
-        <dl class="steckbrief">
-          <dt>Gegründet</dt><dd>Mai 1987 von Reinhard Eitel</dd>
-          <dt>Inhaber</dt><dd>Reinhard Eitel und Max Demerath, beide Schreinermeister</dd>
-          <dt>Team</dt><dd>4 Mitarbeiter:innen und 1 Azubi</dd>
-          <dt>Werkstatt</dt><dd>{firma.strasse}, {firma.plz} {firma.ort}</dd>
-        </dl>
-      )}
+        <div class="karussell-steuerung" hidden>
+          <button type="button" class="karussell-knopf" data-richtung="-1" aria-label="Vorheriges Projekt">←</button>
+          <div class="karussell-punkte"></div>
+          <button type="button" class="karussell-knopf" data-richtung="1" aria-label="Nächstes Projekt">→</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="band">
+  <!-- 6. Renovierung & Auszeichnung -->
+  <section class="band reno" aria-labelledby="reno-titel">
+    <div class="wrap bild-text bild-text--rechts">
+      <Image class="rund-bild bild-text-bild" src={awardRef.data.bilder[0].bild} alt={awardRef.data.bilder[0].alt} widths={[480, 700]} sizes="(max-width: 860px) 100vw, 560px" />
+      <div class="stack">
+        <span class="label">Treppe des Jahres 2020 · Renovation</span>
+        <h2 id="reno-titel">Alte Treppen in neuem Glanz</h2>
+        <p>Eine Treppe muss nicht raus, nur weil sie in die Jahre gekommen ist. Wir belegen Beton-, Stein- und Stahltreppen mit Holz, verkleiden die Wangen und bauen ein Geländer, das zum Haus passt.</p>
+        <blockquote>
+          <p>„Diese Treppe stellt eine gefühlvolle Meisterleistung dar. Sie repräsentiert auf eindrucksvolle Weise die Kompetenz des Treppenbauers, Werte zu bewahren und Bestehendes in neuem Glanz erstrahlen zu lassen.“</p>
+          <cite>Jury des Fachportals treppen.de</cite>
+        </blockquote>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/treppe-renovieren/">Treppe renovieren</a>
+          <a class="link-arrow" href={`/referenzen/${awardRef.id}/`}>Zum Projekt <Fragment set:html={pfeil} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Ablauf -->
+  <Ablauf />
+
+  <!-- 8. Stimmen -->
+  {start.bewertungen.length > 0 && (
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <div class="stack">
+            <span class="label">Kundenstimmen</span>
+            <h2>Was unsere Kunden sagen</h2>
+          </div>
+          <GoogleSiegel url={firma.googleBewertungenUrl} sterne={firma.googleSterne} anzahl={firma.googleAnzahl} hell />
+        </div>
+        <div class="stimmen">
+          {start.bewertungen.slice(0, 3).map((b) => (
+            <a class="stimme" href={firma.googleBewertungenUrl} rel="noopener" target="_blank">
+              <span class="stimme-sterne" aria-label={`${b.sterne} von 5 Sternen`}>{'★'.repeat(b.sterne)}</span>
+              <blockquote><p>„{b.text}“</p></blockquote>
+              <span class="stimme-name">{[b.name, b.datum].filter(Boolean).join(' · ')}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 9. Häufige Fragen -->
+  <section class="band band--eng-oben">
     <div class="wrap duo">
       <div class="section-head">
         <span class="label">Häufige Fragen</span>
-        <h2>Gut zu wissen, bevor wir anfangen</h2>
+        <h2>Gut zu wissen</h2>
       </div>
       <Faq items={start.faq} />
     </div>
   </section>
 
-  <section class="band band--hell" id="kontakt">
-    <div class="wrap kontakt">
-      <div class="stack">
-        <span class="label">Kontakt</span>
-        <h2>Erzählen Sie uns von Ihrer Treppe</h2>
-        <p>Rufen Sie uns an oder schreiben Sie uns. Wir vereinbaren dann einen Termin bei Ihnen vor Ort.</p>
-        <dl class="kontakt-daten">
-          <dt>Telefon</dt><dd><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></dd>
-          <dt>E-Mail</dt><dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>
-          <dt>Werkstatt</dt><dd>{firma.strasse}<br />{firma.plz} {firma.ort}</dd>
-          <dt>Erreichbar</dt><dd>{firma.zeiten.map((z) => <>{z.tage} {z.uhrzeit}<br /></>)}</dd>
-        </dl>
-      </div>
-      <Kontaktformular />
-    </div>
-  </section>
+  <!-- 10. Kontakt: schlicht, ohne Formular -->
+  <CtaBand id="kontakt" titel="Erzählen Sie uns von Ihrer Treppe" />
 </Base>
 
+<script>
+  // Referenz-Karussell: Pfeile und Punkte blättern seitenweise (3 / 2 / 1 Projekt je nach Breite).
+  // Ohne JavaScript lässt sich die Leiste einfach seitlich wischen.
+  document.querySelectorAll<HTMLElement>('[data-karussell]').forEach((k) => {
+    const spur = k.querySelector<HTMLElement>('.karussell-spur')!;
+    const steuerung = k.querySelector<HTMLElement>('.karussell-steuerung')!;
+    const punkteBox = k.querySelector<HTMLElement>('.karussell-punkte')!;
+    const dias = [...spur.children] as HTMLElement[];
+    steuerung.hidden = false;
+    const schritt = () => (dias[1] ? dias[1].offsetLeft - dias[0].offsetLeft : spur.clientWidth);
+    const proSeite = () => Math.max(1, Math.round((spur.clientWidth + 1) / schritt()));
+    const seiten = () => Math.max(1, Math.ceil(dias.length / proSeite()));
+    const aktuell = () => Math.min(seiten() - 1, Math.round(spur.scrollLeft / (schritt() * proSeite())));
+    const gehe = (i: number) => spur.scrollTo({ left: Math.max(0, Math.min(seiten() - 1, i)) * schritt() * proSeite(), behavior: 'smooth' });
+    const punkteBauen = () => {
+      punkteBox.replaceChildren(...Array.from({ length: seiten() }, (_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Seite ${i + 1}`);
+        b.addEventListener('click', () => gehe(i));
+        return b;
+      }));
+      markieren();
+    };
+    const markieren = () => [...punkteBox.children].forEach((p, i) => p.setAttribute('aria-current', String(i === aktuell())));
+    k.querySelectorAll<HTMLButtonElement>('[data-richtung]').forEach((b) => b.addEventListener('click', () => gehe(aktuell() + Number(b.dataset.richtung))));
+    spur.addEventListener('scroll', () => requestAnimationFrame(markieren), { passive: true });
+    window.addEventListener('resize', punkteBauen);
+    punkteBauen();
+  });
+</script>
+
 <style>
-  /* ---------- Bild-Banner ---------- */
-  .hero-banner {
+  /* ---------- Einstieg ---------- */
+  .einstieg {
     position: relative;
     isolation: isolate;
-    min-height: clamp(640px, 100svh, 940px);
+    min-height: clamp(560px, 92svh, 880px);
     display: grid;
-    grid-template-rows: 1fr auto;
-    background: #141414;
-    color: var(--weiss);
+    place-items: center;
+    text-align: center;
+    color: #fff;
+    background: #1d1915;
   }
-  .hero-banner :global(.hero-bild) {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
-  }
-  /* Warmer, dunkler Verlauf: oben für das Menü, links für den Text, unten für die Kennzahlen */
-  .hero-schleier {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+  .einstieg :global(.einstieg-bild) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .einstieg-schleier {
+    position: absolute; inset: 0; z-index: -1;
     background:
-      linear-gradient(180deg, rgb(16 16 16 / 0.55) 0, rgb(16 16 16 / 0) 200px),
-      linear-gradient(0deg, rgb(16 16 16 / 0.78) 0, rgb(16 16 16 / 0) 300px),
-      linear-gradient(90deg, rgb(16 16 16 / 0.88) 0%, rgb(16 16 16 / 0.66) 36%, rgb(16 16 16 / 0.16) 68%, rgb(16 16 16 / 0) 100%);
+      radial-gradient(ellipse at center, rgb(24 19 14 / 0.42) 0%, rgb(24 19 14 / 0.62) 70%),
+      linear-gradient(180deg, rgb(24 19 14 / 0.45) 0, rgb(24 19 14 / 0) 220px);
   }
-  .hero-inhalt {
-    width: 100%;
-    align-self: center;
-    padding-block: 150px 56px;
+  .einstieg-text { display: grid; justify-items: center; gap: 22px; padding-block: 140px 80px; }
+  .einstieg-zeile { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; }
+  .einstieg h1 { color: #fff; font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem); line-height: 1.08; max-width: 14em; }
+  .einstieg-lead { color: #fff; font-size: 1.0625rem; max-width: 30em; }
+  .einstieg-aktionen { justify-content: center; align-items: center; gap: 14px 28px; margin-top: 6px; }
+  .einstieg-telefon { color: #fff; border-bottom-color: rgb(255 255 255 / 0.7); }
+  .einstieg-telefon:hover { color: #fff; }
+
+  /* ---------- Vertrauenszeile ---------- */
+  .vertrauen { border-bottom: 1px solid var(--line); }
+  .vertrauen-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; padding-block: 28px; }
+  .vertrauen-award :global(img) { width: 150px; height: auto; display: block; }
+  /* Kernfakten: nur Schlagworte, eine Zeile, gleichmäßig verteilt mit feinen Trennstrichen */
+  .fakten { list-style: none; margin: 0 auto; padding: 0 0 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 14px; }
+  .fakten li { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); color: var(--schiefer); white-space: nowrap; padding-inline: clamp(16px, 2.4vw, 36px); line-height: 1.2; }
+  .fakten li + li { border-left: 1px solid var(--feld-rand); }
+  @media (max-width: 620px) {
+    .fakten { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; row-gap: 0; padding-bottom: 24px; }
+    .fakten li { display: flex; align-items: center; justify-content: center; padding: 12px 8px; text-align: center; white-space: normal; text-wrap: balance; border-top: 1px solid var(--line); }
+    .fakten li + li { border-left: 0; }
+    .fakten li:nth-child(even) { border-left: 1px solid var(--line); }
+    .fakten li:last-child { grid-column: 1 / -1; }
+  }
+
+  /* ---------- Bild + Text ---------- */
+  .bild-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .bild-text :global(.bild-text-bild) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .bild-text--rechts > :global(:first-child) { order: 2; }
+  @media (max-width: 860px) {
+    .bild-text { grid-template-columns: 1fr; }
+    .bild-text--rechts > :global(:first-child) { order: 0; }
+  }
+  .band--eng-oben { padding-top: 0; }
+
+
+  /* ---------- Referenzen auf Dunkel ---------- */
+  .nacht { background: var(--schiefer); color: #fff; }
+  .nacht .label { color: var(--holz-hell); }
+  .nacht .link-arrow { color: #fff; border-color: var(--holz-hell); }
+  .karussell-spur {
+    --spalten: 3;
+    --abstand: 28px;
+    display: flex;
+    gap: var(--abstand);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  @media (max-width: 1000px) { .karussell-spur { --spalten: 2; } }
+  @media (max-width: 700px) { .karussell-spur { --spalten: 1.15; --abstand: 16px; } }
+  .karussell-spur::-webkit-scrollbar { display: none; }
+  .dia {
+    flex: 0 0 calc((100% - (var(--spalten) - 1) * var(--abstand)) / var(--spalten));
+    scroll-snap-align: start;
     display: grid;
-    grid-template-columns: minmax(0, 560px) 1fr;
-    gap: 32px;
-  }
-  /* Auszeichnung wie ein Gütesiegel unten rechts, auf Höhe der Buttons */
-  .hero-siegel { justify-self: end; align-self: end; display: grid; justify-items: end; gap: 12px; }
-  .hero-award { display: block; border-radius: 10px; transition: transform .25s ease; }
-  .hero-award:hover { transform: translateY(-2px); }
-  .hero-award :global(img) { width: 230px; height: auto; display: block; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.35)); }
-  .hero-text { display: grid; gap: 28px; max-width: 560px; }
-  .hero-banner .label { color: #fff; }
-  .hero-banner h1 {
+    gap: 10px;
+    align-content: start;
     color: #fff;
-    font-size: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
-    line-height: 1.12;
+    text-decoration: none;
   }
-  .hero-lead {
-    color: #fff;
-    font-size: 1.0625rem;
-    max-width: 30em;
-  }
-  .hero-text :global(.btn-row) { align-items: center; gap: 18px 32px; margin-top: 6px; }
-  .hero-banner .btn--primary { padding: 15px 26px; }
-  .hero-phone { color: #fff; border-bottom-color: var(--holz-hell); }
-  .hero-phone:hover { color: var(--grau-hell); }
+  .dia :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 6px; }
+  .dia h3 { font-size: var(--fs-h4); color: #fff; }
+  .dia:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .dia-kurz { color: rgb(255 255 255 / 0.78); font-size: var(--fs-small); }
+  .dia .meta { color: var(--holz-hell); }
+  .karussell-steuerung { display: flex; align-items: center; gap: 18px; margin-top: 32px; }
+  .karussell-knopf { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.4); background: none; color: #fff; font-size: 1.125rem; cursor: pointer; }
+  .karussell-knopf:hover { background: rgb(255 255 255 / 0.1); }
+  .karussell-punkte { display: flex; gap: 8px; }
+  /* Punkte werden per Skript erzeugt → :global, sonst greift Astros Style-Kapselung nicht */
+  .karussell-punkte :global(button) { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgb(255 255 255 / 0.35); cursor: pointer; }
+  .karussell-punkte :global(button[aria-current='true']) { background: #fff; transform: scale(1.25); }
 
-  /* Kennzahlen als Pillen: schwarz, dünner hellgrauer Rand, einzeilig */
-  .hero-fakten { padding-bottom: clamp(40px, 5vw, 64px); }
-  .hero-fakten ul { width: 100%; list-style: none; margin-block: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero-fakten li {
-    padding: 10px 20px;
-    border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 0.42);
-    background: rgb(8 8 8 / 0.72);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: #fff;
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    line-height: 1.3;
-    white-space: nowrap;
-  }
+  /* ---------- Renovierung & Auszeichnung ---------- */
+  .reno blockquote { margin: 6px 0 0; padding-left: 18px; border-left: 2px solid var(--feld-rand); display: grid; gap: 8px; }
+  .reno blockquote p { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.55; }
+  .reno cite { font-style: normal; font-size: var(--fs-small); color: var(--graphit); }
+  .reno .btn-row { align-items: center; gap: 14px 28px; margin-top: 6px; }
 
-  @media (max-width: 760px) {
-    .hero-banner { min-height: 0; }
-    .hero-banner :global(.hero-bild) { object-position: 62% 50%; }
-    .hero-schleier { background: linear-gradient(180deg, rgb(16 16 16 / 0.62) 0%, rgb(16 16 16 / 0.5) 45%, rgb(16 16 16 / 0.82) 100%); }
-    .hero-inhalt { padding-block: 120px 44px; grid-template-columns: 1fr; gap: 28px; }
-    .hero-siegel { justify-self: start; justify-items: start; }
-    .hero-award :global(img) { width: 190px; }
-    .hero-fakten ul { gap: 8px; }
-    .hero-fakten li { padding: 9px 16px; font-size: 0.8125rem; }
-  }
+  /* ---------- Kundenstimmen ---------- */
+  .stimmen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 900px) { .stimmen { grid-template-columns: 1fr; } }
+  .stimme { background: var(--kalk); border-radius: var(--rund); padding: 28px; display: grid; gap: 12px; align-content: start; color: var(--schiefer); text-decoration: none; }
+  .stimme-sterne { color: #E0A82E; letter-spacing: 2px; }
+  .stimme blockquote { margin: 0; }
+  .stimme blockquote p { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.55; }
+  .stimme-name { font-size: var(--fs-small); color: var(--graphit); }
 
-  .award .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .award-bild img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .award blockquote { margin: 0; display: grid; gap: 16px; }
-  .award blockquote p { font-family: var(--font-display); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; max-width: 32em; }
-  .award cite { font-style: normal; color: var(--grau-hell); font-size: var(--fs-small); }
-  .badges { font-size: var(--fs-small); color: var(--grau-hell); border-top: 1px solid rgb(189 188 185 / 0.4); padding-top: 14px; max-width: 26em; }
-  @media (max-width: 860px) { .award .wrap { grid-template-columns: 1fr; } }
-
-  .reviews { display: grid; gap: 20px; justify-items: start; }
-  .review { width: 100%; padding-bottom: 20px; border-bottom: 1px solid var(--feld-rand); display: grid; gap: 8px; color: var(--schiefer); text-decoration: none; }
-  .review:hover blockquote { color: #000; }
-  .review blockquote { margin: 0; font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.5; }
-  .review-quelle { font-size: var(--fs-small); color: var(--graphit); }
-  .stars { color: #F5B82E; letter-spacing: 2px; }
-
-  .kontakt { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-  @media (max-width: 860px) { .kontakt { grid-template-columns: 1fr; } }
-  .kontakt-daten { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 8px 0 0; }
-  .kontakt-daten dt { color: var(--graphit); }
-  .kontakt-daten dd { margin: 0; font-weight: 700; }
-  .kontakt-daten a { color: var(--schiefer); }
 </style>

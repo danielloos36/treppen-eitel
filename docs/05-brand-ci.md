@@ -40,6 +40,33 @@
 4. **Ruhige Ordnung** – klares Raster, großzügige Abstände, wenig Effekte
 5. **Ehrliche Bilder** – Werkstatt, Hände, Werkzeug, Holzoberflächen; keine Stockfotos
 
+## Theme „natur“ (04.12.2026, Standard auf allen Seiten)
+
+Seit 04.12.2026 auf allen Seiten aktiv (`Base.astro`, Prop `theme` Standard `'natur'`; alter Holz-Stil nur noch über `theme="klassisch"`).
+Bausteine: Bildkacheln mit Titel im Bild (`Kacheln.astro`), Kontakt-Abschluss zentriert mit großer Telefonnummer (`CtaBand.astro`),
+Ecken rustikaler (04.12.2026): Bildecken `--rund` 6px, Buttons/Formularfelder/Siegel `--radius` 4px – leicht gerundet, keine Pillen.
+Fußzeile (04.12.2026): echtes Eichenfoto (Pexels, Tihomir Trifonov, frei nutzbar; Quelle `design/quellen/pexels-…5042497.jpg`, Web-Versionen `public/texturen/footer-eiche-1x/2x.webp`), mit warmem Dunkel-Verlauf 60–74 % abgedunkelt → weiße Schrift min. 4,7 : 1 auch an der hellsten Stelle. Nur im Footer, nirgends sonst Holzflächen. Aufbau: vier Spalten (Marke + Einzugsgebiet + Google-Siegel · Kontakt · Erreichbarkeit · Leistungen), alle Schriften voll deckend weiß, keine Unterstriche, Hover über Farbe `--holz-hell`.
+Seitenbreite: `--wrap: 1440px` (volle Breite getestet und verworfen), seitlicher Rand `clamp(20px, 4vw, 56px)`.
+Unterstriche (04.12.2026): keine – Links im Fließtext fett, Pfeil-Links ohne Linie, aktive Navigation fett.
+Kernfakten unter dem Hero: eigene Zeile, 5 Spalten mit Trennstrichen, Wert in Newsreader + Zusatztext klein.
+Navigation minimalistisch: Logo + Firmenname links; rechts reine Textlinks (aktive Seite mit 1px-Unterstreichung), Telefon als Textlink, ein Button „Beratung anfragen“. Folgen zwei helle Abschnitte direkt aufeinander, wird der zweite papierweiß.
+
+Ziel: weniger „seriöses Möbelhaus“, mehr Werkstatt – rustikal, natürlich, minimalistisch. Vorbild: matalia.de.
+Umsetzung: `src/styles/natur.css`, aktiviert über `<Base theme="natur">` (setzt `body.theme-natur`). Unterseiten folgen später.
+
+| Token (im Theme) | Wert | Rolle |
+|---|---|---|
+| `--weiss` | `#F8F6F1` | warmes Papierweiß (Hintergrund) |
+| `--kalk` | `#EFEBE3` | helle Flächen, Karten |
+| `--schiefer` | `#29241F` | warmes Fast-Schwarz: Text, dunkle Flächen, Fußzeile |
+| `--graphit` | `#6B6259` | Nebentext (5,3 : 1) |
+| `--holz` | `#5A524A` | Akzent **neutral warm-grau**: Labels, Linkunterstreichung, Ziffern – keine Signaturfarbe (Grün am 04.12.2026 verworfen) |
+| `--rund` | `16px` | Bildecken |
+
+- **Formen:** Bilder mit runden Ecken, Buttons als Pillen.
+- **Holz:** im Theme „natur“ **keine Holzflächen** (auch nicht im Ablauf), keine Baumkante, keine Säge-Animation. Helle Abschnitte schlicht `--kalk`. Fußzeile schlicht warm-dunkel. (Die aufbereitete Wildeiche `public/texturen/wildeiche-*.webp` ist vorerst ungenutzt.)
+- **Startseite:** Einstieg mit Foto, mittig nur Überschrift + Satz + Button → Vertrauenszeile (Plakette, Google, Kennzahlen) → „Über uns“ Bild/Text (Bild quadratisch) → **6 Leistungskacheln dreispaltig**, Titel groß in Weiß auf dem Bild über dunklem Verlauf (Holztreppen, Wangentreppen, Gewendelte Treppen, Renovierung, Geländer, Möbel & Küchen) → Referenzen auf Dunkel, **drei Projekte nebeneinander** zum Blättern (Tablet 2, Handy 1) → heller Abschnitt „Alte Treppen in neuem Glanz“ (Renovierung + Auszeichnung, Bild quadratisch) → Ablauf (hellgrau) → Kundenstimmen → FAQ → schlichter Kontaktabschluss (Formular nur noch auf /kontakt/).
+
 ## Farben (überarbeitet 20.11.2026: Weiß, Grau, Schwarz statt Braun)
 
 Seriös und sachlich: Flächen, Buttons und Text sind neutral. Die Wärme kommt aus den Holzfotos – plus **ein einziger, sparsamer Holzakzent** für kleine Details.
@@ -124,8 +151,9 @@ Zeilenlänge Fließtext max. ~68 Zeichen.
 
 ## Holzoptik & Baumkante (Erkennungsmerkmal)
 
-- **Holzflächen:** Abschnitte mit `band--hell` (weiß gekalkte Eiche, neutral grau) und `band--dark` (schwarz gebeizte Eiche) tragen eine gehobelte Holzmaserung. Die Fußzeile ist immer schwarz gebeizt. Die Abschluss-Sektion darüber („Lassen Sie uns über Ihre Treppe sprechen“) ist deshalb immer hell: gekalktes Holz, oder Weiß, wenn direkt davor schon ein heller Holzabschnitt steht.
-  - Texturen: `public/texturen/holz-{hell,dunkel,weiss}-{1x,2x}.webp`, angezeigt mit 1600 × 1000 px, nahtlos kachelbar. Per `image-set()` bekommen normale Bildschirme die 1x-Datei (~65 KB), Retina-Bildschirme die 2x-Datei (~135 KB).
+- **Holzflächen:** Abschnitte mit `band--hell` (**weiß geölte Eiche**, verleimte Massivholzplatte aus mehreren Brettern) und `band--dark` (schwarz gebeizte Eiche) tragen eine Holzmaserung. Die Fußzeile ist immer schwarz gebeizt. Die Abschluss-Sektion darüber („Lassen Sie uns über Ihre Treppe sprechen“) ist deshalb immer hell: gekalktes Holz, oder Weiß, wenn direkt davor schon ein heller Holzabschnitt steht.
+  - Helle Eiche (04.12.2026 neu, statt der laminatartigen Streifen): `public/texturen/eiche-hell-{1x,2x}.webp`, 2000 px breit angezeigt, wiederholt sich nach unten brettweise. Erzeugt mit `design/werkzeuge/eiche-generator.html` – modelliert einen echten Stammschnitt (Fladerung als nach einer Seite offene Bögen durch die Verjüngung des Stamms), Porenrillen im Frühholz, Holzstrahlen, je Brett eigene Maserung und Tönung, hauchfeine Leimfugen. Neu erzeugen: `?w=4800&h=2800&seed=21&base=EEE8DF&grain=8F7656&a=0.52`, dann auf 2000 / 4000 px herunterrechnen (WebP 80 / 74).
+  - Übrige Texturen: `public/texturen/holz-{dunkel,weiss}-{1x,2x}.webp`, angezeigt mit 1600 × 1000 px, nahtlos kachelbar. Per `image-set()` bekommen normale Bildschirme die 1x-Datei (~65 KB), Retina-Bildschirme die 2x-Datei (~135 KB).
   - Weiße Abschnitte bleiben glatt – Holz nur als Akzent, damit Fotos und Text ruhig bleiben
   - Option: ganz dezente Maserung auf dem gesamten Hintergrund → `HOLZ_HINTERGRUND = true` in `src/layouts/Base.astro` (Textur `holz-weiss-*.webp`)
 - **Baumkante:** Holzabschnitte haben unregelmäßige Ober- und Unterkanten wie ein naturbelassenes Brett (`src/styles/kanten.css`, 3 Varianten + eine nur oben für die Fußzeile). Höhe `--kante`: 16 px, mobil 10 px.

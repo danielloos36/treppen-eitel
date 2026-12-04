@@ -1,0 +1,66 @@
+---
+// Bildkacheln mit großem Titel auf dem Bild (Startseite „Was wir bauen“, Holztreppen „Treppenarten“).
+// 3 Spalten, Tablet 2, Handy 1. Die Kurzbeschreibung erscheint als Hinweis beim Überfahren.
+import { Image } from 'astro:assets';
+
+interface Props {
+  items: { href: string; titel: string; text?: string; bild: ImageMetadata; alt: string }[];
+  /** Überschriftenebene der Titel */
+  ebene?: 'h2' | 'h3';
+}
+const { items, ebene: H = 'h3' } = Astro.props;
+const pfeil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+---
+
+<div class="kacheln">
+  {items.map((l) => (
+    <a class="kachel" href={l.href} title={l.text}>
+      <Image class="kachel-bild" src={l.bild} alt={l.alt} widths={[400, 600, 800]} sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 380px" />
+      <span class="kachel-schleier" aria-hidden="true"></span>
+      <H class="kachel-titel">{l.titel}</H>
+      <span class="kachel-pfeil" aria-hidden="true"><Fragment set:html={pfeil} /></span>
+    </a>
+  ))}
+</div>
+
+<style>
+  /* ---------- Leistungskacheln ---------- */
+  .kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .kacheln { grid-template-columns: 1fr; } }
+  /* Titel groß auf dem Bild, über einem dunklen Verlauf am unteren Rand */
+  .kachel {
+    position: relative;
+    display: block;
+    border-radius: var(--rund, 0px);
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .kachel :global(.kachel-bild) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .5s ease; }
+  .kachel-schleier {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgb(24 19 14 / 0.78) 0%, rgb(24 19 14 / 0.35) 38%, rgb(24 19 14 / 0) 65%);
+    transition: background-color .3s;
+  }
+  .kachel-titel {
+    position: absolute; left: 22px; right: 76px; bottom: 20px;
+    color: #fff;
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .kachel-pfeil {
+    position: absolute; right: 20px; bottom: 20px;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.7);
+    display: grid; place-items: center;
+    transition: background-color .2s, color .2s;
+  }
+  .kachel-pfeil :global(svg) { width: 18px; height: 18px; }
+  .kachel:hover :global(.kachel-bild) { transform: scale(1.04); }
+  .kachel:hover .kachel-schleier { background-color: rgb(24 19 14 / 0.12); }
+  .kachel:hover .kachel-pfeil { background: #fff; color: var(--schiefer); }
+  .kachel:focus-visible { outline-offset: 4px; }
+</style>

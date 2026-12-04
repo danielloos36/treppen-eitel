@@ -19,6 +19,8 @@ Kommunikation mit dem User auf **Deutsch**. Vorgehen **Schritt für Schritt**, E
 - Logo: Zeichnung behalten; Varianten schwarz/weiß in src/assets/logo/ (aus assets/logo-alt/ freigestellt)
 - SEO & Local SEO von Anfang an mitdenken; Kernbotschaft + Kontakt auf den ersten Blick
 
+- **Neues Theme „natur“** (Startseite, 04.12.2026): Papierweiß, warmes Fast-Schwarz, neutrale Akzente (kein Grün), leicht gerundete Ecken (Bilder `--rund` 6px, Buttons/Felder `--radius` 4px, keine Pillen), keine Holzflächen – `src/styles/natur.css`. Seit 04.12.2026 Standard auf allen Seiten (alter Holz-Stil über `<Base theme="klassisch">`). Bildkacheln: `src/components/Kacheln.astro`, Kontakt-Abschluss: `CtaBand.astro`. Footer mit Eichenfoto (abgedunkelt), Seitenbreite volle Breite (`--wrap` in natur.css). Navigation (04.12.2026): schlichte Textlinks, aktive Seite unterstrichen, Telefon als Textlink, kein Claim im Kopf.
+
 ## Technik (umgesetzt)
 - Astro 7 + Keystatic, Befehle und Ordnerstruktur siehe [README.md](README.md), Details & Fallstricke in [docs/06-technik.md](docs/06-technik.md)
 - Inhaltsmodell immer in `keystatic.config.ts` **und** `src/content.config.ts` ändern

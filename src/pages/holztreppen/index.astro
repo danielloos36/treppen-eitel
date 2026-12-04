@@ -1,8 +1,15 @@
 ---
 import Leistungsseite from '../../components/Leistungsseite.astro';
 import Grundriss from '../../components/Grundriss.astro';
+import Kacheln from '../../components/Kacheln.astro';
 import { getReferenzen } from '../../lib/data';
 import bild from '../../assets/referenzen/historische-treppe-eiche/02.jpg';
+import bildWange from '../../assets/referenzen/wangentreppe-gruenderzeit/01.jpg';
+import bildGewendelt from '../../assets/referenzen/gewendelte-eschentreppe/02.jpg';
+import bildDachboden from '../../assets/referenzen/steile-buchentreppe-dachboden/01.jpg';
+import bildRenovieren from '../../assets/referenzen/betontreppe-mit-eiche-belegt/01.jpg';
+import bildGelaender from '../../assets/referenzen/laerchenholz-treppe-art-deco/02.jpg';
+import bildReferenzen from '../../assets/referenzen/buchentreppe-gebogenes-treppenhaus/01.jpg';
 
 const referenzen = await getReferenzen((r) => r.data.kategorie === 'treppe');
 
@@ -23,11 +30,12 @@ const hoelzer = [
 ];
 
 const arten = [
-  { href: '/holztreppen/wangentreppe/', titel: 'Wangentreppe', text: 'Die klassische Bauweise: Zwei Wangen tragen die Stufen, eingestemmt oder aufgesattelt. Unser Schwerpunkt seit 1987.' },
-  { href: '/holztreppen/gewendelte-treppe/', titel: 'Gewendelte Treppe', text: 'Viertel-, halb- oder zweimal viertelgewendelt: Die Treppe ändert ihre Richtung und spart so Platz.' },
-  { href: '/holztreppen/dachbodentreppe/', titel: 'Dachbodentreppe', text: 'Steile Treppe oder Leitertreppe aus Vollholz, die feste und sichere Alternative zur Klappleiter.' },
-  { href: '/treppe-renovieren/', titel: 'Treppe renovieren', text: 'Beton-, Stein- oder Stahltreppe erhalten und mit Holzstufen, Blendwangen und neuem Geländer aufwerten.' },
-  { href: '/gelaender-handlaeufe/', titel: 'Geländer & Handläufe', text: 'Gedrechselte Stäbe, geschnitzte Handläufe, Krümmlinge, Galerien. Für neue und bestehende Treppen.' },
+  { href: '/holztreppen/wangentreppe/', titel: 'Wangentreppe', text: 'Die klassische Bauweise: Zwei Wangen tragen die Stufen, eingestemmt oder aufgesattelt. Unser Schwerpunkt seit 1987.', bild: bildWange, alt: 'Eingestemmte Wangentreppe im Stil der Gründerzeit' },
+  { href: '/holztreppen/gewendelte-treppe/', titel: 'Gewendelte Treppe', text: 'Viertel-, halb- oder zweimal viertelgewendelt: Die Treppe ändert ihre Richtung und spart so Platz.', bild: bildGewendelt, alt: 'Gewendelte Treppe in Esche auf engem Raum' },
+  { href: '/holztreppen/dachbodentreppe/', titel: 'Dachbodentreppe', text: 'Steile Treppe oder Leitertreppe aus Vollholz, die feste und sichere Alternative zur Klappleiter.', bild: bildDachboden, alt: 'Steile Buchentreppe zum Dachboden' },
+  { href: '/treppe-renovieren/', titel: 'Treppe renovieren', text: 'Beton-, Stein- oder Stahltreppe erhalten und mit Holzstufen, Blendwangen und neuem Geländer aufwerten.', bild: bildRenovieren, alt: 'Betontreppe, mit Stufen aus Eiche belegt' },
+  { href: '/gelaender-handlaeufe/', titel: 'Geländer & Handläufe', text: 'Gedrechselte Stäbe, geschnitzte Handläufe, Krümmlinge, Galerien. Für neue und bestehende Treppen.', bild: bildGelaender, alt: 'Lärchenholz-Treppe im Stil des Art déco mit geschnitztem Handlauf' },
+  { href: '/referenzen/', titel: 'Alle Referenzen', text: 'Treppen, Geländer und Möbel aus unserer Werkstatt, mit Fotos und Beschreibung.', bild: bildReferenzen, alt: 'Buchentreppe im Treppenhaus mit gebogenen Wänden' },
 ];
 
 const faq = [
@@ -59,17 +67,7 @@ const faq = [
         <span class="label">Treppenarten</span>
         <h2>Welche Treppe suchen Sie?</h2>
       </div>
-      <ul class="arten">
-        {arten.map((a) => (
-          <li>
-            <a href={a.href}>
-              <h3>{a.titel}</h3>
-              <p>{a.text}</p>
-              <span class="mehr-pfeil" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <Kacheln items={arten} />
     </div>
   </section>
 
@@ -125,16 +123,6 @@ const faq = [
 </Leistungsseite>
 
 <style>
-  .arten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--feld-rand); }
-  @media (max-width: 960px) { .arten { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 620px) { .arten { grid-template-columns: 1fr; } }
-  .arten li { border-bottom: 1px solid var(--feld-rand); }
-  .arten a { display: grid; gap: 6px; padding: 22px 28px 22px 0; position: relative; color: var(--schiefer); text-decoration: none; height: 100%; }
-  .arten h3 { font-size: var(--fs-h4); }
-  .arten p { color: var(--graphit); font-size: var(--fs-small); }
-  .mehr-pfeil { position: absolute; right: 0; top: 22px; color: var(--holz); transition: transform .2s; }
-  .arten a:hover h3 { color: #000; text-decoration: underline; text-decoration-color: var(--holz); text-underline-offset: 4px; }
-  .arten a:hover .mehr-pfeil { transform: translateX(4px); }
   .formen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   @media (max-width: 900px) { .formen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .form { display: grid; gap: 10px; justify-items: start; align-content: start; }
